@@ -9,7 +9,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
-const html = read('index.html');
+const html = read('app.html');
 const css = read('css/styles.css');
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
 const js = scripts.map((src) => `/* ---- ${src} ---- */\n` + read(src).replace(/<\/script/gi, '<\\/script')).join('\n');

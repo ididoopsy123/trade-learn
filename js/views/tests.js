@@ -6,6 +6,10 @@
   const N = 10;
 
   TM.Views.tests = function (el, lvParam) {
+    if (lvParam) {
+      const lv = lvParam === 'mix' ? 'mix' : isNaN(+lvParam) ? lvParam : +lvParam;
+      if (lv === 'mix' ? !TM.Pro.has() : !TM.Pro.canTest(lv)) return TM.Pro.wall(el, lv === 'mix' ? 'Mixed review is part of Pro' : 'This knowledge test is part of Pro');
+    }
     if (lvParam) return run(el, lvParam === 'mix' ? 'mix' : isNaN(+lvParam) ? lvParam : +lvParam);
     const s = S();
     const tp = s.quiz.topics;
@@ -22,7 +26,7 @@
         .map((L) => {
           const r = s.quiz.levels[L.id];
           const unlocked = TM.Lessons.levelUnlocked(L.id);
-          return `<section class="card test-card ${r && r.passed ? 'passed' : ''}"><div class="lv-ic">${L.icon}</div><b>${L.id === 'C' ? 'Crypto' : 'Level ' + L.id}: ${L.name}</b><div class="small muted">${r ? `Best ${r.best}% · ${r.count} attempt${r.count > 1 ? 's' : ''}` : 'Not attempted'}</div>${r && r.passed ? '<span class="pill pill-ok">Passed ✓</span>' : ''}<a class="btn btn-sm ${unlocked ? 'btn-primary' : 'btn-ghost'}" href="${unlocked ? '#test-' + L.id : '#tests'}" ${unlocked ? '' : 'data-locked="1"'}>${unlocked ? (r ? 'Retake' : 'Start test') : '🔒 Locked'}</a></section>`;
+          return `<section class="card test-card ${r && r.passed ? 'passed' : ''}"><div class="lv-ic">${L.icon}</div><b>${L.id === 'C' ? 'Crypto' : 'Level ' + L.id}: ${L.name} ${TM.Pro.canTest(L.id) ? '' : TM.Pro.tag()}</b><div class="small muted">${r ? `Best ${r.best}% · ${r.count} attempt${r.count > 1 ? 's' : ''}` : 'Not attempted'}</div>${r && r.passed ? '<span class="pill pill-ok">Passed ✓</span>' : ''}<a class="btn btn-sm ${unlocked ? 'btn-primary' : 'btn-ghost'}" href="${unlocked ? '#test-' + L.id : '#tests'}" ${unlocked ? '' : 'data-locked="1"'}>${unlocked ? (r ? 'Retake' : 'Start test') : '🔒 Locked'}</a></section>`;
         })
         .join('')}</div>
       <div class="grid g2">

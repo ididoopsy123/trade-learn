@@ -6,8 +6,12 @@ An interactive trading academy and market simulator. You start with **$10,000 of
 
 ## Run it
 
-- **Easiest:** open `dist/trade-mastery.html` in any browser. It's a single file with no install, and it also works offline (only the fonts need a connection).
-- **From source:** serve the folder (for example `python3 -m http.server`) and open `index.html`.
+- **Website:** serve the folder (for example `python3 -m http.server`). `index.html` is the sales landing page and `app.html` is the app.
+- **Single file:** open `dist/trade-mastery.html` in any browser. No install needed, and it works offline (only the fonts need a connection).
+
+## Selling it
+
+There's a free tier, plus a Pro unlock bought with a license key. Payment setup, hosting, legal pages and pricing are covered step by step in **[SELLING.md](SELLING.md)**. The only file you edit is `js/config.js`.
 - **Rebuild the single file:** `node tools/build.js`
 
 Progress is saved automatically in the browser's localStorage. **Settings → Export / Import** moves a save to another device, and **Settings → Reset** resets the account or everything.
@@ -34,7 +38,12 @@ Every closed trade gets a **process grade** (A–F) that's separate from its pro
 ## Code layout
 
 ```
-index.html            app shell
+index.html            sales landing page
+app.html              app shell
+js/config.js          price, store link, free-tier settings (edit this to sell)
+js/core/pro.js        free tier / Pro license unlock (Lemon Squeezy license keys)
+manifest.webmanifest, sw.js   installable app + offline support
+terms.html, privacy.html      draft legal pages
 css/styles.css        design system
 js/core/              util, store (persistence), market (simulation + indicators), chart (canvas),
                       trading (engine + trade review), progress (XP/ranks/achievements/challenges), coach

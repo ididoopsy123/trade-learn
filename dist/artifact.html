@@ -757,6 +757,25 @@ textarea { resize: vertical; }
 body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 
+/* ---------- Pro / paywall ---------- */
+.pro-tag { display: inline-flex; align-items: center; font: 700 0.6rem var(--f-mono); letter-spacing: 0.08em; color: #1a1405; background: linear-gradient(90deg, var(--gold), #ffd788); border-radius: 4px; padding: 1px 5px; vertical-align: middle; flex: none; }
+.nav-pro { opacity: 0.85; }
+.pro-wall { max-width: 640px; margin: 20px auto; width: 100%; }
+.pro-panel { display: flex; flex-direction: column; gap: 14px; }
+.pro-head { display: flex; gap: 14px; align-items: flex-start; }
+.pro-head h3 { margin: 0 0 4px; font-size: 1.2rem; }
+.pro-head p { margin: 0; }
+.pro-badge { font: 800 0.9rem var(--f-display); letter-spacing: 0.1em; color: #1a1405; background: linear-gradient(135deg, var(--gold), #ffd788); border-radius: 10px; padding: 10px 12px; flex: none; }
+.pro-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pro-list li { background: var(--panel2); border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; }
+.pro-buy { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--gold-d); border: 1px solid rgba(242, 184, 75, 0.35); border-radius: 12px; padding: 14px; }
+.pro-buy > div { display: flex; flex-direction: column; }
+.pro-price { font: 800 1.8rem var(--f-display); color: var(--gold); }
+.pro-key { display: flex; gap: 8px; align-items: flex-end; }
+.pro-key .fld { flex: 1; }
+.pro-key input { font-family: var(--f-mono); font-size: 0.85rem; }
+@media (max-width: 640px) { .pro-key { flex-direction: column; align-items: stretch; } }
+
 </style>
 <div id="app">
   <aside id="side" aria-label="Main menu"></aside>
@@ -771,6 +790,41 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 <div id="toasts" aria-live="polite"></div>
 <noscript><p style="padding:24px;color:#d9dee7;background:#0a0d12">Trade Mastery needs JavaScript to run.</p></noscript>
 <script>
+/* ---- js/config.js ---- */
+/* TRADE MASTERY — product & store configuration.
+   This is the ONE file to edit when you set up selling. See SELLING.md. */
+window.TM_CONFIG = {
+  productName: 'Trade Mastery',
+
+  /* ---- Pricing shown on the landing page and upgrade screen ---- */
+  price: '$29',
+  priceNote: 'one-time payment · lifetime access · all future updates',
+
+  /* ---- Store ----
+     provider: 'lemonsqueezy' (recommended: handles worldwide sales tax and issues license keys)
+               or 'none' (paywall shows "coming soon"; nothing can be bought yet).
+     checkoutUrl: your Lemon Squeezy checkout link, e.g. 'https://YOURSTORE.lemonsqueezy.com/buy/xxxxxxxx'
+     productId:   your Lemon Squeezy product ID (number). Keys from any other product are rejected. */
+  provider: 'none',
+  checkoutUrl: '',
+  productId: null,
+
+  /* How many devices one license key can activate (set the same limit in Lemon Squeezy). */
+  activationLimitNote: 'Use your key on up to 3 devices.',
+
+  /* Support contact shown to buyers (plain text, shown on the page). */
+  supportEmail: 'support@example.com',
+
+  /* ---- What is free ----
+     Everything not listed here needs Pro. */
+  free: {
+    lessonLevels: [1, 2], // Academy levels that are free
+    scenarios: ['A', 'F'], // free market scenarios
+    testLevels: [1, 2], // free knowledge tests
+    views: ['home', 'academy', 'practice', 'portfolio', 'challenges', 'achievements', 'journal', 'tests', 'scenarios', 'lesson'],
+  },
+};
+
 /* ---- js/core/util.js ---- */
 /* TRADE MASTERY — shared utilities, DOM helpers, event bus, modals, toasts, sound */
 window.TM = window.TM || {};
@@ -1267,6 +1321,165 @@ TM.Views = TM.Views || {};
   Store.save = TM.U.debounce(() => Store.saveNow(), 400);
   window.addEventListener('beforeunload', () => Store.s && Store.saveNow());
   document.addEventListener('visibilitychange', () => document.hidden && Store.s && Store.saveNow());
+})();
+
+/* ---- js/core/pro.js ---- */
+/* TRADE MASTERY — free tier / Pro unlock.
+   Pro is unlocked with a license key bought through the store in js/config.js (Lemon Squeezy License API:
+   https://docs.lemonsqueezy.com/api/license-api). The key is checked from the browser, so no server is needed.
+   Note: any purely client-side check can be bypassed by a determined, technical user. That is normal for
+   low-priced static apps; protect high-value content with a server if that ever matters (see SELLING.md). */
+(function () {
+  'use strict';
+  const U = TM.U;
+  const C = window.TM_CONFIG;
+  const KEY = 'tradeMastery.license'; // kept separate from the game save so "Reset everything" never removes a purchase
+  const API = 'https://api.lemonsqueezy.com/v1/licenses/';
+  const RECHECK_MS = 7 * 864e5; // re-validate weekly
+  const GRACE_MS = 30 * 864e5; // stay unlocked offline for 30 days after the last good check
+
+  function load() {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) || 'null');
+    } catch (e) {
+      return null;
+    }
+  }
+  function save(v) {
+    try {
+      if (v) localStorage.setItem(KEY, JSON.stringify(v));
+      else localStorage.removeItem(KEY);
+    } catch (e) {}
+  }
+  async function call(action, body) {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 12000);
+    try {
+      const r = await fetch(API + action, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(body).toString(),
+        signal: ctl.signal,
+      });
+      return await r.json();
+    } finally {
+      clearTimeout(t);
+    }
+  }
+  const productOk = (meta) => !C.productId || (meta && Number(meta.product_id) === Number(C.productId));
+
+  const Pro = (TM.Pro = {
+    lic: null,
+    init() {
+      this.lic = load();
+      if (this.lic && this.lic.key && Date.now() - (this.lic.checkedAt || 0) > RECHECK_MS) this.revalidate();
+    },
+    has() {
+      const l = this.lic;
+      if (!l || !l.active) return false;
+      return Date.now() - (l.checkedAt || 0) < GRACE_MS + RECHECK_MS;
+    },
+    storeReady: () => C.provider === 'lemonsqueezy' && !!C.checkoutUrl,
+    /* ---- what is free ---- */
+    lessonFree: (l) => C.free.lessonLevels.includes(l.level),
+    scenarioFree: (id) => C.free.scenarios.includes(id),
+    testFree: (lv) => C.free.testLevels.includes(lv),
+    viewFree: (id) => C.free.views.includes(id),
+    canLesson: (l) => Pro.has() || Pro.lessonFree(l),
+    canScenario: (id) => Pro.has() || Pro.scenarioFree(id),
+    canTest: (lv) => Pro.has() || Pro.testFree(lv),
+    canView: (id) => Pro.has() || Pro.viewFree(id),
+    tag: () => '<span class="pro-tag">PRO</span>',
+
+    async activate(rawKey) {
+      const key = String(rawKey || '').trim();
+      if (key.length < 8) return { ok: false, msg: 'That does not look like a license key. Copy the whole key from your purchase email.' };
+      if (C.provider !== 'lemonsqueezy') return { ok: false, msg: 'The store is not set up yet, so keys cannot be checked.' };
+      let j;
+      try {
+        j = await call('activate', { license_key: key, instance_name: 'TM ' + navigator.platform + ' ' + new Date().toISOString().slice(0, 10) });
+      } catch (e) {
+        return { ok: false, msg: 'Could not reach the license server. Check your internet connection and try again.' };
+      }
+      if (!j || !j.activated) return { ok: false, msg: (j && j.error) || 'This key could not be activated.' };
+      if (!productOk(j.meta)) return { ok: false, msg: 'This key belongs to a different product.' };
+      this.lic = { key, instanceId: j.instance && j.instance.id, active: true, checkedAt: Date.now(), email: j.meta && j.meta.customer_email };
+      save(this.lic);
+      TM.bus.emit('pro');
+      return { ok: true };
+    },
+    async revalidate() {
+      const l = this.lic;
+      if (!l || !l.key) return;
+      try {
+        const j = await call('validate', { license_key: l.key, instance_id: l.instanceId || '' });
+        if (j && j.valid && productOk(j.meta) && (!j.license_key || ['active', 'inactive'].includes(j.license_key.status))) {
+          l.active = true;
+          l.checkedAt = Date.now();
+        } else if (j && j.valid === false) l.active = false; // refunded, disabled or expired
+        save(l);
+        TM.bus.emit('pro');
+      } catch (e) {
+        /* offline: keep current state inside the grace period */
+      }
+    },
+    async deactivate() {
+      const l = this.lic;
+      if (l && l.key && l.instanceId) {
+        try {
+          await call('deactivate', { license_key: l.key, instance_id: l.instanceId });
+        } catch (e) {}
+      }
+      this.lic = null;
+      save(null);
+      TM.bus.emit('pro');
+    },
+
+    /* ---- UI ---- */
+    FEATURES: ['Academy Levels 3–7 + the Crypto Track (25 more lessons)', 'Day Trading Simulator — full sessions, 5 day types', 'Swing Trading Simulator — 8-week campaigns with gaps & earnings', 'Crypto Trading with leverage, funding & liquidation', 'All 9 market scenarios and every knowledge test', 'Mixed review built from your weakest topics'],
+    panel(reason) {
+      const ready = Pro.storeReady();
+      const el = U.el(`<div class="pro-panel">
+        <div class="pro-head"><span class="pro-badge">PRO</span><div><h3>${U.esc(reason || 'Unlock everything in ' + C.productName)}</h3><p class="muted small">The free version includes Levels 1–2, Practice Trading, 2 scenarios, your journal and stats.</p></div></div>
+        <ul class="pro-list">${Pro.FEATURES.map((f) => `<li>✓ ${f}</li>`).join('')}</ul>
+        <div class="pro-buy"><div><b class="pro-price">${U.esc(C.price)}</b><span class="muted small">${U.esc(C.priceNote)}</span></div>
+          ${ready ? `<a class="btn btn-primary btn-lg" href="${U.esc(C.checkoutUrl)}" target="_blank" rel="noopener">Buy Pro →</a>` : '<span class="pill">Pro is coming soon</span>'}</div>
+        <form class="pro-key"><label class="fld">Already bought? Enter your license key<input id="pro-key-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label><button class="btn">Activate</button></form>
+        <div class="w-fb pro-fb"></div>
+        <p class="tiny muted">${U.esc(C.activationLimitNote)} Questions? ${U.esc(C.supportEmail)} · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+      </div>`);
+      const form = el.querySelector('.pro-key');
+      const fbx = el.querySelector('.pro-fb');
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button');
+        btn.disabled = true;
+        btn.textContent = 'Checking…';
+        const r = await Pro.activate(form.querySelector('input').value);
+        btn.disabled = false;
+        btn.textContent = 'Activate';
+        fbx.className = 'w-fb pro-fb show ' + (r.ok ? 'fb-ok' : 'fb-bad');
+        fbx.textContent = r.ok ? '✓ Pro unlocked on this device. Enjoy!' : r.msg;
+        if (r.ok) {
+          U.sound('level');
+          setTimeout(() => {
+            U.closeTopModal();
+            TM.route();
+          }, 900);
+        }
+      };
+      return el;
+    },
+    upgrade(reason) {
+      U.modal({ title: 'Upgrade to Pro', body: Pro.panel(reason), wide: false });
+    },
+    wall(el, reason) {
+      el.innerHTML = '';
+      const card = U.el('<div class="card pro-wall"></div>');
+      card.appendChild(Pro.panel(reason));
+      el.appendChild(card);
+    },
+  });
 })();
 
 /* ---- js/core/market.js ---- */
@@ -6200,7 +6413,8 @@ TM.Glossary = [
           <div class="lessons">${ls
             .map((l) => {
               const st = done(l.id) ? 'done' : next && next.id === l.id ? 'next' : unlocked ? 'open' : 'locked';
-              return `<a class="lesson ${st}" href="${unlocked ? '#lesson-' + l.id : '#academy'}" ${unlocked ? '' : 'aria-disabled="true"'}><span class="ls-n">${l.id.replace('-', '.')}</span><span class="ls-b"><b>${U.esc(l.title)}</b><span class="small muted">${l.topics.join(' · ')}</span></span><span class="ls-s">${st === 'done' ? '✓' : st === 'next' ? '▶' : st === 'locked' ? '🔒' : ''}</span></a>`;
+              const proTag = TM.Pro.canLesson(l) ? '' : TM.Pro.tag();
+              return `<a class="lesson ${st}" href="${unlocked ? '#lesson-' + l.id : '#academy'}" ${unlocked ? '' : 'aria-disabled="true"'}><span class="ls-n">${l.id.replace('-', '.')}</span><span class="ls-b"><b>${U.esc(l.title)}</b><span class="small muted">${l.topics.join(' · ')}</span></span>${proTag}<span class="ls-s">${st === 'done' ? '✓' : st === 'next' ? '▶' : st === 'locked' ? '🔒' : ''}</span></a>`;
             })
             .join('')}
             <a class="lesson test ${unlocked ? '' : 'locked'}" href="${unlocked ? '#test-' + L.id : '#academy'}"><span class="ls-n">🧠</span><span class="ls-b"><b>${L.name} — Knowledge Test</b><span class="small muted">${test ? `Best ${test.best}% · ${test.passed ? 'Passed ✓' : 'Not passed yet'}` : '10 questions · pass with 70%'}</span></span><span class="ls-s">${test && test.passed ? '✓' : ''}</span></a>
@@ -6217,6 +6431,10 @@ TM.Glossary = [
     const lesson = TM.Lessons.byId(id);
     if (!lesson) {
       location.hash = '#academy';
+      return;
+    }
+    if (!TM.Pro.canLesson(lesson)) {
+      TM.Pro.wall(el, `Lesson ${id.replace('-', '.')} “${lesson.title}” is part of Pro`);
       return;
     }
     if (!TM.Lessons.unlocked(lesson)) {
@@ -8659,7 +8877,7 @@ TM.Glossary = [
       <div class="scen-grid">${TM.Scenarios.list
         .map((sc) => {
           const r = s.scenarios[sc.id];
-          return `<a class="card scen ${r ? 'done' : ''}" href="#scenario-${sc.id}"><div class="scen-h"><span class="scen-l">${sc.id}</span><span class="pill">${sc.tag}</span><span class="diff">${'●'.repeat(sc.diff)}${'○'.repeat(3 - sc.diff)}</span></div><h3>${sc.title}</h3><p class="muted small">${sc.blurb}</p><div class="scen-f">${r ? `<span class="${r.best >= 70 ? 'up' : ''}">Best ${r.best}%</span><span class="muted small">${r.count}× played</span>` : '<span class="muted small">Not played yet</span>'}<span class="btn btn-sm ${r ? 'btn-ghost' : 'btn-primary'}">${r ? 'Replay' : 'Start'} →</span></div></a>`;
+          return `<a class="card scen ${r ? 'done' : ''}" href="#scenario-${sc.id}"><div class="scen-h"><span class="scen-l">${sc.id}</span><span class="pill">${sc.tag}</span>${TM.Pro.canScenario(sc.id) ? '' : TM.Pro.tag()}<span class="diff">${'●'.repeat(sc.diff)}${'○'.repeat(3 - sc.diff)}</span></div><h3>${sc.title}</h3><p class="muted small">${sc.blurb}</p><div class="scen-f">${r ? `<span class="${r.best >= 70 ? 'up' : ''}">Best ${r.best}%</span><span class="muted small">${r.count}× played</span>` : '<span class="muted small">Not played yet</span>'}<span class="btn btn-sm ${r ? 'btn-ghost' : 'btn-primary'}">${r ? 'Replay' : 'Start'} →</span></div></a>`;
         })
         .join('')}</div>`;
   };
@@ -8670,6 +8888,7 @@ TM.Glossary = [
       location.hash = '#scenarios';
       return;
     }
+    if (!TM.Pro.canScenario(id)) return TM.Pro.wall(el, `Scenario ${id} “${sc.title}” is part of Pro`);
     el.innerHTML = `<div class="lesson-top"><a class="btn btn-ghost btn-sm" href="#scenarios">← All scenarios</a><div class="lt-t"><div class="eyebrow">Scenario ${sc.id} · ${sc.tag}</div><h2>${sc.title}</h2></div></div><div class="card scen-play"></div>`;
     const box = el.querySelector('.scen-play');
     const w = TM.W.scenario(box, sc, (r) => {
@@ -8821,6 +9040,10 @@ TM.Glossary = [
   const N = 10;
 
   TM.Views.tests = function (el, lvParam) {
+    if (lvParam) {
+      const lv = lvParam === 'mix' ? 'mix' : isNaN(+lvParam) ? lvParam : +lvParam;
+      if (lv === 'mix' ? !TM.Pro.has() : !TM.Pro.canTest(lv)) return TM.Pro.wall(el, lv === 'mix' ? 'Mixed review is part of Pro' : 'This knowledge test is part of Pro');
+    }
     if (lvParam) return run(el, lvParam === 'mix' ? 'mix' : isNaN(+lvParam) ? lvParam : +lvParam);
     const s = S();
     const tp = s.quiz.topics;
@@ -8837,7 +9060,7 @@ TM.Glossary = [
         .map((L) => {
           const r = s.quiz.levels[L.id];
           const unlocked = TM.Lessons.levelUnlocked(L.id);
-          return `<section class="card test-card ${r && r.passed ? 'passed' : ''}"><div class="lv-ic">${L.icon}</div><b>${L.id === 'C' ? 'Crypto' : 'Level ' + L.id}: ${L.name}</b><div class="small muted">${r ? `Best ${r.best}% · ${r.count} attempt${r.count > 1 ? 's' : ''}` : 'Not attempted'}</div>${r && r.passed ? '<span class="pill pill-ok">Passed ✓</span>' : ''}<a class="btn btn-sm ${unlocked ? 'btn-primary' : 'btn-ghost'}" href="${unlocked ? '#test-' + L.id : '#tests'}" ${unlocked ? '' : 'data-locked="1"'}>${unlocked ? (r ? 'Retake' : 'Start test') : '🔒 Locked'}</a></section>`;
+          return `<section class="card test-card ${r && r.passed ? 'passed' : ''}"><div class="lv-ic">${L.icon}</div><b>${L.id === 'C' ? 'Crypto' : 'Level ' + L.id}: ${L.name} ${TM.Pro.canTest(L.id) ? '' : TM.Pro.tag()}</b><div class="small muted">${r ? `Best ${r.best}% · ${r.count} attempt${r.count > 1 ? 's' : ''}` : 'Not attempted'}</div>${r && r.passed ? '<span class="pill pill-ok">Passed ✓</span>' : ''}<a class="btn btn-sm ${unlocked ? 'btn-primary' : 'btn-ghost'}" href="${unlocked ? '#test-' + L.id : '#tests'}" ${unlocked ? '' : 'data-locked="1"'}>${unlocked ? (r ? 'Retake' : 'Start test') : '🔒 Locked'}</a></section>`;
         })
         .join('')}</div>
       <div class="grid g2">
@@ -9114,12 +9337,19 @@ TM.Glossary = [
     const side = document.getElementById('side');
     side.innerHTML = `
       <a class="logo" href="#home"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#f0465a"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#f0465a" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#16c784"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#16c784" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#16c784"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#16c784" stroke-width="1.6"/></svg></span><span class="logo-t">TRADE<b>MASTERY</b></span></a>
-      <nav class="nav">${NAV.map((n) => `<a href="#${n.id}" data-id="${n.id}"><span class="nic">${n.icon}</span><span class="nl">${n.label}</span><span class="nbadge" hidden>0</span></a>`).join('')}</nav>
+      <nav class="nav">${NAV.map((n) => `<a href="#${n.id}" data-id="${n.id}"><span class="nic">${n.icon}</span><span class="nl">${n.label}</span>${TM.Pro.canView(n.id) ? '' : '<span class="pro-tag nav-pro">PRO</span>'}<span class="nbadge" hidden>0</span></a>`).join('')}</nav>
       <div class="side-foot">
         <button class="btn btn-ghost btn-sm" id="open-settings">⚙ Settings & reset</button>
         <p class="tiny muted">All prices, accounts and trades are <b>simulated</b>. No real money. Educational only — not financial advice.</p>
+        <p class="tiny"><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a>${TM.Pro.has() ? '' : ' · <a href="#" id="side-pro">Get Pro</a>'}</p>
       </div>`;
     document.getElementById('open-settings').onclick = settings;
+    const sp = document.getElementById('side-pro');
+    if (sp)
+      sp.onclick = (e) => {
+        e.preventDefault();
+        TM.Pro.upgrade();
+      };
     const top = document.getElementById('top');
     top.innerHTML = `<button class="icon-btn burger" aria-label="Open menu">☰</button><h1 id="page-title">Dashboard</h1><div class="sim-badge" title="Prices are generated by a market simulator">● SIMULATED MARKET</div><div id="top-stats"></div><button class="icon-btn" id="top-settings" aria-label="Settings">⚙</button>`;
     U.$('.burger', top).onclick = () => document.body.classList.toggle('nav-open');
@@ -9164,6 +9394,12 @@ TM.Glossary = [
     TM.Coach.setContext({ view: id, hint: null, label: nav ? nav.label : '' });
     currentId = id;
     try {
+      const PRO_REASON = { day: 'The Day Trading Simulator is part of Pro', swing: 'The Swing Trading Simulator is part of Pro', crypto: 'Crypto Trading is part of Pro' };
+      if (!TM.Pro.canView(id)) {
+        TM.Pro.wall(view, PRO_REASON[id]);
+        updateTop();
+        return;
+      }
       current = TM.Views[id](view, param) || null;
     } catch (e) {
       console.error(e);
@@ -9183,6 +9419,8 @@ TM.Glossary = [
       <div class="set-row"><span>Reduce motion</span><label class="sw"><input type="checkbox" id="set-motion" ${s.settings.reduceMotion ? 'checked' : ''}><i></i></label></div>
       <div class="set-row"><span>Unlock all Academy levels <small class="muted">(for experienced traders)</small></span><label class="sw"><input type="checkbox" id="set-unlock" ${s.settings.unlockAll ? 'checked' : ''}><i></i></label></div>
       <div class="set-row"><span>Practice market speed</span><div class="seg seg-sm" id="set-speed">${[0, 1, 2, 5].map((v) => `<button data-v="${v}" class="${s.settings.speed === v ? 'on' : ''}">${v ? v + '×' : '⏸'}</button>`).join('')}</div></div>
+      <h4>Pro license</h4>
+      <div class="set-row"><span>${TM.Pro.has() ? '✓ <b>Pro is unlocked</b> on this device' + (TM.Pro.lic && TM.Pro.lic.email ? ' (' + U.esc(TM.Pro.lic.email) + ')' : '') : 'Free version'}</span>${TM.Pro.has() ? '<button class="btn btn-sm btn-ghost" id="set-pro-off">Remove from this device</button>' : '<button class="btn btn-sm btn-primary" id="set-pro">Upgrade / enter key</button>'}</div>
       <h4>Save data</h4>
       <p class="muted small">${TM.Store.storageOk() ? 'Progress is saved automatically in this browser.' : '⚠️ Browser storage is blocked here, so progress will not survive a refresh. Use Export to keep a copy.'}</p>
       <div class="btn-row"><button class="btn btn-ghost" id="set-export">Export progress</button><label class="btn btn-ghost">Import progress<input type="file" id="set-import" accept=".json,application/json" hidden></label></div>
@@ -9196,6 +9434,13 @@ TM.Glossary = [
     </div>`);
     const md = U.modal({ title: 'Settings', body, actions: [{ label: 'Done', cls: 'btn-primary' }], onClose: () => route() });
     const $ = (id) => body.querySelector('#' + id);
+    if ($('set-pro')) $('set-pro').onclick = () => TM.Pro.upgrade();
+    if ($('set-pro-off'))
+      $('set-pro-off').onclick = async () => {
+        await TM.Pro.deactivate();
+        md.close();
+        U.toast('License removed from this device. You can activate it again on another device.', 'info');
+      };
     $('set-name').oninput = (e) => {
       s.name = e.target.value.trim();
       TM.Store.save();
@@ -9306,7 +9551,7 @@ TM.Glossary = [
     const eq = TM.mainEquity();
     const done = TM.Lessons.list.filter((l) => s.lessons[l.id] && s.lessons[l.id].done).length;
     const rec = TM.Coach.recommend();
-    const tile = (n) => `<a class="tile" href="#${n.id}"><span class="tile-ic">${n.icon}</span><b>${n.label}</b><span class="muted small">${
+    const tile = (n) => `<a class="tile" href="#${n.id}"><span class="tile-ic">${n.icon}</span><b>${n.label}${TM.Pro.canView(n.id) ? '' : ' ' + TM.Pro.tag()}</b><span class="muted small">${
       {
         academy: `${done}/${TM.Lessons.list.length} lessons complete`,
         practice: 'Paper trade 6 simulated stocks',
@@ -9372,6 +9617,7 @@ TM.Glossary = [
   /* ---------------- boot ---------------- */
   function boot() {
     TM.Store.init();
+    TM.Pro.init();
     document.body.classList.toggle('reduce-motion', !!S().settings.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     buildShell();
     TM.Coach.init();
@@ -9384,6 +9630,10 @@ TM.Glossary = [
       if (e.key === 'Escape') U.closeTopModal();
     });
     TM.bus.on('trade:recorded', updateTop);
+    TM.bus.on('pro', () => {
+      buildShell();
+      route();
+    });
     TM.bus.on('xp', updateTop);
     if (!S().onboarded) setTimeout(onboarding, 250);
     TM.Progress.checkAchievements();

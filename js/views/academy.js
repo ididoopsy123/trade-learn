@@ -35,7 +35,8 @@
           <div class="lessons">${ls
             .map((l) => {
               const st = done(l.id) ? 'done' : next && next.id === l.id ? 'next' : unlocked ? 'open' : 'locked';
-              return `<a class="lesson ${st}" href="${unlocked ? '#lesson-' + l.id : '#academy'}" ${unlocked ? '' : 'aria-disabled="true"'}><span class="ls-n">${l.id.replace('-', '.')}</span><span class="ls-b"><b>${U.esc(l.title)}</b><span class="small muted">${l.topics.join(' · ')}</span></span><span class="ls-s">${st === 'done' ? '✓' : st === 'next' ? '▶' : st === 'locked' ? '🔒' : ''}</span></a>`;
+              const proTag = TM.Pro.canLesson(l) ? '' : TM.Pro.tag();
+              return `<a class="lesson ${st}" href="${unlocked ? '#lesson-' + l.id : '#academy'}" ${unlocked ? '' : 'aria-disabled="true"'}><span class="ls-n">${l.id.replace('-', '.')}</span><span class="ls-b"><b>${U.esc(l.title)}</b><span class="small muted">${l.topics.join(' · ')}</span></span>${proTag}<span class="ls-s">${st === 'done' ? '✓' : st === 'next' ? '▶' : st === 'locked' ? '🔒' : ''}</span></a>`;
             })
             .join('')}
             <a class="lesson test ${unlocked ? '' : 'locked'}" href="${unlocked ? '#test-' + L.id : '#academy'}"><span class="ls-n">🧠</span><span class="ls-b"><b>${L.name} — Knowledge Test</b><span class="small muted">${test ? `Best ${test.best}% · ${test.passed ? 'Passed ✓' : 'Not passed yet'}` : '10 questions · pass with 70%'}</span></span><span class="ls-s">${test && test.passed ? '✓' : ''}</span></a>
@@ -52,6 +53,10 @@
     const lesson = TM.Lessons.byId(id);
     if (!lesson) {
       location.hash = '#academy';
+      return;
+    }
+    if (!TM.Pro.canLesson(lesson)) {
+      TM.Pro.wall(el, `Lesson ${id.replace('-', '.')} “${lesson.title}” is part of Pro`);
       return;
     }
     if (!TM.Lessons.unlocked(lesson)) {

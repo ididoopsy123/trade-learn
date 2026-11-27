@@ -12,7 +12,7 @@
       <div class="scen-grid">${TM.Scenarios.list
         .map((sc) => {
           const r = s.scenarios[sc.id];
-          return `<a class="card scen ${r ? 'done' : ''}" href="#scenario-${sc.id}"><div class="scen-h"><span class="scen-l">${sc.id}</span><span class="pill">${sc.tag}</span><span class="diff">${'●'.repeat(sc.diff)}${'○'.repeat(3 - sc.diff)}</span></div><h3>${sc.title}</h3><p class="muted small">${sc.blurb}</p><div class="scen-f">${r ? `<span class="${r.best >= 70 ? 'up' : ''}">Best ${r.best}%</span><span class="muted small">${r.count}× played</span>` : '<span class="muted small">Not played yet</span>'}<span class="btn btn-sm ${r ? 'btn-ghost' : 'btn-primary'}">${r ? 'Replay' : 'Start'} →</span></div></a>`;
+          return `<a class="card scen ${r ? 'done' : ''}" href="#scenario-${sc.id}"><div class="scen-h"><span class="scen-l">${sc.id}</span><span class="pill">${sc.tag}</span>${TM.Pro.canScenario(sc.id) ? '' : TM.Pro.tag()}<span class="diff">${'●'.repeat(sc.diff)}${'○'.repeat(3 - sc.diff)}</span></div><h3>${sc.title}</h3><p class="muted small">${sc.blurb}</p><div class="scen-f">${r ? `<span class="${r.best >= 70 ? 'up' : ''}">Best ${r.best}%</span><span class="muted small">${r.count}× played</span>` : '<span class="muted small">Not played yet</span>'}<span class="btn btn-sm ${r ? 'btn-ghost' : 'btn-primary'}">${r ? 'Replay' : 'Start'} →</span></div></a>`;
         })
         .join('')}</div>`;
   };
@@ -23,6 +23,7 @@
       location.hash = '#scenarios';
       return;
     }
+    if (!TM.Pro.canScenario(id)) return TM.Pro.wall(el, `Scenario ${id} “${sc.title}” is part of Pro`);
     el.innerHTML = `<div class="lesson-top"><a class="btn btn-ghost btn-sm" href="#scenarios">← All scenarios</a><div class="lt-t"><div class="eyebrow">Scenario ${sc.id} · ${sc.tag}</div><h2>${sc.title}</h2></div></div><div class="card scen-play"></div>`;
     const box = el.querySelector('.scen-play');
     const w = TM.W.scenario(box, sc, (r) => {
