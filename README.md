@@ -8,11 +8,11 @@ An interactive trading academy and market simulator. You start with **$10,000 of
 
 - **Website:** serve the folder (for example `python3 -m http.server`). `index.html` is the sales landing page and `app.html` is the app.
 - **Single file:** open `dist/trade-mastery.html` in any browser. No install needed, and it works offline (only the fonts need a connection).
+- **Rebuild the single file:** `node tools/build.js`
 
 ## Selling it
 
 There's a free tier, plus a Pro unlock bought with a license key. Payment setup, hosting, legal pages and pricing are covered step by step in **[SELLING.md](SELLING.md)**. The only file you edit is `js/config.js`.
-- **Rebuild the single file:** `node tools/build.js`
 
 Progress is saved automatically in the browser's localStorage. **Settings → Export / Import** moves a save to another device, and **Settings → Reset** resets the account or everything.
 
