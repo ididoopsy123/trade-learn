@@ -19,7 +19,7 @@
     ],
     3: [
       c('Name this pattern.', ['Head and shoulders', 'Bull flag', 'Double bottom', 'Cup and handle'], 0, 'Left shoulder, higher head, lower right shoulder, then a neckline break.', '3-5', { data: R.headShoulders(205) }),
-      c('Name this pattern.', ['Double bottom', 'Double top', 'Bear flag', 'Rising wedge'], 0, 'Two lows at the same level, then a break above the middle peak.', '3-5', { data: R.doubleBottom(206) }),
+      c('Which pattern does this chart show?', ['Double bottom', 'Double top', 'Bear flag', 'Rising wedge'], 0, 'Two lows at the same level, then a break above the middle peak.', '3-5', { data: R.doubleBottom(206) }),
       c('The bands were very narrow before this move. What happened?', ['A Bollinger squeeze led to a volatility expansion', 'RSI divergence', 'A stop hunt', 'Nothing'], 0, 'Low volatility often precedes high volatility.', '3-3', { data: R.bbSqueeze(207), overlays: { bb: true } }),
       c('RSI is above 70 during a powerful uptrend. What is the best interpretation?', ['Strong momentum; overbought alone is not a reason to short', 'Short immediately', 'The trend is over', 'RSI is broken'], 0, 'In strong trends RSI can stay overbought.', '3-2', { data: R.ema(208), panes: ['rsi'] }),
     ],

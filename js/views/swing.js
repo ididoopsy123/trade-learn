@@ -158,9 +158,10 @@
           <aside class="sw-side">
             <div class="card sw-ticket">
               <div class="seg seg-side" id="sw-side"><button data-v="long" class="on buy">Buy</button><button data-v="short" class="sell">Short</button></div>
-              <label class="fld"><span>Risk % of bankroll</span><input type="number" step="0.1" id="sw-risk" value="1"></label>
-              <label class="fld"><span>Stop-loss <button class="link" type="button" id="sw-sug">below swing</button></span><input type="number" step="0.01" id="sw-stop"></label>
-              <label class="fld"><span>Take-profit <button class="link" type="button" id="sw-2r">2R</button></span><input type="number" step="0.01" id="sw-tp"></label>
+              <div class="tk-guide"><b>How to trade:</b> 1. Pick a stock · 2. Tap <b>below swing</b> · 3. Tap <b>2R</b> · 4. Place order · 5. Press <b>Next day</b></div>
+              <div class="fld"><span><span><label for="sw-risk">Risk % of bankroll</label> ${TM.tip('The % of your bankroll you are willing to lose if the stop-loss is hit. 1% is a sensible beginner choice.')}</span></span><input type="number" step="0.1" id="sw-risk" value="1"></div>
+              <div class="fld"><span><span><label for="sw-stop">Stop-loss</label> ${TM.tip('Stop-loss: the price where you admit you were wrong. If the price reaches it, the trade closes automatically to stop the loss growing.')}</span><button class="link" type="button" id="sw-sug">below swing</button></span><input type="number" step="0.01" id="sw-stop"></div>
+              <div class="fld"><span><span><label for="sw-tp">Take-profit</label> ${TM.tip('Take-profit: the price where you will bank your profit. The trade closes automatically when the price gets there.')}</span><button class="link" type="button" id="sw-2r">2R</button></span><input type="number" step="0.01" id="sw-tp"></div>
               <div class="small" id="sw-calc"></div>
               <button class="btn btn-buy btn-block" id="sw-go">Place order (fills at today's close)</button>
             </div>

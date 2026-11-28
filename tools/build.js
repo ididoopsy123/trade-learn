@@ -14,7 +14,7 @@ const css = read('css/styles.css');
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
 const js = scripts.map((src) => `/* ---- ${src} ---- */\n` + read(src).replace(/<\/script/gi, '<\\/script')).join('\n');
 
-const bodyMatch = html.match(/<body>([\s\S]*?)<script/);
+const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<script/);
 const body = bodyMatch[1].trim();
 const head = {
   title: html.match(/<title>.*?<\/title>/)[0],
@@ -34,7 +34,7 @@ ${head.fonts}
 ${css}
 </style>
 </head>
-<body>
+<body class="booting">
 ${body}
 <script>
 ${js}

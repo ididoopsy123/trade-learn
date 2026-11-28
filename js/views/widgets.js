@@ -22,6 +22,7 @@
           symbol: cfg.symbol || '',
           watermark: 'SIMULATED',
           rightPad: cfg.rightPad == null ? 3 : cfg.rightPad,
+          type: cfg.chartType || 'candle',
         },
         extra
       )
@@ -116,7 +117,24 @@
       const v0 = tf0.last ? agg0.slice(-tf0.last) : agg0;
       C.ch.setData(v0, { fit: true, fitBars: v0.length + 3 });
     }
+    if (cfg.typeToggle) {
+      const seg = U.el('<div class="seg seg-sm"><button data-t="line">Line</button><button data-t="candle" class="on">Candles</button></div>');
+      U.on(seg, 'click', 'button', (e, b) => {
+        U.$$('button', seg).forEach((x) => x.classList.toggle('on', x === b));
+        C.ch.o.type = b.dataset.t;
+        C.ch.req();
+      });
+      bar.prepend(seg);
+    }
     if (!bar.children.length) bar.remove();
+    if (cfg.lineInfo) {
+      const info = U.el('<div class="w-info muted">👆 Tap anywhere on the line to read the price at that moment.</div>');
+      C.ch.o.onCandleClick = (i, k) => {
+        info.innerHTML = `At <b>${U.dow(k.t)} ${U.hm(k.t)}</b> the price was <b class="mono">$${U.price(k.c)}</b>. ${i > 0 ? (k.c >= C.d[i - 1].c ? '<span class="up">It had just gone up.</span>' : '<span class="down">It had just gone down.</span>') : ''}`;
+        C.ch.setMarkers([{ i, kind: 'dot', price: k.c, color: '#f2b84b', ring: true }]);
+      };
+      setTimeout(() => host.appendChild(info));
+    }
     if (cfg.caption) host.insertAdjacentHTML('beforeend', `<p class="w-cap">${cfg.caption}</p>`);
     if (cfg.clickInfo) {
       const info = U.el('<div class="w-info muted">Tap any candle to inspect it.</div>');
@@ -140,6 +158,157 @@
       };
     }
     return { destroy: () => C.ch.destroy(), chart: C.ch };
+  };
+
+
+  /* ---------------- guided tour of a chart screen ---------------- */
+  W.tour = function (host, cfg, done) {
+    hintFor(Object.assign({ hint: 'Tap each numbered circle on the chart, in any order. Each one explains one part of the screen.' }, cfg));
+    host.insertAdjacentHTML('beforeend', `<p class="w-prompt">${cfg.prompt}</p>`);
+    const C = chartIn(host, cfg);
+    const layer = U.el('<div class="tour-layer"></div>');
+    C.box.appendChild(layer);
+    const info = U.el('<div class="tour-info"><span class="tour-n">👆</span><div>Tap circle <b>1</b> to start.</div></div>');
+    host.appendChild(info);
+    const prog = U.el(`<div class="tour-prog small muted">0 / ${cfg.spots.length} explored</div>`);
+    host.appendChild(prog);
+    const seen = new Set();
+    let finished = false;
+    const pos = {
+      priceAxis: (ch) => ({ x: ch.plotW + ch.axisW / 2, y: ch.mainT + ch.mainH * 0.32 }),
+      timeAxis: (ch) => ({ x: ch.plotW * 0.42, y: ch.H - ch.timeH / 2 }),
+      candle: (ch, sp) => {
+        const i = sp.i != null ? sp.i : Math.max(0, ch.count() - 12);
+        return { x: ch.xOf(i), y: Math.max(14, ch.yOf(ch.data[i].h) - 18) };
+      },
+      volume: (ch) => ({ x: ch.plotW * 0.22, y: ch.mainT + ch.mainH - 14 }),
+      last: (ch) => {
+        const k = ch.data[ch.count() - 1];
+        const y = ch.yOf(k.c);
+        return { x: ch.plotW + ch.axisW / 2, y: y > ch.mainT + 40 ? y - 22 : y + 22 };
+      },
+      legend: (ch) => ({ x: Math.min(220, ch.plotW * 0.45), y: ch.mainT + 10 }),
+      overlay: (ch, sp) => {
+        const arr = ch.calcd[sp.k] || [];
+        let i = Math.floor(ch.count() * 0.55);
+        while (i < ch.count() - 1 && arr[i] == null) i++;
+        return { x: ch.xOf(i), y: ch.yOf(arr[i] != null ? arr[i] : ch.data[i].c) + 16 };
+      },
+      zoom: (ch) => ({ x: 52, y: ch.H - 62 }),
+    };
+    const place = () => {
+      const ch = C.ch;
+      if (!ch.plotW) return;
+      layer.innerHTML = cfg.spots
+        .map((sp, k) => {
+          const p = pos[sp.at](ch, sp);
+          return `<button class="tour-dot ${seen.has(k) ? 'seen' : ''}" data-k="${k}" style="left:${p.x}px;top:${p.y}px" aria-label="Explain part ${k + 1}: ${U.esc(sp.t)}">${k + 1}</button>`;
+        })
+        .join('');
+    };
+    U.on(layer, 'click', '.tour-dot', (e, b) => {
+      const k = +b.dataset.k;
+      const sp = cfg.spots[k];
+      seen.add(k);
+      U.$$('.tour-dot', layer).forEach((x) => x.classList.toggle('on', x === b));
+      b.classList.add('seen');
+      info.innerHTML = `<span class="tour-n">${k + 1}</span><div><b>${sp.t}</b><br>${sp.d}</div>`;
+      info.classList.remove('pulse');
+      void info.offsetWidth;
+      info.classList.add('pulse');
+      prog.textContent = `${seen.size} / ${cfg.spots.length} explored`;
+      U.sound('click');
+      if (!finished && seen.size === cfg.spots.length) {
+        finished = true;
+        prog.innerHTML = '<span class="up">✓ You know every part of a chart screen. You will see this layout everywhere in the app.</span>';
+        done({ ok: true });
+      }
+    });
+    const ro = new ResizeObserver(() => requestAnimationFrame(place));
+    ro.observe(C.box);
+    C.box.addEventListener('pointerup', () => setTimeout(place, 30));
+    C.box.addEventListener('wheel', U.debounce(place, 80));
+    setTimeout(place, 60);
+    return {
+      destroy() {
+        ro.disconnect();
+        C.ch.destroy();
+      },
+    };
+  };
+
+  /* ---------------- first trade trainer (buy → watch P&L → sell) ---------------- */
+  W.minitrade = function (host, cfg, done) {
+    hintFor(Object.assign({ hint: 'Press Buy. Watch "Unrealised P&L" go up and down as the price moves. When you are ready, press Sell to lock in the result.' }, cfg));
+    host.insertAdjacentHTML(
+      'beforeend',
+      `<p class="w-prompt">${cfg.prompt}</p>
+      <div class="mt">
+        <div class="mt-chart"><div class="mt-px"><span class="muted small">SIMCO · simulated price</span><b class="mono" id="mt-p">$50.00</b></div><canvas id="mt-cv"></canvas></div>
+        <div class="mt-side">
+          <div class="mt-row"><span>Cash</span><b class="mono" id="mt-cash"></b></div>
+          <div class="mt-row"><span>Shares you own</span><b class="mono" id="mt-sh"></b></div>
+          <div class="mt-row"><span>Value of your shares</span><b class="mono" id="mt-val"></b></div>
+          <div class="mt-row hl"><span>Unrealised P&L ${TM.tip('Your profit or loss RIGHT NOW if you sold this second. It changes with every price move and is not locked in yet.')}</span><b class="mono" id="mt-un"></b></div>
+          <div class="mt-row"><span>Realised P&L ${TM.tip('Profit or loss you have locked in by selling. It no longer changes.')}</span><b class="mono" id="mt-re"></b></div>
+          <div class="mt-row"><span>Equity ${TM.tip('Cash + the value of your shares. Your total account value.')}</span><b class="mono" id="mt-eq"></b></div>
+          <div class="btn-row"><button class="btn btn-buy" id="mt-buy">Buy 10 shares</button><button class="btn btn-sell" id="mt-sell" disabled>Sell 10 shares</button></div>
+          <div class="mt-step small" id="mt-step">Step 1: press <b>Buy 10 shares</b>.</div>
+        </div>
+      </div>`
+    );
+    const $ = (id) => host.querySelector('#' + id);
+    const r = U.rng(cfg.seed || 11);
+    let p = 50,
+      cash = 1000,
+      pos = null,
+      realised = 0,
+      rounds = 0;
+    const hist = [50];
+    const render = () => {
+      $('mt-p').textContent = '$' + p.toFixed(2);
+      const val = pos ? pos.q * p : 0;
+      const un = pos ? (p - pos.e) * pos.q : 0;
+      $('mt-cash').textContent = U.money(cash);
+      $('mt-sh').textContent = pos ? `${pos.q} @ $${pos.e.toFixed(2)}` : '0';
+      $('mt-val').textContent = U.money(val);
+      $('mt-un').textContent = pos ? U.smoney(un) : '—';
+      $('mt-un').className = 'mono ' + U.cls(un);
+      $('mt-re').textContent = U.smoney(realised);
+      $('mt-re').className = 'mono ' + U.cls(realised);
+      $('mt-eq').textContent = U.money(cash + val);
+      U.lineChart($('mt-cv'), hist, { baseline: pos ? pos.e : undefined, color: pos ? undefined : '#7fb0ff' });
+    };
+    const iv = setInterval(() => {
+      p = Math.max(30, p * (1 + 0.0007 + U.gauss(r) * 0.006));
+      hist.push(p);
+      if (hist.length > 80) hist.shift();
+      render();
+    }, 350);
+    $('mt-buy').onclick = () => {
+      pos = { q: 10, e: p };
+      cash -= p * 10;
+      $('mt-buy').disabled = true;
+      $('mt-sell').disabled = false;
+      $('mt-step').innerHTML = `Step 2: you now <b>own 10 shares</b> bought at $${p.toFixed(2)}. Watch <b>Unrealised P&L</b> change, then press <b>Sell</b>. The dotted line on the chart is your buy price.`;
+      U.sound('fill');
+      render();
+    };
+    $('mt-sell').onclick = () => {
+      const pnl = (p - pos.e) * pos.q;
+      realised += pnl;
+      cash += p * pos.q;
+      pos = null;
+      rounds++;
+      $('mt-buy').disabled = false;
+      $('mt-sell').disabled = true;
+      $('mt-step').innerHTML = `${pnl >= 0 ? '<span class="up">✓ Profit locked in!</span>' : '<span class="down">Loss locked in.</span>'} You sold for ${U.smoney(pnl)}. That is now <b>realised</b>: it won't change any more. ${rounds === 1 ? 'You just completed a full trade: <b>buy → hold → sell</b>. You can try again.' : ''}`;
+      U.sound(pnl >= 0 ? 'win' : 'loss');
+      render();
+      if (rounds === 1) done({ ok: true });
+    };
+    render();
+    return { destroy: () => clearInterval(iv) };
   };
 
   /* ---------------- sort items into buckets ---------------- */

@@ -107,6 +107,7 @@
       TM.Coach.setContext({ view: 'lesson', hint: null, label: 'Lesson ' + id.replace('-', '.') });
       if (st.type === 'learn') {
         body.insertAdjacentHTML('beforeend', `<h3>${st.title}</h3><div class="learn-text">${st.body}</div>`);
+        TM.glossify(body.querySelector('.learn-text'));
         if (st.visual) {
           const v = U.el('<div class="learn-visual"></div>');
           body.appendChild(v);

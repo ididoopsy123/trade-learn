@@ -20,7 +20,7 @@
 
     el.innerHTML = `
       ${isCrypto ? '<div class="cx-strip" id="cx-strip"></div>' : ''}
-      <div class="term">
+      <div class="term ${S().settings.beginner !== false ? 'beginner' : ''}">
         <aside class="term-watch card"><div class="tw-h"><b>${isCrypto ? 'Crypto pairs' : 'Watchlist'}</b><span class="sim-tag">SIM</span></div><div class="tw-list"></div></aside>
         <section class="term-center">
           <div class="term-head card">
@@ -29,8 +29,9 @@
           </div>
           <div class="term-tools">
             <div class="seg seg-sm" id="tf">${Object.keys(TM.Live.TF).map((t) => `<button data-v="${t}">${t}</button>`).join('')}</div>
-            <div class="tg-row" id="ind">${Object.keys(IND_NAMES).map((k) => `<button class="tg" data-k="${k}">${IND_NAMES[k]}</button>`).join('')}</div>
-            <div class="tg-row"><button class="tg" id="draw">✎ Draw level</button><button class="tg" id="clear-lv" title="Remove your drawn levels">Clear levels</button></div>
+            <label class="mode-sw" title="Beginner mode hides advanced tools"><span>Beginner mode</span><span class="sw"><input type="checkbox" id="beg-mode" ${S().settings.beginner !== false ? 'checked' : ''}><i></i></span></label>
+            <div class="tg-row" id="ind">${Object.keys(IND_NAMES).map((k) => `<button class="tg ${['ema9', 'ema20'].includes(k) ? '' : 'adv'}" data-k="${k}">${IND_NAMES[k]}</button>`).join('')}</div>
+            <div class="tg-row adv"><button class="tg" id="draw">✎ Draw level</button><button class="tg" id="clear-lv" title="Remove your drawn levels">Clear levels</button></div>
           </div>
           <div class="term-chart card"><div class="tc-box"></div></div>
           <div class="term-tabs card">
@@ -40,14 +41,18 @@
         </section>
         <aside class="term-ticket card">
           <div class="acct-mini"></div>
+          <div class="tk-guide beg-only"><b>How to trade:</b> 1. Tap <b>suggest</b> to set a stop-loss · 2. Tap <b>2R</b> to set a target · 3. Press <b>Buy</b></div>
+          <div class="fld-h"><span class="muted small">Direction</span>${TM.tip('Buy (long) if you think the price will go UP. Sell short if you think it will go DOWN. Beginners: start with Buy.')}</div>
           <div class="seg seg-side" id="tk-side"><button data-v="long" class="on buy">Buy / Long</button><button data-v="short" class="sell">Sell / Short</button></div>
-          <div class="seg seg-sm" id="tk-type"><button data-v="market" class="on">Market</button><button data-v="limit">Limit</button></div>
+          <div class="fld-h adv"><span class="muted small">Order type</span>${TM.tip('Market = buy right now at the current price. Limit = only buy if the price reaches a price you choose.')}</div>
+          <div class="seg seg-sm adv" id="tk-type"><button data-v="market" class="on">Market</button><button data-v="limit">Limit</button></div>
           <label class="fld" id="tk-limit-f" hidden>Limit price<input type="number" step="any" id="tk-limit"></label>
-          <div class="fld"><span>Position size</span><div class="seg seg-sm" id="tk-size"><button data-v="risk" class="on">Risk %</button><button data-v="qty">${isCrypto ? 'Coins' : 'Shares'}</button><button data-v="amount">$ Value</button></div></div>
-          <label class="fld" id="tk-sizef"><span id="tk-size-l">Risk % of account</span><input type="number" step="any" id="tk-sizev" value="1"></label>
-          <label class="fld"><span>Stop-loss <button type="button" class="link" id="tk-atr" title="Suggest a stop beyond the recent swing">suggest</button></span><input type="number" step="any" id="tk-stop" placeholder="Where are you wrong?"></label>
-          <label class="fld"><span>Take-profit <button type="button" class="link" id="tk-2r" title="Set target at 2× the stop distance">2R</button></span><input type="number" step="any" id="tk-target" placeholder="Planned exit"></label>
-          ${isCrypto ? `<label class="fld"><span>Leverage <b class="mono" id="tk-lev-v">2×</b></span><input type="range" min="1" max="25" value="2" id="tk-lev"></label>` : ''}
+          <div class="fld adv"><span>Position size ${TM.tip("How big the trade is. 'Risk %' is safest: the app works out the size so that, if your stop-loss is hit, you lose exactly that % of your account.")}</span><div class="seg seg-sm" id="tk-size"><button data-v="risk" class="on">Risk %</button><button data-v="qty">${isCrypto ? 'Coins' : 'Shares'}</button><button data-v="amount">$ Value</button></div></div>
+          <div class="fld" id="tk-sizef"><span><label for="tk-sizev" id="tk-size-l">Risk % of account</label> ${TM.tip('The % of your account you are willing to lose if the trade goes wrong. 1% is a sensible beginner choice: on a $10,000 account that is $100.')}</span><input type="number" step="any" id="tk-sizev" value="1"></div>
+          <div class="fld"><span><span><label for="tk-stop">Stop-loss</label> ${TM.tip("Stop-loss: the price where you admit you were wrong. If the price reaches it, the trade closes automatically to stop the loss growing. Tap 'suggest' to place one for you.")}</span><button type="button" class="link" id="tk-atr" title="Suggest a stop beyond the recent swing">suggest</button></span><input type="number" step="any" id="tk-stop" placeholder="Where are you wrong?"></div>
+          <div class="fld"><span><span><label for="tk-target">Take-profit</label> ${TM.tip("Take-profit: the price where you will take your profit. If the price reaches it, the trade closes automatically. Tap '2R' to set a target twice as far away as your stop.")}</span><button type="button" class="link" id="tk-2r" title="Set target at 2× the stop distance">2R</button></span><input type="number" step="any" id="tk-target" placeholder="Planned exit"></div>
+          ${isCrypto ? `<label class="fld"><span><span>Leverage ${TM.tip('Leverage borrows money so you can trade bigger. 2× doubles both your gains AND your losses. Keep it at 1–2× while learning.')}</span><b class="mono" id="tk-lev-v">2×</b></span><input type="range" min="1" max="25" value="2" id="tk-lev"></label>` : ''}
+          <div class="fld-h"><span class="muted small">Trade summary</span>${TM.tip("A summary of the trade before you place it. 'Risk if stopped' is what you lose if the stop-loss is hit. 'Reward : Risk' compares your possible gain to that loss. Aim for 2 : 1 or better.")}</div>
           <div class="tk-sum"></div>
           <ul class="tk-warn"></ul>
           <button class="btn btn-buy btn-block btn-lg" id="tk-go">Buy</button>
@@ -123,13 +128,29 @@
 
     /* -------- rendering -------- */
     function renderWatch() {
-      $('.tw-list').innerHTML = assets
-        .map((a) => {
-          const p = TM.Live.price(a.sym);
-          const ch = TM.Live.change(a.sym);
-          return `<button class="tw-row ${a.sym === ui.sym ? 'on' : ''}" data-s="${a.sym}"><span class="tw-s"><b>${isCrypto ? a.pair : a.sym}</b><small class="muted">${a.name}</small></span><span class="tw-p mono">${U.price(p)}<small class="${U.cls(ch)}">${U.pct(ch)}</small></span></button>`;
-        })
-        .join('');
+      const list = $('.tw-list');
+      if (!list.children.length) {
+        list.innerHTML = assets.map((a) => `<button class="tw-row" data-s="${a.sym}"><span class="tw-s"><b>${isCrypto ? a.pair : a.sym}</b><small class="muted">${a.name}</small></span><span class="tw-p mono"><span class="tw-px"></span><small></small></span></button>`).join('');
+      }
+      // update numbers in place (no rebuild = no flicker, hover and focus stay put)
+      U.$$('.tw-row', list).forEach((row) => {
+        const sym = row.dataset.s;
+        const p = TM.Live.price(sym);
+        const ch = TM.Live.change(sym);
+        row.classList.toggle('on', sym === ui.sym);
+        const px = row.querySelector('.tw-px');
+        const prev = +px.dataset.p || p;
+        px.textContent = U.price(p);
+        px.dataset.p = p;
+        if (p !== prev) {
+          px.classList.remove('tick-up', 'tick-down');
+          void px.offsetWidth;
+          px.classList.add(p > prev ? 'tick-up' : 'tick-down');
+        }
+        const sm = row.querySelector('small:last-child');
+        sm.className = U.cls(ch);
+        sm.textContent = U.pct(ch);
+      });
     }
     function renderHead() {
       const d = def();
@@ -477,6 +498,17 @@
       b.classList.toggle('on');
       TM.Store.save();
     });
+    $('#beg-mode').onchange = (e) => {
+      S().settings.beginner = e.target.checked;
+      TM.Store.save();
+      el.querySelector('.term').classList.toggle('beginner', e.target.checked);
+      if (e.target.checked) {
+        // back to the safe defaults
+        U.$$('#tk-type button', el)[0].click();
+        U.$$('#tk-size button', el)[0].click();
+      }
+      chart.resize();
+    };
     $('#draw').onclick = () => {
       drawMode = !drawMode;
       chart.mode = drawMode ? 'level' : 'normal';

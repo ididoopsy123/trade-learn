@@ -781,9 +781,218 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 .pro-key input { font-family: var(--f-mono); font-size: 0.85rem; }
 @media (max-width: 640px) { .pro-key { flex-direction: column; align-items: stretch; } }
 
+/* ---------- beginner help layer ---------- */
+.chart-help { position: absolute; top: 34px; right: 72px; display: flex; align-items: center; gap: 6px; background: rgba(77, 141, 255, 0.16); border: 1px solid rgba(77, 141, 255, 0.5); color: #cfe0ff; border-radius: 20px; padding: 3px 10px 3px 4px; font: 600 0.74rem var(--f-body); cursor: pointer; z-index: 3; transition: background 0.15s, transform 0.15s; }
+.chart-help b { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 0.72rem; }
+.chart-help:hover { background: rgba(77, 141, 255, 0.28); transform: translateY(-1px); }
+@media (max-width: 520px) { .chart-help span { display: none; } .chart-help { padding: 3px; right: 60px; } }
+.ch-help h4 { margin: 18px 0 8px; }
+.chh-grid { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
+.chh-svg { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.chh-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+.chh-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.chh-list li { display: flex; gap: 10px; align-items: flex-start; background: var(--panel2); border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; }
+.sw-l { width: 22px; height: 4px; border-radius: 2px; flex: none; margin-top: 8px; }
+.mk { width: 0; height: 0; flex: none; margin-top: 5px; border-left: 7px solid transparent; border-right: 7px solid transparent; }
+.mk-up { border-bottom: 10px solid var(--green); }
+.mk-dn { border-top: 10px solid var(--red); }
+.mk-dot { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--gold); }
+.chh-ctl { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; list-style: none; margin: 0; font-size: 0.88rem; color: var(--muted); }
+kbd { background: var(--raise); border: 1px solid var(--line2); border-radius: 5px; padding: 1px 6px; font: 600 0.78rem var(--f-mono); color: var(--text); }
+@media (max-width: 700px) { .chh-grid { grid-template-columns: 1fr; } }
+.tip { width: 17px; height: 17px; border-radius: 50%; border: 1px solid var(--line2); background: var(--raise); color: var(--muted); font: 700 0.66rem var(--f-body); cursor: pointer; display: inline-grid; place-items: center; vertical-align: middle; padding: 0; margin-left: 2px; transition: all 0.15s; }
+.tip:hover, .tip:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+.gl { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: help; border-bottom: 1.5px dotted var(--accent); }
+.gl:hover { color: #cfe0ff; background: var(--accent-d); }
+.gl-demo { border-bottom: 1.5px dotted var(--accent); }
+.tip-pop { position: fixed; z-index: 400; background: var(--panel2); border: 1px solid var(--line2); border-radius: 12px; padding: 12px 34px 12px 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); font-size: 0.88rem; opacity: 0; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s; }
+.tip-pop.show { opacity: 1; transform: none; }
+.tip-pop p { margin: 4px 0 6px; color: #c9d1dc; }
+.tip-pop p:last-of-type { margin-bottom: 0; }
+.tip-x { position: absolute; top: 6px; right: 6px; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 0.85rem; }
+.fld-h { display: flex; align-items: center; gap: 4px; margin-bottom: -6px; }
+.fld > span > span { display: inline-flex; align-items: center; gap: 4px; }
+.fld label { cursor: pointer; }
+.tk-guide { background: var(--accent-d); border: 1px solid rgba(77, 141, 255, 0.35); border-radius: 9px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.45; }
+.term:not(.beginner) .beg-only { display: none; }
+.term.beginner .adv { display: none !important; }
+.mode-sw { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 3px 4px 3px 10px; cursor: pointer; }
+.mode-sw .sw { width: 36px; height: 20px; }
+.mode-sw .sw i::after { width: 12px; height: 12px; }
+.mode-sw .sw input:checked + i::after { transform: translateX(16px); }
+.view-intro { max-width: 1500px; width: 100%; margin: 0 auto; padding: 16px max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px)); }
+.intro-card { display: flex; gap: 14px; align-items: flex-start; background: linear-gradient(135deg, rgba(77, 141, 255, 0.12), rgba(22, 199, 132, 0.06)); border: 1px solid rgba(77, 141, 255, 0.35); border-radius: 14px; padding: 14px 16px; animation: fadeIn 0.35s ease; transition: opacity 0.25s, transform 0.25s; }
+.intro-card.bye { opacity: 0; transform: translateY(-6px); }
+.intro-ic { font-size: 1.5rem; }
+.intro-b { flex: 1; min-width: 0; }
+.intro-b ol { margin: 6px 0 0; padding-left: 20px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 3px; color: #c9d1dc; }
+.help-ol { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 640px) { .intro-card { flex-wrap: wrap; } .intro-card .intro-ok { width: 100%; } }
+/* tour */
+.w-chart { position: relative; }
+.tour-layer { position: absolute; inset: 0; pointer-events: none; }
+.tour-dot { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: var(--accent); color: #fff; font: 800 0.8rem var(--f-display); cursor: pointer; pointer-events: auto; box-shadow: 0 0 0 0 rgba(77, 141, 255, 0.6); animation: ping 1.8s infinite; z-index: 4; }
+.tour-dot.seen { background: var(--green); animation: none; }
+.tour-dot.on { transform: translate(-50%, -50%) scale(1.18); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.15); }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(77, 141, 255, 0.55); } 70% { box-shadow: 0 0 0 12px rgba(77, 141, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(77, 141, 255, 0); } }
+.tour-info { display: flex; gap: 12px; align-items: flex-start; background: var(--panel2); border: 1px solid var(--line2); border-radius: 10px; padding: 12px 14px; margin-top: 10px; min-height: 64px; }
+.tour-info.pulse { animation: fadeIn 0.3s ease; }
+.tour-n { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font: 800 0.85rem var(--f-display); flex: none; }
+.tour-prog { margin-top: 6px; }
+/* first trade trainer */
+.mt { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+.mt-chart { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.mt-px { display: flex; justify-content: space-between; align-items: baseline; }
+.mt-px b { font-size: 1.6rem; }
+#mt-cv { width: 100%; height: 190px; display: block; }
+.mt-side { display: flex; flex-direction: column; gap: 4px; }
+.mt-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-radius: 7px; font-size: 0.9rem; }
+.mt-row span { color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+.mt-row.hl { background: var(--panel2); }
+.mt-step { background: var(--accent-d); border-radius: 8px; padding: 9px 11px; margin-top: 6px; }
+@media (max-width: 700px) { .mt { grid-template-columns: 1fr; } }
+/* simple diagrams */
+.flow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.flow-c { background: var(--panel2); border: 1px solid var(--line2); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; min-width: 110px; }
+.flow-t { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.flow-a { color: var(--muted); font-size: 0.85rem; }
+.flow-r { font-weight: 700; }
+.cmp3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.cmp3 > div { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.cmp3 p { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); }
+@media (max-width: 640px) { .cmp3 { grid-template-columns: 1fr; } }
+
+/* ---------- login / accounts ---------- */
+body.booting #app, body.booting #coach, body.logged-out #app, body.logged-out #coach { display: none; }
+.auth { position: fixed; inset: 0; z-index: 500; display: grid; grid-template-columns: 1.1fr 1fr; background: radial-gradient(90% 120% at 0% 0%, rgba(77, 141, 255, 0.14), transparent 60%), radial-gradient(80% 100% at 100% 100%, rgba(22, 199, 132, 0.10), transparent 60%), var(--bg); overflow-y: auto; opacity: 0; transition: opacity 0.4s ease; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.auth.show { opacity: 1; }
+.auth.bye { opacity: 0; transform: scale(1.01); transition: opacity 0.35s, transform 0.35s; }
+.auth-bg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.16; pointer-events: none; }
+.auth-brand { position: relative; padding: 56px 56px; display: flex; flex-direction: column; justify-content: center; gap: 22px; max-width: 640px; justify-self: end; }
+.auth-brand .logo { padding: 0; }
+.auth-brand h1 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0; }
+.auth-brand h1 em { font-style: normal; color: var(--green); }
+.auth-points { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.auth-points li { display: flex; gap: 14px; align-items: flex-start; }
+.auth-points li > span { font-size: 1.3rem; width: 42px; height: 42px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); display: grid; place-items: center; flex: none; }
+.auth-points b { display: block; font-size: 1rem; }
+.auth-points small { color: var(--muted); font-size: 0.88rem; }
+.auth-card { position: relative; align-self: center; justify-self: start; width: min(440px, calc(100vw - 32px)); margin: 40px 56px 40px 24px; background: rgba(17, 22, 30, 0.88); backdrop-filter: blur(16px); border: 1px solid var(--line2); border-radius: 20px; padding: 26px; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5); animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.auth-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--bg2); border: 1px solid var(--line2); border-radius: 12px; padding: 4px; margin-bottom: 20px; }
+.auth-tabs button { position: relative; z-index: 1; background: none; border: 0; color: var(--muted); font: 600 0.92rem var(--f-body); padding: 9px; cursor: pointer; transition: color 0.2s; }
+.auth-tabs button.on { color: #fff; }
+.auth-ind { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); background: var(--raise); border-radius: 9px; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.auth-tabs[data-on='up'] .auth-ind { transform: translateX(100%); }
+.auth-tabs[data-on='forgot'] .auth-ind { opacity: 0; }
+.auth-form { display: flex; flex-direction: column; gap: 14px; animation: fadeIn 0.3s ease; }
+.auth-form h2 { margin: 0; font-size: 1.4rem; }
+.auth-form > p { margin: -8px 0 4px; }
+.auth-form .fld { font-size: 0.84rem; color: #c3cbd7; }
+.auth-form input { padding: 11px 12px; font-size: 0.95rem; border-radius: 10px; }
+.pw { position: relative; display: block; }
+.pw input { padding-right: 64px; }
+.pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: var(--raise); border: 0; color: var(--muted); border-radius: 7px; padding: 4px 9px; font: 600 0.75rem var(--f-body); cursor: pointer; }
+.pw-meter { height: 4px; background: var(--raise); border-radius: 4px; overflow: hidden; margin-top: -6px; }
+.pw-meter i { display: block; height: 100%; width: 0; background: var(--red); transition: width 0.3s, background 0.3s; }
+.pw-meter i.ok { background: var(--gold); }
+.pw-meter i.good { background: var(--green); }
+.auth-forgot, .auth-back { align-self: center; font-size: 0.85rem; }
+.auth-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; animation: fadeIn 0.25s; }
+.auth-msg.show { display: block; }
+.auth-msg.bad { background: var(--red-d); border: 1px solid rgba(240, 70, 90, 0.4); }
+.auth-msg.good { background: var(--green-d); border: 1px solid rgba(22, 199, 132, 0.4); }
+.auth-demo { margin: 16px 0 0; font-size: 0.78rem; color: var(--muted); background: var(--gold-d); border: 1px solid rgba(242, 184, 75, 0.3); border-radius: 10px; padding: 8px 10px; }
+.spin { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: -2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 900px) {
+  .auth { grid-template-columns: 1fr; align-content: start; }
+  .auth-brand { justify-self: stretch; padding: 28px 20px 0; gap: 14px; max-width: none; }
+  .auth-brand h1 { font-size: 1.7rem; }
+  .auth-points { display: none; }
+  .auth-card { justify-self: center; margin: 20px 16px 40px; padding: 20px; }
+}
+/* account menu */
+.acct { position: relative; }
+.avatar { position: relative; width: 36px; height: 36px; border-radius: 50%; border: 0; background: linear-gradient(135deg, #2c63d8, #4d8dff); color: #fff; font: 700 0.95rem var(--f-display); cursor: pointer; display: grid; place-items: center; flex: none; transition: transform 0.15s, box-shadow 0.15s; }
+.avatar:hover { transform: scale(1.05); box-shadow: 0 0 0 3px var(--accent-d); }
+.avatar.lg { width: 44px; height: 44px; font-size: 1.1rem; cursor: default; }
+.av-pro { position: absolute; bottom: -4px; right: -8px; font: 700 0.5rem var(--f-mono); background: linear-gradient(90deg, var(--gold), #ffd788); color: #1a1405; border-radius: 4px; padding: 1px 3px; font-style: normal; }
+.acct-menu { position: absolute; right: 0; top: calc(100% + 10px); width: 270px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); padding: 8px; display: flex; flex-direction: column; z-index: 60; animation: drop 0.18s ease; }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.am-h { display: flex; gap: 12px; align-items: center; padding: 8px; }
+.am-h > div:last-child { display: flex; flex-direction: column; min-width: 0; }
+.am-h span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.am-plan { display: flex; justify-content: space-between; align-items: center; padding: 8px; margin: 2px 0 6px; border-radius: 10px; background: var(--bg2); }
+.acct-menu > button, .acct-menu > a { background: none; border: 0; text-align: left; color: var(--text); padding: 9px 10px; border-radius: 8px; font: 500 0.9rem var(--f-body); cursor: pointer; text-decoration: none !important; }
+.acct-menu > button:hover, .acct-menu > a:hover { background: var(--raise); }
+.am-out { color: #ff8d9b !important; border-top: 1px solid var(--line) !important; border-radius: 0 0 8px 8px !important; margin-top: 4px; }
+.pro-acct { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--panel2); border-radius: 10px; padding: 10px 12px; }
+/* welcome */
+.onb-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0 10px; }
+.onb-steps div { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.onb-steps span { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font: 800 0.8rem var(--f-display); margin-bottom: 4px; }
+.onb-steps small { color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 640px) { .onb-steps { grid-template-columns: 1fr; } }
+
+/* ---------- design & motion polish ---------- */
+.nav-g { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); font-weight: 700; padding: 14px 10px 4px; }
+.nav a { transition: background 0.15s, color 0.15s, padding 0.15s; }
+.nav a:hover { padding-left: 13px; }
+.side-up { display: flex; flex-direction: column; text-align: left; gap: 2px; background: linear-gradient(135deg, rgba(242, 184, 75, 0.18), rgba(242, 184, 75, 0.05)); border: 1px solid rgba(242, 184, 75, 0.4); border-radius: 12px; padding: 10px 12px; color: var(--text); cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
+.side-up:hover { transform: translateY(-1px); border-color: var(--gold); }
+.side-up b { color: var(--gold); font-size: 0.9rem; }
+.side-up span { font-size: 0.75rem; color: var(--muted); }
+body.app-ready .view { animation: viewIn 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.card { transition: border-color 0.2s, box-shadow 0.2s; }
+.btn { transition: background 0.15s, border-color 0.15s, transform 0.08s, box-shadow 0.15s; }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(77, 141, 255, 0.35); }
+.btn-buy:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(22, 199, 132, 0.3); }
+.btn-sell:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(240, 70, 90, 0.3); }
+.opt { transition: border-color 0.15s, background 0.15s, transform 0.12s; }
+.opt:hover:not(:disabled) { transform: translateX(3px); }
+.modal-wrap { backdrop-filter: blur(4px); }
+.tile { transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+.tile:hover { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); }
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #232b38; border-radius: 10px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: #2f394a; }
+/* dashboard path */
+.path-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-top: 14px; }
+.ps { flex: 1 0 96px; display: flex; flex-direction: column; gap: 5px; padding: 9px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.22); border: 1px solid var(--line); color: var(--text); text-decoration: none !important; font-size: 0.78rem; transition: border-color 0.15s, transform 0.15s; }
+.ps:hover { border-color: var(--accent); transform: translateY(-2px); }
+.ps b { font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps .xpbar { height: 4px; }
+.ps.cur { border-color: var(--accent); background: var(--accent-d); }
+.ps.done .xpbar i { background: var(--green); }
+.ps.lock { opacity: 0.5; }
+.tile-g { display: flex; flex-direction: column; gap: 10px; }
+.tile-g h4 { margin: 6px 0 0; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.hero-l, .hero-r { min-width: 0; }
+.tw-px { display: block; border-radius: 4px; padding: 0 3px; margin-right: -3px; }
+.tick-up { animation: tickUp 0.7s ease; }
+.tick-down { animation: tickDown 0.7s ease; }
+@keyframes tickUp { 0% { background: rgba(22, 199, 132, 0.35); } 100% { background: transparent; } }
+@keyframes tickDown { 0% { background: rgba(240, 70, 90, 0.35); } 100% { background: transparent; } }
+.lesson, .scen, .test-card, .ch, .ach, .stat { transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+.lesson:hover:not([aria-disabled]) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3); }
+.stp i { transition: background 0.3s; }
+.xpbar i { transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.toast { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s; }
+#top { transition: background 0.2s; }
+#top-stats { overflow: hidden; }
+@media (max-width: 520px) {
+  .bal-chip { display: none; }
+  #top { gap: 8px; }
+  .daybar.big small { display: none; }
+  .daybar span { font-size: 0.66rem; }
+}
+
 </style>
 </head>
-<body>
+<body class="booting">
 <div id="app">
   <aside id="side" aria-label="Main menu"></aside>
   <div id="scrim"></div>
@@ -822,12 +1031,20 @@ window.TM_CONFIG = {
   /* Support contact shown to buyers (plain text, shown on the page). */
   supportEmail: 'support@example.com',
 
+  /* ---- Accounts ----
+     Leave empty for DEMO accounts (saved on each device only, nothing to set up).
+     Fill in both to switch on real online accounts with Supabase (see SELLING.md, step 2). */
+  auth: {
+    supabaseUrl: '', // e.g. 'https://abcdefgh.supabase.co'
+    supabaseAnonKey: '', // the "anon public" key from Supabase → Project Settings → API (safe to publish)
+  },
+
   /* ---- What is free ----
      Everything not listed here needs Pro. */
   free: {
-    lessonLevels: [1, 2], // Academy levels that are free
+    lessonLevels: [0, 1, 2], // Academy levels that are free
     scenarios: ['A', 'F'], // free market scenarios
-    testLevels: [1, 2], // free knowledge tests
+    testLevels: [0, 1, 2], // free knowledge tests
     views: ['home', 'academy', 'practice', 'portfolio', 'challenges', 'achievements', 'journal', 'tests', 'scenarios', 'lesson'],
   },
 };
@@ -1190,7 +1407,8 @@ TM.Views = TM.Views || {};
 /* TRADE MASTERY — persistent game state (localStorage, versioned, safe) */
 (function () {
   'use strict';
-  const KEY = 'tradeMastery.save.v1';
+  const BASE = 'tradeMastery.save.v1';
+  let KEY = BASE; // becomes BASE + ':' + accountId once someone signs in
   const START_CASH = 10000;
 
   function newAccount(cash = START_CASH) {
@@ -1271,7 +1489,12 @@ TM.Views = TM.Views || {};
   let storageOk = true;
   function load() {
     try {
-      const raw = localStorage.getItem(KEY);
+      let raw = localStorage.getItem(KEY);
+      // the first account on this device adopts progress made before accounts existed
+      if (!raw && KEY !== BASE && !localStorage.getItem(BASE + '.claimed')) {
+        raw = localStorage.getItem(BASE);
+        if (raw) localStorage.setItem(BASE + '.claimed', KEY);
+      }
       if (raw) return merge(defaults(), JSON.parse(raw));
     } catch (e) {
       storageOk = false;
@@ -1284,11 +1507,14 @@ TM.Views = TM.Views || {};
     s: null,
     START_CASH,
     newAccount,
-    init() {
+    init(accountId) {
+      KEY = accountId ? BASE + ':' + accountId : BASE;
       this.s = load();
     },
     storageOk: () => storageOk,
     saveNow() {
+      this.s.savedAt = Date.now();
+      if (TM.Auth && TM.Auth.queueSync) TM.Auth.queueSync();
       try {
         localStorage.setItem(KEY, JSON.stringify(this.s));
         storageOk = true;
@@ -1311,6 +1537,13 @@ TM.Views = TM.Views || {};
       this.s = defaults();
       this.saveNow();
     },
+    replace(obj) {
+      // used by cloud sync when the server copy is newer
+      this.s = merge(defaults(), obj);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(this.s));
+      } catch (e) {}
+    },
     exportData() {
       return JSON.stringify(this.s);
     },
@@ -1328,6 +1561,252 @@ TM.Views = TM.Views || {};
   Store.save = TM.U.debounce(() => Store.saveNow(), 400);
   window.addEventListener('beforeunload', () => Store.s && Store.saveNow());
   document.addEventListener('visibilitychange', () => document.hidden && Store.s && Store.saveNow());
+})();
+
+/* ---- js/core/auth.js ---- */
+/* TRADE MASTERY — accounts.
+   Two modes, chosen automatically from js/config.js:
+   • Supabase (real accounts): set auth.supabaseUrl + auth.supabaseAnonKey. Users sign up with email + password,
+     their progress syncs to the cloud, and Pro is read from their profile (set by the Lemon Squeezy webhook, see SELLING.md).
+   • Demo (no server): accounts are stored in THIS browser only. Good for testing; not a real login system.
+   Talks to Supabase's REST API directly with fetch, so no extra library is needed. */
+(function () {
+  'use strict';
+  const U = TM.U;
+  const C = () => window.TM_CONFIG.auth || {};
+  const SESSION = 'tradeMastery.session';
+  const ACCOUNTS = 'tradeMastery.accounts';
+
+  const ls = {
+    get(k) {
+      try {
+        return JSON.parse(localStorage.getItem(k) || 'null');
+      } catch (e) {
+        return null;
+      }
+    },
+    set(k, v) {
+      try {
+        v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v));
+      } catch (e) {}
+    },
+  };
+  async function sha256(text) {
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    } catch (e) {
+      // very old browsers / insecure context: simple fallback (demo mode only)
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+      return 'f' + (h >>> 0).toString(16);
+    }
+  }
+  const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+
+  /* ---------------- Supabase REST helpers ---------------- */
+  async function sb(path, { method = 'GET', body, token, headers = {} } = {}) {
+    const c = C();
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(c.supabaseUrl.replace(/\/$/, '') + path, {
+        method,
+        headers: Object.assign({ apikey: c.supabaseAnonKey, 'Content-Type': 'application/json', Authorization: 'Bearer ' + (token || c.supabaseAnonKey) }, headers),
+        body: body ? JSON.stringify(body) : undefined,
+        signal: ctl.signal,
+        keepalive: method !== 'GET' && JSON.stringify(body || '').length < 60000,
+      });
+      const txt = await r.text();
+      let j = null;
+      try {
+        j = txt ? JSON.parse(txt) : null;
+      } catch (e) {}
+      if (!r.ok) {
+        const msg = (j && (j.error_description || j.msg || j.message || j.error)) || 'Request failed (' + r.status + ')';
+        const err = new Error(msg);
+        err.status = r.status;
+        throw err;
+      }
+      return j;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+  const friendly = (e) => {
+    const m = (e && e.message) || '';
+    if (/invalid login|invalid_grant|credentials/i.test(m)) return 'Wrong email or password.';
+    if (/already registered|already exists/i.test(m)) return 'An account with this email already exists. Try signing in instead.';
+    if (/email not confirmed/i.test(m)) return 'Please confirm your email first. Check your inbox for the link.';
+    if (/password/i.test(m) && /6|short|weak/i.test(m)) return 'Password is too short. Use at least 8 characters.';
+    if (/abort|network|failed to fetch/i.test(m)) return 'Could not reach the server. Check your internet connection and try again.';
+    return m || 'Something went wrong. Please try again.';
+  };
+
+  const Auth = (TM.Auth = {
+    user: null, // { id, email, name, pro, provider }
+    session: null, // supabase tokens
+    mode: () => (C().supabaseUrl && C().supabaseAnonKey ? 'supabase' : 'local'),
+
+    async init() {
+      const sess = ls.get(SESSION);
+      if (!sess) return null;
+      if (Auth.mode() === 'local') {
+        const acc = (ls.get(ACCOUNTS) || {})[sess.email];
+        if (!acc) return null;
+        Auth.user = { id: acc.id, email: sess.email, name: acc.name, pro: false, provider: 'local' };
+        return Auth.user;
+      }
+      // supabase: refresh tokens if expired, then load the profile
+      Auth.session = sess;
+      try {
+        if (!sess.expires_at || Date.now() / 1000 > sess.expires_at - 60) await Auth._refresh();
+        await Auth._loadProfile();
+        return Auth.user;
+      } catch (e) {
+        if (e.status === 400 || e.status === 401) {
+          ls.set(SESSION, null);
+          return null;
+        }
+        // offline: trust the cached user so the app still opens
+        Auth.user = sess.user || null;
+        return Auth.user;
+      }
+    },
+    async _refresh() {
+      const j = await sb('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: Auth.session.refresh_token } });
+      Auth._setSession(j);
+    },
+    _setSession(j) {
+      Auth.session = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user: Auth.session && Auth.session.user };
+      ls.set(SESSION, Auth.session);
+    },
+    async _loadProfile() {
+      const u = await sb('/auth/v1/user', { token: Auth.session.access_token });
+      let prof = null;
+      try {
+        const rows = await sb(`/rest/v1/profiles?id=eq.${u.id}&select=name,is_pro`, { token: Auth.session.access_token });
+        prof = rows && rows[0];
+      } catch (e) {}
+      Auth.user = { id: u.id, email: u.email, name: (prof && prof.name) || (u.user_metadata && u.user_metadata.name) || '', pro: !!(prof && prof.is_pro), provider: 'supabase' };
+      Auth.session.user = Auth.user;
+      ls.set(SESSION, Auth.session);
+    },
+    async refreshPro() {
+      if (Auth.mode() !== 'supabase' || !Auth.session) return Auth.user && Auth.user.pro;
+      const before = Auth.user && Auth.user.pro;
+      try {
+        if (Date.now() / 1000 > Auth.session.expires_at - 60) await Auth._refresh();
+        await Auth._loadProfile();
+      } catch (e) {}
+      if (Auth.user && Auth.user.pro !== before) TM.bus.emit('pro');
+      return Auth.user && Auth.user.pro;
+    },
+
+    async signUp(name, email, password) {
+      email = String(email).trim().toLowerCase();
+      name = String(name || '').trim().slice(0, 30);
+      if (!name) return { ok: false, msg: 'Please enter your name.' };
+      if (!validEmail(email)) return { ok: false, msg: 'Please enter a valid email address.' };
+      if (String(password).length < 8) return { ok: false, msg: 'Use a password with at least 8 characters.' };
+      if (Auth.mode() === 'local') {
+        const all = ls.get(ACCOUNTS) || {};
+        if (all[email]) return { ok: false, msg: 'An account with this email already exists on this device. Sign in instead.' };
+        const salt = U.uid();
+        all[email] = { id: 'local-' + U.uid(), name, salt, hash: await sha256(salt + password), created: Date.now() };
+        ls.set(ACCOUNTS, all);
+        return Auth.signIn(email, password, true);
+      }
+      try {
+        const j = await sb('/auth/v1/signup', { method: 'POST', body: { email, password, data: { name } } });
+        if (!j.access_token) return { ok: true, confirm: true, msg: 'Account created! We sent a confirmation link to ' + email + '. Click it, then sign in.' };
+        Auth._setSession(j);
+        await Auth._loadProfile();
+        return { ok: true, isNew: true };
+      } catch (e) {
+        return { ok: false, msg: friendly(e) };
+      }
+    },
+    async signIn(email, password, isNew) {
+      email = String(email).trim().toLowerCase();
+      if (!validEmail(email)) return { ok: false, msg: 'Please enter a valid email address.' };
+      if (!password) return { ok: false, msg: 'Please enter your password.' };
+      if (Auth.mode() === 'local') {
+        const acc = (ls.get(ACCOUNTS) || {})[email];
+        if (!acc || acc.hash !== (await sha256(acc.salt + password))) return { ok: false, msg: 'Wrong email or password.' };
+        ls.set(SESSION, { email });
+        Auth.user = { id: acc.id, email, name: acc.name, pro: false, provider: 'local' };
+        return { ok: true, isNew: !!isNew };
+      }
+      try {
+        const j = await sb('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } });
+        Auth._setSession(j);
+        await Auth._loadProfile();
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, msg: friendly(e) };
+      }
+    },
+    async resetPassword(email) {
+      email = String(email).trim().toLowerCase();
+      if (!validEmail(email)) return { ok: false, msg: 'Enter the email address you signed up with.' };
+      if (Auth.mode() === 'local') return { ok: false, msg: 'Password reset needs the online account system (not set up yet). In demo mode, create a new account instead.' };
+      try {
+        await sb('/auth/v1/recover', { method: 'POST', body: { email } });
+        return { ok: true, msg: 'If an account exists for ' + email + ', a reset link is on its way.' };
+      } catch (e) {
+        return { ok: false, msg: friendly(e) };
+      }
+    },
+    async signOut() {
+      if (TM.Store && TM.Store.s) {
+        TM.Store.saveNow();
+        await Auth.pushNow();
+      }
+      if (Auth.mode() === 'supabase' && Auth.session) {
+        try {
+          await sb('/auth/v1/logout', { method: 'POST', token: Auth.session.access_token });
+        } catch (e) {}
+      }
+      ls.set(SESSION, null);
+      Auth.user = null;
+      Auth.session = null;
+    },
+
+    /* ---------------- cloud save sync (Supabase only) ---------------- */
+    async pullSave() {
+      if (Auth.mode() !== 'supabase' || !Auth.user) return;
+      try {
+        const rows = await sb(`/rest/v1/saves?user_id=eq.${Auth.user.id}&select=data,updated_at`, { token: Auth.session.access_token });
+        const remote = rows && rows[0] && rows[0].data;
+        if (remote && remote.v === 1 && (remote.savedAt || 0) > (TM.Store.s.savedAt || 0)) {
+          TM.Store.replace(remote);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    },
+    _timer: null,
+    queueSync() {
+      if (Auth.mode() !== 'supabase' || !Auth.user) return;
+      clearTimeout(Auth._timer);
+      Auth._timer = setTimeout(() => Auth.pushNow(), 20000);
+    },
+    async pushNow() {
+      if (Auth.mode() !== 'supabase' || !Auth.user || !TM.Store.s) return;
+      clearTimeout(Auth._timer);
+      try {
+        if (Date.now() / 1000 > Auth.session.expires_at - 60) await Auth._refresh();
+        await sb('/rest/v1/saves', { method: 'POST', token: Auth.session.access_token, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { user_id: Auth.user.id, data: TM.Store.s, updated_at: new Date().toISOString() } });
+      } catch (e) {
+        /* offline: the next save will retry */
+      }
+    },
+  });
+  window.addEventListener('pagehide', () => Auth.user && Auth.mode() === 'supabase' && Auth.pushNow());
+  window.addEventListener('focus', U.debounce(() => Auth.user && Auth.refreshPro(), 1500));
 })();
 
 /* ---- js/core/pro.js ---- */
@@ -1382,11 +1861,19 @@ TM.Views = TM.Views || {};
       if (this.lic && this.lic.key && Date.now() - (this.lic.checkedAt || 0) > RECHECK_MS) this.revalidate();
     },
     has() {
+      if (TM.Auth && TM.Auth.user && TM.Auth.user.pro) return true;
       const l = this.lic;
       if (!l || !l.active) return false;
       return Date.now() - (l.checkedAt || 0) < GRACE_MS + RECHECK_MS;
     },
     storeReady: () => C.provider === 'lemonsqueezy' && !!C.checkoutUrl,
+    checkoutLink() {
+      // pass the account to the store so the webhook can mark THIS account as Pro
+      const u = TM.Auth && TM.Auth.user;
+      if (!u || TM.Auth.mode() !== 'supabase') return C.checkoutUrl;
+      const sep = C.checkoutUrl.includes('?') ? '&' : '?';
+      return C.checkoutUrl + sep + 'checkout[email]=' + encodeURIComponent(u.email) + '&checkout[custom][user_id]=' + encodeURIComponent(u.id) + (u.name ? '&checkout[name]=' + encodeURIComponent(u.name) : '');
+    },
     /* ---- what is free ---- */
     lessonFree: (l) => C.free.lessonLevels.includes(l.level),
     scenarioFree: (id) => C.free.scenarios.includes(id),
@@ -1447,14 +1934,32 @@ TM.Views = TM.Views || {};
     panel(reason) {
       const ready = Pro.storeReady();
       const el = U.el(`<div class="pro-panel">
-        <div class="pro-head"><span class="pro-badge">PRO</span><div><h3>${U.esc(reason || 'Unlock everything in ' + C.productName)}</h3><p class="muted small">The free version includes Levels 1–2, Practice Trading, 2 scenarios, your journal and stats.</p></div></div>
+        <div class="pro-head"><span class="pro-badge">PRO</span><div><h3>${U.esc(reason || 'Unlock everything in ' + C.productName)}</h3><p class="muted small">Free includes Start Here, Levels 1–2, Practice Trading, 2 scenarios, your journal and stats.</p></div></div>
         <ul class="pro-list">${Pro.FEATURES.map((f) => `<li>✓ ${f}</li>`).join('')}</ul>
         <div class="pro-buy"><div><b class="pro-price">${U.esc(C.price)}</b><span class="muted small">${U.esc(C.priceNote)}</span></div>
-          ${ready ? `<a class="btn btn-primary btn-lg" href="${U.esc(C.checkoutUrl)}" target="_blank" rel="noopener">Buy Pro →</a>` : '<span class="pill">Pro is coming soon</span>'}</div>
-        <form class="pro-key"><label class="fld">Already bought? Enter your license key<input id="pro-key-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label><button class="btn">Activate</button></form>
+          ${ready ? `<a class="btn btn-primary btn-lg" href="${U.esc(Pro.checkoutLink())}" target="_blank" rel="noopener">Buy Pro →</a>` : '<span class="pill">Pro is coming soon</span>'}</div>
+        ${TM.Auth && TM.Auth.mode() === 'supabase' ? `<div class="pro-acct"><span class="muted small">Pro is added to <b>${U.esc(TM.Auth.user.email)}</b> automatically after you pay.</span><button class="btn btn-sm" id="pro-refresh">I've paid: refresh my Pro status</button></div>` : ''}
+        <form class="pro-key" ${TM.Auth && TM.Auth.mode() === 'supabase' ? 'hidden' : ''}><label class="fld">Already bought? Enter your license key<input id="pro-key-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label><button class="btn">Activate</button></form>
         <div class="w-fb pro-fb"></div>
         <p class="tiny muted">${U.esc(C.activationLimitNote)} Questions? ${U.esc(C.supportEmail)} · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
       </div>`);
+      const rf = el.querySelector('#pro-refresh');
+      if (rf)
+        rf.onclick = async () => {
+          rf.disabled = true;
+          rf.textContent = 'Checking…';
+          const ok = await TM.Auth.refreshPro();
+          rf.disabled = false;
+          rf.textContent = "I've paid: refresh my Pro status";
+          const f = el.querySelector('.pro-fb');
+          f.className = 'w-fb pro-fb show ' + (ok ? 'fb-ok' : 'fb-info');
+          f.textContent = ok ? '✓ Pro is active on your account. Enjoy!' : 'No Pro purchase found for this account yet. Payments can take a minute to arrive. Try again shortly, and use the same email you paid with.';
+          if (ok)
+            setTimeout(() => {
+              U.closeTopModal();
+              TM.route();
+            }, 900);
+        };
       const form = el.querySelector('.pro-key');
       const fbx = el.querySelector('.pro-fb');
       form.onsubmit = async (e) => {
@@ -2156,6 +2661,10 @@ TM.Views = TM.Views || {};
         }
       });
       this.host.appendChild(b);
+      // beginner help: explains every element on THIS chart
+      const h = U.el(`<button class="chart-help" title="Explain this chart" aria-label="Explain what is on this chart"><b>?</b><span>What am I looking at?</span></button>`);
+      h.addEventListener('click', () => TM.chartHelp && TM.chartHelp(this));
+      this.host.appendChild(h);
     }
     count() {
       return this.limitIdx != null ? Math.min(this.data.length, this.limitIdx + 1) : this.data.length;
@@ -3429,6 +3938,7 @@ TM.Views = TM.Views || {};
     /* ---------------- achievements ---------------- */
     ACH: [
       { id: 'first-lesson', icon: '📘', name: 'First Step', desc: 'Complete your first lesson.', xp: 25, test: (s) => Object.values(s.lessons).some((l) => l.done) },
+      { id: 'lvl-0', icon: '👋', name: 'The Basics', desc: 'Finish the Start Here level.', xp: 50, test: (s) => P.levelDone(0) },
       { id: 'lvl-1', icon: '🏛️', name: 'Market Basics Graduate', desc: 'Complete every Level 1 lesson.', xp: 75, test: (s) => P.levelDone(1) },
       { id: 'lvl-2', icon: '🕯️', name: 'Chart Reader', desc: 'Complete every Level 2 lesson.', xp: 75, test: (s) => P.levelDone(2) },
       { id: 'lvl-3', icon: '📐', name: 'Indicator Expert', desc: 'Complete every Level 3 lesson.', xp: 75, test: (s) => P.levelDone(3) },
@@ -4237,6 +4747,7 @@ TM.Glossary = [
           symbol: cfg.symbol || '',
           watermark: 'SIMULATED',
           rightPad: cfg.rightPad == null ? 3 : cfg.rightPad,
+          type: cfg.chartType || 'candle',
         },
         extra
       )
@@ -4331,7 +4842,24 @@ TM.Glossary = [
       const v0 = tf0.last ? agg0.slice(-tf0.last) : agg0;
       C.ch.setData(v0, { fit: true, fitBars: v0.length + 3 });
     }
+    if (cfg.typeToggle) {
+      const seg = U.el('<div class="seg seg-sm"><button data-t="line">Line</button><button data-t="candle" class="on">Candles</button></div>');
+      U.on(seg, 'click', 'button', (e, b) => {
+        U.$$('button', seg).forEach((x) => x.classList.toggle('on', x === b));
+        C.ch.o.type = b.dataset.t;
+        C.ch.req();
+      });
+      bar.prepend(seg);
+    }
     if (!bar.children.length) bar.remove();
+    if (cfg.lineInfo) {
+      const info = U.el('<div class="w-info muted">👆 Tap anywhere on the line to read the price at that moment.</div>');
+      C.ch.o.onCandleClick = (i, k) => {
+        info.innerHTML = `At <b>${U.dow(k.t)} ${U.hm(k.t)}</b> the price was <b class="mono">$${U.price(k.c)}</b>. ${i > 0 ? (k.c >= C.d[i - 1].c ? '<span class="up">It had just gone up.</span>' : '<span class="down">It had just gone down.</span>') : ''}`;
+        C.ch.setMarkers([{ i, kind: 'dot', price: k.c, color: '#f2b84b', ring: true }]);
+      };
+      setTimeout(() => host.appendChild(info));
+    }
     if (cfg.caption) host.insertAdjacentHTML('beforeend', `<p class="w-cap">${cfg.caption}</p>`);
     if (cfg.clickInfo) {
       const info = U.el('<div class="w-info muted">Tap any candle to inspect it.</div>');
@@ -4355,6 +4883,157 @@ TM.Glossary = [
       };
     }
     return { destroy: () => C.ch.destroy(), chart: C.ch };
+  };
+
+
+  /* ---------------- guided tour of a chart screen ---------------- */
+  W.tour = function (host, cfg, done) {
+    hintFor(Object.assign({ hint: 'Tap each numbered circle on the chart, in any order. Each one explains one part of the screen.' }, cfg));
+    host.insertAdjacentHTML('beforeend', `<p class="w-prompt">${cfg.prompt}</p>`);
+    const C = chartIn(host, cfg);
+    const layer = U.el('<div class="tour-layer"></div>');
+    C.box.appendChild(layer);
+    const info = U.el('<div class="tour-info"><span class="tour-n">👆</span><div>Tap circle <b>1</b> to start.</div></div>');
+    host.appendChild(info);
+    const prog = U.el(`<div class="tour-prog small muted">0 / ${cfg.spots.length} explored</div>`);
+    host.appendChild(prog);
+    const seen = new Set();
+    let finished = false;
+    const pos = {
+      priceAxis: (ch) => ({ x: ch.plotW + ch.axisW / 2, y: ch.mainT + ch.mainH * 0.32 }),
+      timeAxis: (ch) => ({ x: ch.plotW * 0.42, y: ch.H - ch.timeH / 2 }),
+      candle: (ch, sp) => {
+        const i = sp.i != null ? sp.i : Math.max(0, ch.count() - 12);
+        return { x: ch.xOf(i), y: Math.max(14, ch.yOf(ch.data[i].h) - 18) };
+      },
+      volume: (ch) => ({ x: ch.plotW * 0.22, y: ch.mainT + ch.mainH - 14 }),
+      last: (ch) => {
+        const k = ch.data[ch.count() - 1];
+        const y = ch.yOf(k.c);
+        return { x: ch.plotW + ch.axisW / 2, y: y > ch.mainT + 40 ? y - 22 : y + 22 };
+      },
+      legend: (ch) => ({ x: Math.min(220, ch.plotW * 0.45), y: ch.mainT + 10 }),
+      overlay: (ch, sp) => {
+        const arr = ch.calcd[sp.k] || [];
+        let i = Math.floor(ch.count() * 0.55);
+        while (i < ch.count() - 1 && arr[i] == null) i++;
+        return { x: ch.xOf(i), y: ch.yOf(arr[i] != null ? arr[i] : ch.data[i].c) + 16 };
+      },
+      zoom: (ch) => ({ x: 52, y: ch.H - 62 }),
+    };
+    const place = () => {
+      const ch = C.ch;
+      if (!ch.plotW) return;
+      layer.innerHTML = cfg.spots
+        .map((sp, k) => {
+          const p = pos[sp.at](ch, sp);
+          return `<button class="tour-dot ${seen.has(k) ? 'seen' : ''}" data-k="${k}" style="left:${p.x}px;top:${p.y}px" aria-label="Explain part ${k + 1}: ${U.esc(sp.t)}">${k + 1}</button>`;
+        })
+        .join('');
+    };
+    U.on(layer, 'click', '.tour-dot', (e, b) => {
+      const k = +b.dataset.k;
+      const sp = cfg.spots[k];
+      seen.add(k);
+      U.$$('.tour-dot', layer).forEach((x) => x.classList.toggle('on', x === b));
+      b.classList.add('seen');
+      info.innerHTML = `<span class="tour-n">${k + 1}</span><div><b>${sp.t}</b><br>${sp.d}</div>`;
+      info.classList.remove('pulse');
+      void info.offsetWidth;
+      info.classList.add('pulse');
+      prog.textContent = `${seen.size} / ${cfg.spots.length} explored`;
+      U.sound('click');
+      if (!finished && seen.size === cfg.spots.length) {
+        finished = true;
+        prog.innerHTML = '<span class="up">✓ You know every part of a chart screen. You will see this layout everywhere in the app.</span>';
+        done({ ok: true });
+      }
+    });
+    const ro = new ResizeObserver(() => requestAnimationFrame(place));
+    ro.observe(C.box);
+    C.box.addEventListener('pointerup', () => setTimeout(place, 30));
+    C.box.addEventListener('wheel', U.debounce(place, 80));
+    setTimeout(place, 60);
+    return {
+      destroy() {
+        ro.disconnect();
+        C.ch.destroy();
+      },
+    };
+  };
+
+  /* ---------------- first trade trainer (buy → watch P&L → sell) ---------------- */
+  W.minitrade = function (host, cfg, done) {
+    hintFor(Object.assign({ hint: 'Press Buy. Watch "Unrealised P&L" go up and down as the price moves. When you are ready, press Sell to lock in the result.' }, cfg));
+    host.insertAdjacentHTML(
+      'beforeend',
+      `<p class="w-prompt">${cfg.prompt}</p>
+      <div class="mt">
+        <div class="mt-chart"><div class="mt-px"><span class="muted small">SIMCO · simulated price</span><b class="mono" id="mt-p">$50.00</b></div><canvas id="mt-cv"></canvas></div>
+        <div class="mt-side">
+          <div class="mt-row"><span>Cash</span><b class="mono" id="mt-cash"></b></div>
+          <div class="mt-row"><span>Shares you own</span><b class="mono" id="mt-sh"></b></div>
+          <div class="mt-row"><span>Value of your shares</span><b class="mono" id="mt-val"></b></div>
+          <div class="mt-row hl"><span>Unrealised P&L ${TM.tip('Your profit or loss RIGHT NOW if you sold this second. It changes with every price move and is not locked in yet.')}</span><b class="mono" id="mt-un"></b></div>
+          <div class="mt-row"><span>Realised P&L ${TM.tip('Profit or loss you have locked in by selling. It no longer changes.')}</span><b class="mono" id="mt-re"></b></div>
+          <div class="mt-row"><span>Equity ${TM.tip('Cash + the value of your shares. Your total account value.')}</span><b class="mono" id="mt-eq"></b></div>
+          <div class="btn-row"><button class="btn btn-buy" id="mt-buy">Buy 10 shares</button><button class="btn btn-sell" id="mt-sell" disabled>Sell 10 shares</button></div>
+          <div class="mt-step small" id="mt-step">Step 1: press <b>Buy 10 shares</b>.</div>
+        </div>
+      </div>`
+    );
+    const $ = (id) => host.querySelector('#' + id);
+    const r = U.rng(cfg.seed || 11);
+    let p = 50,
+      cash = 1000,
+      pos = null,
+      realised = 0,
+      rounds = 0;
+    const hist = [50];
+    const render = () => {
+      $('mt-p').textContent = '$' + p.toFixed(2);
+      const val = pos ? pos.q * p : 0;
+      const un = pos ? (p - pos.e) * pos.q : 0;
+      $('mt-cash').textContent = U.money(cash);
+      $('mt-sh').textContent = pos ? `${pos.q} @ $${pos.e.toFixed(2)}` : '0';
+      $('mt-val').textContent = U.money(val);
+      $('mt-un').textContent = pos ? U.smoney(un) : '—';
+      $('mt-un').className = 'mono ' + U.cls(un);
+      $('mt-re').textContent = U.smoney(realised);
+      $('mt-re').className = 'mono ' + U.cls(realised);
+      $('mt-eq').textContent = U.money(cash + val);
+      U.lineChart($('mt-cv'), hist, { baseline: pos ? pos.e : undefined, color: pos ? undefined : '#7fb0ff' });
+    };
+    const iv = setInterval(() => {
+      p = Math.max(30, p * (1 + 0.0007 + U.gauss(r) * 0.006));
+      hist.push(p);
+      if (hist.length > 80) hist.shift();
+      render();
+    }, 350);
+    $('mt-buy').onclick = () => {
+      pos = { q: 10, e: p };
+      cash -= p * 10;
+      $('mt-buy').disabled = true;
+      $('mt-sell').disabled = false;
+      $('mt-step').innerHTML = `Step 2: you now <b>own 10 shares</b> bought at $${p.toFixed(2)}. Watch <b>Unrealised P&L</b> change, then press <b>Sell</b>. The dotted line on the chart is your buy price.`;
+      U.sound('fill');
+      render();
+    };
+    $('mt-sell').onclick = () => {
+      const pnl = (p - pos.e) * pos.q;
+      realised += pnl;
+      cash += p * pos.q;
+      pos = null;
+      rounds++;
+      $('mt-buy').disabled = false;
+      $('mt-sell').disabled = true;
+      $('mt-step').innerHTML = `${pnl >= 0 ? '<span class="up">✓ Profit locked in!</span>' : '<span class="down">Loss locked in.</span>'} You sold for ${U.smoney(pnl)}. That is now <b>realised</b>: it won't change any more. ${rounds === 1 ? 'You just completed a full trade: <b>buy → hold → sell</b>. You can try again.' : ''}`;
+      U.sound(pnl >= 0 ? 'win' : 'loss');
+      render();
+      if (rounds === 1) done({ ok: true });
+    };
+    render();
+    return { destroy: () => clearInterval(iv) };
   };
 
   /* ---------------- sort items into buckets ---------------- */
@@ -5130,6 +5809,426 @@ TM.Glossary = [
   };
 })();
 
+/* ---- js/views/help.js ---- */
+/* TRADE MASTERY — beginner help layer:
+   - TM.chartHelp(chart): explains every element of a specific chart ("What am I looking at?")
+   - TM.tip(text): a small "?" button; tapping it shows a plain-English explanation
+   - TM.glossify(el): turns trading words inside lesson text into tap-to-define buttons
+   - TM.pageIntro(el, id): a short "how this page works" guide the first time a section is opened */
+(function () {
+  'use strict';
+  const U = TM.U;
+  const S = () => TM.Store.s;
+
+  /* ---------------- popover ---------------- */
+  let pop = null;
+  function closePop() {
+    if (pop) {
+      pop.remove();
+      pop = null;
+    }
+  }
+  function openPop(anchor, html) {
+    closePop();
+    pop = U.el(`<div class="tip-pop" role="dialog">${html}<button class="tip-x" aria-label="Close">✕</button></div>`);
+    document.body.appendChild(pop);
+    const r = anchor.getBoundingClientRect();
+    const w = Math.min(320, window.innerWidth - 24);
+    pop.style.width = w + 'px';
+    let left = r.left + r.width / 2 - w / 2;
+    left = U.clamp(left, 12, window.innerWidth - w - 12);
+    const below = r.bottom + 8;
+    pop.style.left = left + 'px';
+    const h = pop.offsetHeight;
+    pop.style.top = (below + h > window.innerHeight - 12 ? Math.max(12, r.top - h - 8) : below) + 'px';
+    pop.querySelector('.tip-x').onclick = closePop;
+    pop.querySelectorAll('a').forEach((a) => a.addEventListener('click', closePop));
+    requestAnimationFrame(() => pop && pop.classList.add('show'));
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-tip], [data-gl]');
+    if (t) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (t.dataset.gl != null) {
+        const g = TM.Glossary[+t.dataset.gl];
+        const l = TM.Lessons && TM.Lessons.byId(g.l);
+        openPop(t, `<b>${U.esc(g.t)}</b><p>${U.esc(g.d)}</p>${l && TM.Pro.canLesson(l) ? `<a class="link small" href="#lesson-${l.id}">Learn more in Lesson ${l.id.replace('-', '.')} →</a>` : ''}`);
+      } else openPop(t, `<p>${t.dataset.tip}</p>`);
+      return;
+    }
+    if (pop && !e.target.closest('.tip-pop')) closePop();
+  });
+  window.addEventListener('scroll', closePop, true);
+  window.addEventListener('hashchange', closePop);
+  TM.tip = (text) => `<button type="button" class="tip" data-tip="${U.esc(text)}" aria-label="Explain">?</button>`;
+
+  /* ---------------- glossary links inside lesson text ---------------- */
+  const STOP = new Set(['open', 'close', 'size', 'risk', 'plan', 'stop', 'stops', 'pair', 'pairs', 'edge', 'fear', 'greed', 'share', 'shares', 'bands', 'coin', 'token', 'target', 'trap', 'cycle', 'margin', 'flag', 'triangle', 'pattern', 'portfolio', 'structure', 'momentum', 'strategy', 'diversify']);
+  let glRe = null,
+    glMap = null;
+  function buildGl() {
+    const items = [];
+    TM.Glossary.forEach((g, i) => {
+      [g.t].concat(g.a).forEach((a) => {
+        const low = a.toLowerCase();
+        if (a !== g.t && (a.length < 4 || STOP.has(low))) return;
+        if (a === g.t && STOP.has(low)) return;
+        items.push({ a, i });
+      });
+    });
+    items.sort((x, y) => y.a.length - x.a.length);
+    glMap = {};
+    items.forEach((x) => (glMap[x.a.toLowerCase()] = x.i));
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+    glRe = new RegExp('\\b(' + items.map((x) => esc(x.a)).join('|') + ')\\b', 'i');
+  }
+  TM.glossify = function (root) {
+    if (!TM.Glossary) return;
+    if (!glRe) buildGl();
+    const used = new Set();
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement.closest('a,button,svg,.gl,code,h3,h4') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      let txt = node.nodeValue;
+      const frag = document.createDocumentFragment();
+      let changed = false;
+      let guard = 0;
+      while (txt && guard++ < 12) {
+        const m = txt.match(glRe);
+        if (!m) break;
+        const i = glMap[m[1].toLowerCase()];
+        if (used.has(i)) {
+          // already explained once in this card: keep as plain text
+          frag.appendChild(document.createTextNode(txt.slice(0, m.index + m[1].length)));
+          txt = txt.slice(m.index + m[1].length);
+          continue;
+        }
+        used.add(i);
+        changed = true;
+        frag.appendChild(document.createTextNode(txt.slice(0, m.index)));
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gl';
+        b.dataset.gl = i;
+        b.textContent = m[1];
+        frag.appendChild(b);
+        txt = txt.slice(m.index + m[1].length);
+      }
+      if (!changed) return;
+      if (txt) frag.appendChild(document.createTextNode(txt));
+      node.parentNode.replaceChild(frag, node);
+    });
+  };
+
+  /* ---------------- "What am I looking at?" ---------------- */
+  const OVERLAY_INFO = {
+    ema9: ['EMA 9', 'The average price of the last 9 candles. It hugs price closely and shows short-term direction.'],
+    ema20: ['EMA 20', 'The average of the last 20 candles. Price above a rising EMA 20 usually means an uptrend.'],
+    ema50: ['EMA 50', 'The average of the last 50 candles. A slower line that shows the bigger trend.'],
+    sma20: ['SMA 20', 'A simple 20-candle average price.'],
+    vwap: ['VWAP (dashed pink)', 'The average price everyone has paid today, weighted by volume. Above it = buyers in control today.'],
+    bb: ['Bollinger Bands (grey band)', 'A band around the 20-candle average. Wide band = wild market. Narrow band = quiet market that may be about to move.'],
+  };
+  const LINE_INFO = [
+    [/^(SL|Stop)/i, 'Stop-loss: if price touches this line, the trade closes automatically to cap your loss.'],
+    [/^(TP|Target)/i, 'Take-profit: if price touches this line, the trade closes automatically and banks your profit.'],
+    [/^LIQ/, 'Liquidation price: with borrowed money (leverage), the exchange force-closes your trade here and you lose your margin.'],
+    [/^LIMIT/, 'A limit order waiting to be filled: it only buys or sells if price reaches this level.'],
+    [/^Entry/, 'Your entry: the price you bought or sold at.'],
+    [/^(L |S |LONG|SHORT)/, 'Your open position: the price where you got in.'],
+    [/^OR/, 'Opening range: the highest and lowest prices of the first 15 minutes of the day.'],
+    [/Prev close/i, "Yesterday's closing price. The gap between it and today's open shows overnight news."],
+    [/Resist|^Res/i, 'Resistance: a ceiling where sellers have stopped price rising before.'],
+    [/Support|^Sup/i, 'Support: a floor where buyers have stopped price falling before.'],
+    [/Neckline/i, 'Neckline: the line that confirms a chart pattern when price breaks through it.'],
+    [/higher low/i, 'The last higher low: if price closes below it, the uptrend is in trouble.'],
+    [/Level|Breakout/i, 'A key price level: price has reacted here before, so traders watch it.'],
+  ];
+  TM.chartHelp = function (ch) {
+    const C = TM.ChartColors;
+    const isLine = ch.o.type === 'line';
+    const interval = ch.data.length > 1 ? ch.data[1].t - ch.data[0].t : 60;
+    const per = interval >= 86000 ? 'one day' : interval >= 3600 ? 'one hour' : interval >= 300 ? Math.round(interval / 60) + ' minutes' : 'one minute';
+    const swatch = (c, dash) => `<i class="sw-l" style="background:${c};${dash ? 'background:repeating-linear-gradient(90deg,' + c + ' 0 6px,transparent 6px 10px)' : ''}"></i>`;
+    const ov = Object.keys(ch.calcd).filter((k) => OVERLAY_INFO[k]);
+    const lines = [];
+    const seen = new Set();
+    ch.lines.forEach((l) => {
+      const lab = (l.label || '').trim();
+      const info = LINE_INFO.find(([re]) => re.test(lab));
+      const key = info ? info[1] : lab;
+      if (seen.has(key) || !info) return;
+      seen.add(key);
+      lines.push(`<li>${swatch(l.color || '#4d8dff', true)}<div><b>${U.esc(lab.replace('?', ' (planned)'))}</b> ${info[1]}</div></li>`);
+    });
+    const marks = [];
+    if (ch.markers.some((m) => m.kind === 'buy' || m.kind === 'up')) marks.push(`<li><i class="mk mk-up"></i><div><b>Green arrow (B)</b> Where a buy happened.</div></li>`);
+    if (ch.markers.some((m) => m.kind === 'sell' || m.kind === 'down')) marks.push(`<li><i class="mk mk-dn"></i><div><b>Red arrow (S)</b> Where a sell or short happened.</div></li>`);
+    if (ch.markers.some((m) => m.kind === 'dot')) marks.push(`<li><i class="mk mk-dot"></i><div><b>Dot</b> A highlighted point: an exit, an event (E = earnings, N = news) or the candle you picked.</div></li>`);
+    const body = U.el(`<div class="ch-help">
+      <div class="chh-grid">
+        <svg viewBox="0 0 320 190" class="chh-svg" aria-hidden="true">
+          <rect x="0" y="0" width="320" height="190" rx="10" fill="#0d1117"/>
+          <line x1="20" y1="150" x2="250" y2="150" stroke="#2c3644"/><line x1="250" y1="20" x2="250" y2="150" stroke="#2c3644"/>
+          ${isLine ? '<polyline points="30,120 60,110 90,115 120,90 150,95 180,70 210,60 240,45" fill="none" stroke="#7fb0ff" stroke-width="3"/>' : [[40, 100, 125, 92, 132, 1], [70, 95, 110, 88, 118, 0], [100, 80, 105, 72, 110, 1], [130, 70, 85, 62, 92, 1], [160, 72, 88, 66, 95, 0], [190, 55, 75, 48, 80, 1], [220, 42, 60, 36, 66, 1]].map(([x, top, bot, hi, lo, up]) => `<line x1="${x}" x2="${x}" y1="${hi}" y2="${lo}" stroke="${up ? C.up : C.down}" stroke-width="2"/><rect x="${x - 7}" y="${top}" width="14" height="${bot - top}" fill="${up ? C.up : C.down}" rx="1"/>`).join('')}
+          ${ch.o.volume !== false ? [40, 70, 100, 130, 160, 190, 220].map((x, i) => `<rect x="${x - 6}" y="${150 - [10, 7, 14, 9, 6, 16, 12][i]}" width="12" height="${[10, 7, 14, 9, 6, 16, 12][i]}" fill="rgba(77,141,255,.35)"/>`).join('') : ''}
+          <text x="255" y="48" fill="#8a94a6" font-size="10">price ↑</text><text x="200" y="168" fill="#8a94a6" font-size="10">time →</text>
+          <rect x="252" y="36" width="60" height="16" rx="3" fill="${C.up}" opacity=".9"/><text x="256" y="48" fill="#04150d" font-size="10" font-weight="700">latest</text>
+        </svg>
+        <ol class="chh-steps">
+          <li><b>Left → right is time.</b> The oldest prices are on the left, the newest on the right. Times or dates are on the bottom edge.</li>
+          <li><b>Bottom → top is price.</b> Higher on the chart = more expensive. The price scale is on the right edge.</li>
+          <li>${isLine ? '<b>The blue line</b> joins the closing price of each period. Up-slope = price rising.' : `<b>Each candle is ${per}.</b> <span class="up">Green</span> = price finished higher than it started. <span class="down">Red</span> = it finished lower. The thin lines (wicks) show the highest and lowest prices reached.`}</li>
+          ${ch.o.volume !== false ? '<li><b>Bars along the bottom = volume</b>: how much was bought and sold. Tall bar = lots of activity.</li>' : ''}
+          <li><b>The coloured tag on the right</b> is the latest price.</li>
+          <li><b>The text at the top-left</b> shows the details of the candle under your mouse or finger: O = open, H = high, L = low, C = close.</li>
+        </ol>
+      </div>
+      ${ov.length || ch.o.panes.length ? `<h4>Indicator lines on this chart</h4><ul class="chh-list">${ov.map((k) => `<li>${swatch(C[k] || '#94a3b8', k === 'vwap')}<div><b>${OVERLAY_INFO[k][0]}</b> ${OVERLAY_INFO[k][1]}</div></li>`).join('')}${ch.o.panes.includes('rsi') ? `<li>${swatch('#a78bfa')}<div><b>RSI panel (purple)</b> Measures how fast price has moved, from 0 to 100. Above 70 = rose very fast. Below 30 = fell very fast.</div></li>` : ''}${ch.o.panes.includes('macd') ? `<li>${swatch('#4d8dff')}<div><b>MACD panel</b> Shows whether momentum is speeding up (green bars) or slowing down (red bars).</div></li>` : ''}</ul>` : ''}
+      ${lines.length ? `<h4>Horizontal lines on this chart</h4><ul class="chh-list">${lines.join('')}</ul>` : ''}
+      ${marks.length ? `<h4>Markers</h4><ul class="chh-list">${marks.join('')}</ul>` : ''}
+      ${ch.o.watermark ? `<p class="small muted">The faint "${U.esc(ch.o.watermark)}" text means these prices ${/REAL/.test(ch.o.watermark) ? 'are real historical data (view only).' : 'are generated by our market simulator. They are not real market prices.'}</p>` : ''}
+      <h4>How to move around</h4>
+      <ul class="chh-ctl"><li><kbd>Drag</kbd> left/right to scroll back in time</li><li><kbd>+</kbd> <kbd>−</kbd> or mouse wheel to zoom</li><li><kbd>⇥</kbd> jumps back to the latest price</li><li>Hover or tap to read a candle's prices</li></ul>
+    </div>`);
+    U.modal({ title: 'What am I looking at?', body, wide: true, actions: [{ label: 'Got it', cls: 'btn-primary' }] });
+  };
+
+  /* ---------------- first-visit page guides ---------------- */
+  const PAGES = {
+    home: { t: 'Your dashboard', s: ['<b>Continue learning</b> takes you to your next lesson.', '<b>Today’s goals</b> are three small tasks for bonus XP.', 'The <b>main menu</b> tiles open every section. Locked ones need Pro.', 'Stuck anywhere? Tap <b>Coach</b> (bottom-right) or the <b>?</b> at the top.'] },
+    academy: { t: 'How the Academy works', s: ['Start at <b>Start Here</b>. Each level unlocks when you finish the one before it.', 'Every lesson has 4–5 short steps: <b>Learn → Practice → Quiz → Scenario</b>.', 'Tap any <span class="gl-demo">underlined word</span> in a lesson for a plain-English definition.', 'Finish a level, then take its <b>Knowledge Test</b>.'] },
+    practice: { t: 'How to place a practice trade', s: ['Pick a stock from the <b>watchlist</b>. The chart shows its simulated price.', 'Tap <b>"What am I looking at?"</b> on the chart if anything is unclear.', 'In the order ticket, tap <b>suggest</b> to place a stop-loss, then <b>2R</b> for a target.', 'Press <b>Buy</b>. Your trade appears under <b>Positions</b>, where you can close it any time.', 'All money here is fake. Mistakes cost nothing, so experiment!'] },
+    crypto: { t: 'How crypto trading works here', s: ['Same as Practice Trading, but for simulated Bitcoin, Ethereum and others.', 'Crypto never closes: the clock at the top runs day and night.', '<b>Leverage</b> lets you borrow to trade bigger. It also makes losses bigger. Beginners should keep it at 1–2×.', 'The orange <b>LIQ</b> line is where the exchange would force-close your trade.'] },
+    day: { t: 'How the Day Trading Simulator works', s: ['Pick one of three stocks. A full trading day (9:30 to 16:00) then plays out on the chart.', 'Press <b>1×</b> to start time moving. Use <b>⏸</b> to pause and think.', 'Set a stop-loss (tap <b>suggest</b>), then press <b>Buy</b> or <b>Short</b>.', 'After every trade, the coach explains what you did well and what to improve.', 'Use <b>Identify what you see</b> to practise spotting patterns for XP.'] },
+    swing: { t: 'How the Swing Trading Simulator works', s: ['Each click of <b>Next day</b> moves the market forward one trading day.', 'Pick a stock, set a stop-loss and target, then <b>Place order</b>. It fills at today’s closing price.', 'Watch the <b>earnings calendar</b>: prices can jump overnight on news.', 'Be patient: swing trades take days to work.'] },
+    scenarios: { t: 'How scenarios work', s: ['Each scenario shows a chart up to a decision point.', 'Choose what you would do. You get an explanation either way.', 'Then the chart moves forward and you see what really happened.'] },
+    portfolio: { t: 'Reading your stats', s: ['This page shows how your simulated trading is going.', 'Tap the <b>?</b> on any number to see what it means.', 'Use the buttons at the top to filter by simulator.'] },
+    journal: { t: 'Why keep a journal?', s: ['Every closed trade waits here for your notes.', 'Write why you entered and what you learned. Each entry earns +20 XP.', 'The boxes at the top find your most common mistakes automatically.'] },
+    challenges: { t: 'Challenges', s: ['Goals that reward skill and discipline, from Bronze to Diamond.', '<b>Play drill</b> opens a quick practice game.', 'When a challenge is complete, press <b>Claim reward</b> for XP.'] },
+    tests: { t: 'Knowledge Tests', s: ['10 questions per level. Pick an answer, then press <b>Check answer</b>.', 'Score 70% or more to pass.', 'Wrong answers link to the lesson you should review.'] },
+    achievements: { t: 'Ranks & badges', s: ['You rank up by earning XP: lessons, tests, scenarios and disciplined trades.', 'Profit alone earns nothing. Good habits do.'] },
+  };
+  TM.PAGE_HELP = PAGES;
+  TM.pageIntro = function (el, id, force) {
+    const P = PAGES[id];
+    if (!P) return false;
+    const s = S();
+    s.seenTips = s.seenTips || {};
+    if (!force && s.seenTips['page-' + id]) return false;
+    const card = U.el(`<section class="intro-card"><div class="intro-ic">💡</div><div class="intro-b"><b>${P.t}</b><ol>${P.s.map((x) => `<li>${x}</li>`).join('')}</ol></div><button class="btn btn-sm btn-primary intro-ok">Got it</button></section>`);
+    card.querySelector('.intro-ok').onclick = () => {
+      s.seenTips['page-' + id] = 1;
+      TM.Store.save();
+      card.classList.add('bye');
+      setTimeout(() => card.remove(), 250);
+    };
+    el.prepend(card);
+    return true;
+  };
+  TM.pageHelpModal = function (id) {
+    const P = PAGES[id];
+    if (!P) {
+      TM.Coach.toggle(true);
+      return;
+    }
+    U.modal({ title: P.t, body: `<ol class="help-ol">${P.s.map((x) => `<li>${x}</li>`).join('')}</ol><p class="muted small">Still stuck? Tap <b>Coach</b> in the bottom-right corner and ask anything.</p>`, actions: [{ label: 'Got it', cls: 'btn-primary' }] });
+  };
+})();
+
+/* ---- js/views/login.js ---- */
+/* TRADE MASTERY — sign in / create account screen (shown before the app) */
+(function () {
+  'use strict';
+  const U = TM.U;
+
+  TM.Login = {
+    show(onDone, startTab) {
+      document.body.classList.add('logged-out');
+      const local = TM.Auth.mode() === 'local';
+      const root = U.el(`<div class="auth" id="auth">
+        <canvas class="auth-bg" aria-hidden="true"></canvas>
+        <section class="auth-brand">
+          <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#f0465a"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#f0465a" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#16c784"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#16c784" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#16c784"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#16c784" stroke-width="1.6"/></svg></span><span class="logo-t">TRADE<b>MASTERY</b></span></a>
+          <h1>Learn to trade <em>before</em> you risk real money.</h1>
+          <ul class="auth-points">
+            <li><span>👋</span><div><b>Start from zero</b><small>We explain what a chart even is before anything else.</small></div></li>
+            <li><span>🎮</span><div><b>$10,000 of practice money</b><small>Every price and trade is simulated. Mistakes cost nothing.</small></div></li>
+            <li><span>🛡️</span><div><b>Learn the habits that matter</b><small>A coach grades your discipline, not your luck.</small></div></li>
+          </ul>
+          <p class="tiny muted">Educational simulator only. Not financial advice.</p>
+        </section>
+        <section class="auth-card" aria-label="Sign in">
+          <div class="auth-tabs" role="tablist"><button role="tab" data-t="in" class="on">Sign in</button><button role="tab" data-t="up">Create account</button><i class="auth-ind"></i></div>
+          <form class="auth-form" data-f="in" novalidate>
+            <h2>Welcome back</h2><p class="muted small">Sign in to continue where you left off.</p>
+            <label class="fld">Email<input type="email" id="in-email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label class="fld">Password<span class="pw"><input type="password" id="in-pw" autocomplete="current-password" required placeholder="Your password"><button type="button" class="pw-eye" aria-label="Show password">Show</button></span></label>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Sign in</button>
+            <button type="button" class="link auth-forgot">Forgot your password?</button>
+          </form>
+          <form class="auth-form" data-f="up" novalidate hidden>
+            <h2>Create your free account</h2><p class="muted small">Takes 20 seconds. No payment needed.</p>
+            <label class="fld">Your name<input id="up-name" autocomplete="given-name" maxlength="30" required placeholder="What should we call you?"></label>
+            <label class="fld">Email<input type="email" id="up-email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label class="fld">Password<span class="pw"><input type="password" id="up-pw" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters"><button type="button" class="pw-eye" aria-label="Show password">Show</button></span></label>
+            <div class="pw-meter"><i></i></div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
+            <p class="tiny muted center">By creating an account you agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+          </form>
+          <form class="auth-form" data-f="forgot" novalidate hidden>
+            <h2>Reset your password</h2><p class="muted small">Enter your email and we'll send you a reset link.</p>
+            <label class="fld">Email<input type="email" id="fg-email" autocomplete="email" required></label>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Send reset link</button>
+            <button type="button" class="link auth-back">← Back to sign in</button>
+          </form>
+          <div class="auth-msg" role="alert"></div>
+          ${local ? '<p class="auth-demo">🧪 <b>Demo mode:</b> accounts are saved on this device only. The site owner can connect real online accounts in the settings file.</p>' : ''}
+        </section>
+      </div>`);
+      document.body.appendChild(root);
+      requestAnimationFrame(() => root.classList.add('show'));
+      const $ = (s) => root.querySelector(s);
+      const msg = $('.auth-msg');
+      const say = (t, kind = 'bad') => {
+        msg.className = 'auth-msg show ' + kind;
+        msg.textContent = t;
+      };
+      const tab = (t) => {
+        U.$$('.auth-form', root).forEach((f) => (f.hidden = f.dataset.f !== t));
+        U.$$('.auth-tabs button', root).forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+        root.querySelector('.auth-tabs').dataset.on = t;
+        msg.className = 'auth-msg';
+        const first = root.querySelector(`.auth-form[data-f="${t}"] input`);
+        if (first && window.innerWidth > 700) setTimeout(() => first.focus(), 50);
+      };
+      U.on(root, 'click', '.auth-tabs button', (e, b) => tab(b.dataset.t));
+      $('.auth-forgot').onclick = () => tab('forgot');
+      $('.auth-back').onclick = () => tab('in');
+      U.on(root, 'click', '.pw-eye', (e, b) => {
+        const i = b.previousElementSibling;
+        i.type = i.type === 'password' ? 'text' : 'password';
+        b.textContent = i.type === 'password' ? 'Show' : 'Hide';
+      });
+      $('#up-pw').oninput = (e) => {
+        const v = e.target.value;
+        const score = (v.length >= 8) + (v.length >= 12) + /[A-Z]/.test(v) + /[0-9]/.test(v) + /[^A-Za-z0-9]/.test(v);
+        const bar = $('.pw-meter i');
+        bar.style.width = Math.min(100, score * 20) + '%';
+        bar.className = score >= 4 ? 'good' : score >= 2 ? 'ok' : '';
+      };
+      const busy = (form, on, label) => {
+        const b = form.querySelector('button[type=submit]');
+        b.disabled = on;
+        if (on) {
+          b.dataset.l = b.textContent;
+          b.innerHTML = '<span class="spin"></span> ' + label;
+        } else b.textContent = b.dataset.l || b.textContent;
+      };
+      const finish = (res) => {
+        root.classList.add('bye');
+        setTimeout(() => {
+          root.remove();
+          document.body.classList.remove('logged-out');
+          onDone(TM.Auth.user, !!res.isNew);
+        }, 380);
+      };
+      $('.auth-form[data-f="in"]').onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        busy(f, true, 'Signing in…');
+        const r = await TM.Auth.signIn($('#in-email').value, $('#in-pw').value);
+        busy(f, false);
+        if (r.ok) finish(r);
+        else say(r.msg);
+      };
+      $('.auth-form[data-f="up"]').onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        busy(f, true, 'Creating account…');
+        const r = await TM.Auth.signUp($('#up-name').value, $('#up-email').value, $('#up-pw').value);
+        busy(f, false);
+        if (r.ok && r.confirm) {
+          say(r.msg, 'good');
+          tab('in');
+          say(r.msg, 'good');
+          $('#in-email').value = $('#up-email').value;
+        } else if (r.ok) finish(r);
+        else say(r.msg);
+      };
+      $('.auth-form[data-f="forgot"]').onsubmit = async (e) => {
+        e.preventDefault();
+        busy(e.target, true, 'Sending…');
+        const r = await TM.Auth.resetPassword($('#fg-email').value);
+        busy(e.target, false);
+        say(r.msg, r.ok ? 'good' : 'bad');
+      };
+      tab(startTab || (localStorage.getItem('tradeMastery.session.seen') ? 'in' : 'up'));
+      try {
+        localStorage.setItem('tradeMastery.session.seen', '1');
+      } catch (e) {}
+      // ambient candles
+      const cv = $('.auth-bg');
+      const c = cv.getContext('2d');
+      const bars = [];
+      let p = 100,
+        off = 0,
+        raf = 0;
+      const add = () => {
+        const o = p;
+        p = U.clamp(p + (Math.random() - 0.47) * 3, 60, 140);
+        bars.push({ o, c: p, h: Math.max(o, p) + Math.random() * 1.6, l: Math.min(o, p) - Math.random() * 1.6 });
+      };
+      for (let i = 0; i < 200; i++) add();
+      const reduce = document.body.classList.contains('reduce-motion');
+      const draw = () => {
+        if (!document.body.contains(cv)) return cancelAnimationFrame(raf);
+        const w = cv.clientWidth,
+          h = cv.clientHeight,
+          d = window.devicePixelRatio || 1;
+        if (cv.width !== Math.round(w * d)) {
+          cv.width = Math.round(w * d);
+          cv.height = Math.round(h * d);
+        }
+        c.setTransform(d, 0, 0, d, 0, 0);
+        c.clearRect(0, 0, w, h);
+        const bw = 14,
+          vis = bars.slice(-(Math.ceil(w / bw) + 2));
+        let mn = Infinity,
+          mx = -Infinity;
+        vis.forEach((b) => {
+          mn = Math.min(mn, b.l);
+          mx = Math.max(mx, b.h);
+        });
+        const Y = (v) => h * 0.1 + (1 - (v - mn) / (mx - mn)) * h * 0.8;
+        vis.forEach((b, k) => {
+          const x = k * bw - off;
+          c.strokeStyle = c.fillStyle = b.c >= b.o ? '#16c784' : '#f0465a';
+          c.beginPath();
+          c.moveTo(x + 5, Y(b.h));
+          c.lineTo(x + 5, Y(b.l));
+          c.stroke();
+          c.fillRect(x + 1, Math.min(Y(b.o), Y(b.c)), 8, Math.max(1, Math.abs(Y(b.o) - Y(b.c))));
+        });
+        if (!reduce) {
+          off += 0.3;
+          if (off >= bw) {
+            off = 0;
+            add();
+            if (bars.length > 400) bars.shift();
+          }
+          raf = requestAnimationFrame(draw);
+        }
+      };
+      draw();
+    },
+  };
+})();
+
 /* ---- js/content/lessons.js ---- */
 /* TRADE MASTERY — Trading Academy curriculum.
    Every lesson: simple explanation → visual example → interactive exercise → short quiz → practical scenario. */
@@ -5145,6 +6244,7 @@ TM.Glossary = [
   const argmax = (arr, f) => arr.reduce((b, x, i) => (f(x, i) > f(arr[b], b) ? i : b), 0);
 
   const LEVELS = [
+    { id: 0, name: 'Start Here: The Basics', icon: '👋', rank: 'Market Beginner', blurb: 'Never traded before? Start here. What trading is, what a chart is, and what every part of the screen means.' },
     { id: 1, name: 'Market Basics', icon: '🏛️', rank: 'Market Beginner', blurb: 'What you are actually buying, and why prices move.' },
     { id: 2, name: 'Reading Charts', icon: '🕯️', rank: 'Chart Reader', blurb: 'Candles, timeframes, support, resistance and trends.' },
     { id: 3, name: 'Technical Analysis', icon: '📐', rank: 'Technical Analyst', blurb: 'Indicators, breakouts, pullbacks and patterns — and when they lie.' },
@@ -5156,6 +6256,182 @@ TM.Glossary = [
   ];
 
   const L = [];
+
+  /* ============================== LEVEL 0: START HERE ============================== */
+  const lineOnly = { chartType: 'line', volume: false };
+  const highIdx = (d) => {
+    const mx = Math.max(...d.map((c) => c.c));
+    return d.map((c, i) => (c.c >= mx * 0.997 ? i : -1)).filter((i) => i >= 0);
+  };
+  const lowIdx = (d) => {
+    const mn = Math.min(...d.map((c) => c.c));
+    return d.map((c, i) => (c.c <= mn * 1.003 ? i : -1)).filter((i) => i >= 0);
+  };
+  L.push({
+    id: '0-1',
+    level: 0,
+    title: 'What Is Trading?',
+    topics: ['Buying and selling', 'Profit and loss', 'Practice money'],
+    steps: [
+      learn(
+        'Trading in one sentence',
+        `<p>Trading means <b>buying something, then selling it later</b>, and hoping to sell for more than you paid.</p>
+        <ul class="bul"><li>Buy at <b>$10</b>, sell at <b>$12</b> → you made <b class="up">$2</b> on each share. That is a <b>profit</b>.</li><li>Buy at <b>$10</b>, sell at <b>$8</b> → you lost <b class="down">$2</b> on each share. That is a <b>loss</b>.</li><li>That's really it. Everything else in this academy is about doing it <b>carefully</b>: choosing when to buy, when to sell, and how much to risk.</li></ul>`,
+        { w: 'html', html: `<div class="flow"><div class="flow-c"><span class="flow-t">You buy</span><b class="mono">$10</b></div><div class="flow-a">→ price rises →</div><div class="flow-c up-bd"><span class="flow-t">You sell</span><b class="mono up">$12</b></div><div class="flow-r up">= +$2 profit per share</div></div><div class="flow"><div class="flow-c"><span class="flow-t">You buy</span><b class="mono">$10</b></div><div class="flow-a">→ price falls →</div><div class="flow-c down-bd"><span class="flow-t">You sell</span><b class="mono down">$8</b></div><div class="flow-r down">= −$2 loss per share</div></div>` }
+      ),
+      learn(
+        'Why we practise with pretend money',
+        `<ul class="bul"><li>Everything in Trade Mastery uses <b>simulated (pretend) money</b>. You start with <b>$10,000</b> that isn't real.</li><li>Prices come from a <b>market simulator</b> that behaves like a real market, so your practice feels real but costs nothing.</li><li>Real trading is risky. <b>Most beginners lose money</b>, usually because they never learned to manage risk. That is exactly what you will practise here.</li></ul>`,
+        { w: 'html', html: `<div class="cmp"><div><h4>🎮 In this app</h4><ul><li>Pretend $10,000</li><li>Mistakes cost nothing</li><li>Learn at your own pace</li></ul></div><div><h4>🏦 Real trading</h4><ul><li>Your own money</li><li>Mistakes cost real money</li><li>Only after you've practised</li></ul></div></div>` }
+      ),
+      ex('numeric', { given: 'You buy <b>5 shares</b> at <b>$10</b> each. Later you sell all 5 at <b>$12</b> each.', prompt: 'How much profit did you make in total?', prefix: '$', answer: 10, tol: 0, hint: 'Profit per share is $12 − $10 = $2. You had 5 shares.', explain: '$2 per share × 5 shares = <b>$10 profit</b>.' }),
+      ex('numeric', { given: 'You buy <b>4 shares</b> at <b>$20</b> each. The price drops and you sell at <b>$17</b>.', prompt: 'How much money did you lose? (Type the amount as a positive number.)', prefix: '$', answer: 12, tol: 0, hint: 'You lost $3 on each share ($20 − $17). You had 4 shares.', explain: '$3 × 4 = <b>$12 loss</b>. Losses are a normal part of trading. The skill is keeping them small.' }),
+      quiz(q('You buy at $50 and sell at $55. What happened?', ['You made $5 per share', 'You lost $5 per share', 'You broke even', "You can't tell"], 0, 'Selling higher than you bought = profit.'), q('Is the $10,000 in this app real money?', ['No, it is simulated practice money', 'Yes', 'Only after Level 7', 'Only in Crypto'], 0, 'Every dollar, price and trade in the app is simulated.'), q('What is the main goal of this academy?', ['Learn to trade carefully and manage risk before using real money', 'Get rich quickly', 'Find a trade that always wins', 'Copy other traders'], 0, 'No trade always wins. Good traders win by keeping losses small and following a plan.')),
+      scen(
+        Object.assign({}, lineOnly, {
+          intro: 'You bought 10 shares of a simulated company at <b>$100</b>. The blue line marks your buy price.',
+          data: R.uptrend(83),
+          stages: [
+            { reveal: 20, lines: [{ price: 100, color: '#4d8dff', label: 'You bought' }], q: 'The price line is now <b>above</b> the blue line where you bought. Right now you are…', options: [opt('In profit: the price is higher than what you paid', 3, "Yes! Above your buy price means you're up. But it isn't locked in until you sell."), opt('In a loss', 0, 'A loss would mean the price is BELOW your buy price.'), opt('Exactly even', 1, 'Even would mean the price is right on your buy line.')] },
+            { reveal: 40, lines: [{ price: 100, color: '#4d8dff', label: 'You bought' }], q: 'The price went even higher. If you sell now, your profit becomes…', options: [opt('Locked in. Selling makes it real', 3, 'Selling turns a "paper" profit into a real (realised) one.'), opt('Still just on paper', 1, 'Only while you keep holding. Selling locks it in.'), opt('Gone', 0, 'Selling locks the profit in. It does not remove it.')] },
+          ],
+          outro: 'Buy low, sell higher. Simple to say, hard to do well. The rest of the academy shows you how.',
+        })
+      ),
+    ],
+  });
+
+  L.push({
+    id: '0-2',
+    level: 0,
+    title: 'What Is a Price Chart?',
+    topics: ['Time and price axes', 'Reading a line chart', 'Up, down and sideways'],
+    steps: [
+      learn(
+        'A chart is a picture of price over time',
+        `<ul class="bul"><li>Read a chart <b>left to right</b>, like a book. The left side is the past, the right side is now.</li><li><b>Higher</b> on the chart = <b>higher price</b>. Lower = cheaper.</li><li>The numbers along the <b>right edge</b> are prices. The labels along the <b>bottom</b> are times.</li><li>👆 <b>Tap anywhere on the line below</b> to read the exact price at that moment.</li></ul>`,
+        Object.assign({ w: 'chart', data: R.uptrend(84), lineInfo: true, caption: 'This line chart shows the simulated price of a stock, hour by hour.' }, lineOnly)
+      ),
+      learn(
+        'Up, down or sideways?',
+        `<p>At any moment, a chart is doing one of three things:</p><div class="cmp3"><div><b class="up">↗ Going up</b><p>The line climbs. Each high point is higher than the last. Traders call this an <b>uptrend</b>.</p></div><div><b class="down">↘ Going down</b><p>The line falls. Each low point is lower than the last. This is a <b>downtrend</b>.</p></div><div><b>→ Sideways</b><p>The line bounces up and down inside a band, going nowhere. This is a <b>range</b>.</p></div></div>`,
+        Object.assign({ w: 'chart', data: R.downtrend(85), caption: 'Example: a downtrend. The price keeps making lower lows.' }, lineOnly)
+      ),
+      ex('clickCandle', Object.assign({ data: R.reversal(86), prompt: 'Click the <b>highest price</b> on this chart: the very top of the line.', target: highIdx, tol: 1, hint: 'Find the tallest point of the line, then click right on it.', explain: 'That is the peak, the most expensive moment on this chart. After it, the price fell.' }, lineOnly)),
+      ex('clickCandle', Object.assign({ data: R.reversal(86), prompt: 'Now click the <b>lowest price</b> on the chart.', target: lowIdx, tol: 1, hint: 'Look for the lowest point of the line. It may be at the very start or the very end.', explain: 'That is the cheapest moment on the chart. Finding highs and lows like this is the first step to reading support and resistance later.' }, lineOnly)),
+      ex('chartChoice', Object.assign({ data: R.uptrend(87), prompt: 'Looking at the whole chart from left to right, what did the price do?', options: ['It went up (uptrend)', 'It went down (downtrend)', 'It stayed flat (sideways)'], answer: 0, explain: 'The right side is much higher than the left, and each dip stays above the last one. That is an uptrend.' }, lineOnly)),
+      quiz(q('On a price chart, what does moving to the RIGHT mean?', ['Later in time', 'A higher price', 'A lower price', 'More shares'], 0, 'Time runs from left (past) to right (now).'), q('A point HIGHER up on the chart means…', ['A higher price', 'A later time', 'More people trading', 'A loss'], 0, 'Up = more expensive.'), q('Where are the price numbers usually shown?', ['Along the right edge', 'In the middle', 'Nowhere', 'Only in the top-left corner'], 0, 'The price scale sits on the right edge of every chart in the app.')),
+      scen(
+        Object.assign({}, lineOnly, {
+          intro: 'A friend shows you this simulated chart and asks which way it is heading.',
+          data: R.range(88, 97, 103),
+          stages: [{ reveal: 60, q: 'The line keeps bouncing between roughly the same high and low prices. What is the market doing?', options: [opt('Moving sideways (a range)', 3, 'Right: it keeps hitting the same floor and ceiling.'), opt('A strong uptrend', 0, 'An uptrend would keep making HIGHER peaks.'), opt('Crashing', 0, 'A crash would be a big, fast fall.')] }],
+          outro: 'Before anything else, ask: is this chart going up, down or sideways? That one question guides most trading decisions.',
+        })
+      ),
+    ],
+  });
+
+  L.push({
+    id: '0-3',
+    level: 0,
+    title: 'From Lines to Candles',
+    topics: ['Why traders use candles', 'Green and red candles', 'Open, high, low, close'],
+    steps: [
+      learn(
+        'Same price, more detail',
+        `<p>A line shows only <b>one price</b> for each period. A <b>candle</b> shows <b>four</b>:</p><ul class="bul"><li><b>Open</b>: the price when the period started</li><li><b>Close</b>: the price when it ended</li><li><b>High</b>: the highest price reached</li><li><b>Low</b>: the lowest price reached</li></ul><p>👆 Use the <b>Line / Candles</b> switch below. It's the <b>same data</b>, drawn two ways. Then tap a candle to read its four prices.</p>`,
+        { w: 'chart', data: R.uptrend(89), typeToggle: true, volume: false, clickInfo: true, caption: 'Each candle here covers one hour of trading.' }
+      ),
+      learn(
+        'Green candles and red candles',
+        `<ul class="bul"><li><b class="up">Green candle</b>: the price <b>finished higher</b> than it started. Buyers won that period.</li><li><b class="down">Red candle</b>: the price <b>finished lower</b> than it started. Sellers won.</li><li>The thick part is the <b>body</b>, from the open to the close.</li><li>The thin lines are <b>wicks</b>. They show how high and how low the price went before it settled.</li></ul>`,
+        { w: 'html', html: `<svg viewBox="0 0 420 210" class="anat"><line x1="110" x2="110" y1="20" y2="190" stroke="#16c784" stroke-width="3"/><rect x="88" y="60" width="44" height="80" fill="#16c784" rx="2"/><text x="20" y="24" fill="#aab4c3" font-size="12">High →</text><text x="12" y="64" fill="#aab4c3" font-size="12">Close →</text><text x="16" y="144" fill="#aab4c3" font-size="12">Open →</text><text x="26" y="192" fill="#aab4c3" font-size="12">Low →</text><text x="78" y="205" fill="#16c784" font-size="12" font-weight="700">GREEN</text><line x1="310" x2="310" y1="30" y2="180" stroke="#f0465a" stroke-width="3"/><rect x="288" y="55" width="44" height="80" fill="#f0465a" rx="2"/><text x="342" y="34" fill="#aab4c3" font-size="12">← High</text><text x="342" y="60" fill="#aab4c3" font-size="12">← Open</text><text x="342" y="140" fill="#aab4c3" font-size="12">← Close</text><text x="342" y="182" fill="#aab4c3" font-size="12">← Low</text><text x="286" y="205" fill="#f0465a" font-size="12" font-weight="700">RED</text><text x="150" y="105" fill="#5d6778" font-size="11">← body →</text></svg>` }
+      ),
+      ex('sort', {
+        prompt: 'Would each of these make a <b>green</b> or a <b>red</b> candle?',
+        buckets: ['Green', 'Red'],
+        items: [
+          { t: 'Opened at $10, closed at $12', b: 0, why: 'Closed higher than it opened → green.' },
+          { t: 'Opened at $10, closed at $9', b: 1, why: 'Closed lower than it opened → red.' },
+          { t: 'The price finished the hour higher than it started', b: 0, why: 'That is the definition of green.' },
+          { t: 'Opened at $50.00, closed at $49.50', b: 1, why: 'Even a small drop makes a red candle.' },
+        ],
+        hint: 'Only compare the open and the close. Close above open = green.',
+      }),
+      ex('clickCandle', { data: R.bullFlag(90), volume: false, prompt: 'Click any <b>red</b> candle on this chart.', target: (d) => d.map((c, i) => (c.c < c.o ? i : -1)).filter((i) => i >= 0), tol: 0, hint: 'Red candles are the ones coloured red. Click right on one.', explain: 'Red means the close was below the open: sellers won that hour.' }),
+      ex('clickCandle', { data: R.bullFlag(90), volume: false, prompt: 'Now click the <b>biggest green</b> candle: the one that rose the most in one hour.', target: (d) => [argmax(d, (c) => c.c - c.o)], tol: 1, hint: 'Look for the tallest green body.', explain: 'A big green body means buyers were firmly in control for that whole hour.' }),
+      quiz(q('A candle opened at $20 and closed at $25. What colour is it?', ['Green', 'Red', 'Grey', "You can't tell"], 0, 'Closed higher than it opened → green.'), q('What does the top of the thin wick show?', ['The highest price reached', 'The closing price', 'How much was traded', 'The opening price'], 0, 'Wicks show the extremes: the very highest and lowest prices.'), q('Why do traders prefer candles to a simple line?', ['They show open, high, low and close: more detail', 'They look nicer', 'They predict the future', 'They are required'], 0, 'Four prices per period tell a richer story than one.')),
+      scen({
+        intro: 'This chart has been falling toward a price where it bounced before.',
+        data: R.support(91),
+        stages: [{ reveal: 25, q: 'Look at the latest candle (far right). It has a long thin wick pointing <b>down</b>, but it closed near its top. What does that tell you?', options: [opt('Price dropped a lot during that period, but buyers pushed it back up', 3, 'Exactly. The wick shows how low it went, and the close shows who won by the end.'), opt('Nothing. Wicks are just decoration', 0, 'Wicks show real prices that were traded.'), opt('The price closed at its lowest point', 1, 'If it closed at the low, there would be no lower wick.')] }],
+        outro: 'Every candle tells a small story: where price started, how far it travelled, and where it ended.',
+      }),
+    ],
+  });
+
+  L.push({
+    id: '0-4',
+    level: 0,
+    title: 'Reading the Trading Screen',
+    topics: ['Price & time scales', 'Volume bars', 'Indicator lines', 'Chart controls'],
+    steps: [
+      learn('Every chart in this app has the same parts', `<p>Before you trade, you need to know where to look. In the next step you'll tap through each part of a real chart screen, one by one.</p><p>Tip: on <b>every</b> chart in the app you'll find a button marked <span class="pill">? What am I looking at?</span> It explains everything on that particular chart, whenever you need it.</p>`),
+      ex('tour', {
+        data: R.ema(92),
+        overlays: { ema20: true },
+        height: 340,
+        prompt: 'Tap each <b>numbered circle</b> to learn what that part of the screen is.',
+        spots: [
+          { at: 'priceAxis', t: 'Price scale', d: 'These numbers are prices. The higher up the chart, the more expensive.' },
+          { at: 'timeAxis', t: 'Time scale', d: 'Times or dates. The left is the past; the right is the most recent.' },
+          { at: 'candle', t: 'A candle', d: 'One period of trading. Green = finished higher, red = finished lower. The wicks show the high and the low.' },
+          { at: 'volume', t: 'Volume bars', d: 'How many shares changed hands in each period. A tall bar means lots of buying and selling.' },
+          { at: 'last', t: 'Latest price', d: 'This coloured tag shows the most recent price. The dotted line runs across the whole chart so you can compare.' },
+          { at: 'legend', t: 'Info line', d: 'Shows the Open, High, Low and Close (O H L C) of the candle under your mouse or finger, plus indicator values.' },
+          { at: 'overlay', k: 'ema20', t: 'Indicator line', d: 'This blue line is the EMA 20: a smoothed average of recent prices that makes the trend easier to see. Level 3 covers indicators.' },
+          { at: 'zoom', t: 'Zoom buttons', d: 'Press − or + to zoom out or in, and ⇥ to jump back to the latest price. You can also drag the chart left and right.' },
+        ],
+      }),
+      ex('chartChoice', { data: R.breakout(93), prompt: 'One bar at the <b>bottom</b> of this chart is much taller than the others. What does it mean?', options: ['A lot of trading happened in that period (high volume)', 'The price was highest at that moment', 'The market was closed', 'Nothing important'], answer: 0, explain: 'Volume bars measure activity. A tall bar means lots of people bought and sold, usually because something important happened.' }),
+      quiz(q('What do the bars along the bottom of a chart show?', ['Volume: how much was traded', 'Price', 'Time', 'Profit'], 0, 'Volume = how many shares changed hands.'), q('Where can you see the latest price?', ['In the coloured tag on the right edge', 'In the bottom-left corner', 'On the first candle', 'On the volume bars'], 0, 'The latest-price tag sits on the right-hand price scale.'), q("A chart in the app confuses you. What's the quickest help?", ['Tap "What am I looking at?" on the chart', 'Press Buy', 'Guess', 'Reset everything'], 0, 'Every chart has that button, and the Coach can answer questions too.')),
+      scen({
+        intro: 'Here is a candlestick chart with one indicator line, the blue EMA 20.',
+        data: R.uptrend(94),
+        overlays: { ema20: true },
+        stages: [{ reveal: 40, q: 'The candles are mostly <b>above</b> the blue EMA 20 line, and the line is sloping upward. What does that suggest?', options: [opt('The recent trend is up', 3, 'Yes. Price above a rising average line is a classic sign of an uptrend.'), opt('The trend is down', 0, 'A downtrend would show price below a falling line.'), opt('The market is closed', 0, 'The chart is still moving.')] }],
+        outro: "You can now read every part of a chart. Next, let's place a practice trade.",
+      }),
+    ],
+  });
+
+  L.push({
+    id: '0-5',
+    level: 0,
+    title: 'Your First Practice Trade',
+    topics: ['Buying and selling', 'Unrealised vs realised profit', 'Your account balance'],
+    steps: [
+      learn(
+        'The words you will see when you trade',
+        `<ul class="bul"><li><b>Buy</b>: you pay cash and now <b>own</b> shares. Owning shares is called having a <b>position</b>.</li><li><b>Unrealised P&L</b>: your profit or loss <i>right now</i>, as if you sold this second. It changes every time the price moves. (P&L means "profit and loss".)</li><li><b>Sell</b>: you close the position and get cash back.</li><li><b>Realised P&L</b>: the profit or loss you locked in by selling. It won't change any more.</li><li><b>Equity</b>: your cash plus the current value of everything you own: your total account value.</li></ul>`,
+        { w: 'html', html: `<div class="flow"><div class="flow-c"><span class="flow-t">1. Buy</span><b>Open a position</b></div><div class="flow-a">→</div><div class="flow-c"><span class="flow-t">2. Hold</span><b>Unrealised P&L moves</b></div><div class="flow-a">→</div><div class="flow-c"><span class="flow-t">3. Sell</span><b>P&L becomes realised</b></div></div>` }
+      ),
+      ex('minitrade', { prompt: 'Try a full trade with <b>$1,000</b> of practice cash: press <b>Buy</b>, watch your unrealised P&L change, then press <b>Sell</b> to lock it in.' }),
+      quiz(q("You own shares and the price rises, but you haven't sold. Your profit is…", ['Unrealised: on paper, and it can still change', 'Realised', 'Lost', 'Zero'], 0, 'Until you sell, profit can still grow or disappear.'), q('What does selling your shares do?', ['Closes the position and locks in the profit or loss', 'Doubles your shares', 'Nothing', 'Opens a new position'], 0, 'Selling turns unrealised P&L into realised P&L.'), q('Your cash is $500 and your shares are worth $520. Your equity is…', ['$1,020', '$500', '$520', '$20'], 0, 'Equity = cash + value of what you own.')),
+      scen(
+        Object.assign({}, lineOnly, {
+          intro: 'You bought 10 simulated shares at <b>$100</b> (blue line). The price is moving.',
+          data: R.reversal(95),
+          stages: [
+            { reveal: 21, lines: [{ price: 100, color: '#4d8dff', label: 'You bought' }], q: "The price is near its high and you have an unrealised profit. If the price falls back to $100 before you sell, your profit becomes…", options: [opt('Zero. Unrealised profit can disappear', 3, "Exactly. Until you sell, it's only on paper."), opt('Still yours forever', 0, 'Unrealised profit changes with the price.'), opt('Doubled', 0, 'Falling prices shrink a profit, they never double it.')] },
+            { reveal: 46, lines: [{ price: 100, color: '#4d8dff', label: 'You bought' }], q: 'The price has fallen back toward your buy price. What does this teach you?', options: [opt('Plan your exit before you buy. The coming levels show exactly how', 3, 'That is what take-profit and stop-loss orders are for. You will learn them in Level 4.'), opt('Never sell anything', 0, 'Holding forever is not a plan.'), opt('Trading is pure luck', 1, 'Short-term moves are noisy, but planning and managing risk are learnable skills.')] },
+          ],
+          outro: '🎉 You have finished the basics! Next: Level 1, Market Basics, then your first real practice trade in the Practice Trading terminal.',
+        })
+      ),
+    ],
+  });
 
   /* ============================== LEVEL 1 ============================== */
   L.push({
@@ -5931,7 +7207,9 @@ TM.Glossary = [
       const s = TM.Store.s;
       if (s.settings.unlockAll) return true;
       const idx = LEVELS.findIndex((x) => x.id === l.level);
-      if (l.level === 1) return true;
+      if (l.level === 0) return true;
+      // anyone who already started a level keeps access to it
+      if (L.some((x) => x.level === l.level && s.lessons[x.id] && s.lessons[x.id].done)) return true;
       if (l.level === 'C') return TM.Progress.levelDone(1);
       const prev = LEVELS[idx - 1];
       // a level unlocks when the previous level is complete
@@ -6336,7 +7614,7 @@ TM.Glossary = [
     ],
     3: [
       c('Name this pattern.', ['Head and shoulders', 'Bull flag', 'Double bottom', 'Cup and handle'], 0, 'Left shoulder, higher head, lower right shoulder, then a neckline break.', '3-5', { data: R.headShoulders(205) }),
-      c('Name this pattern.', ['Double bottom', 'Double top', 'Bear flag', 'Rising wedge'], 0, 'Two lows at the same level, then a break above the middle peak.', '3-5', { data: R.doubleBottom(206) }),
+      c('Which pattern does this chart show?', ['Double bottom', 'Double top', 'Bear flag', 'Rising wedge'], 0, 'Two lows at the same level, then a break above the middle peak.', '3-5', { data: R.doubleBottom(206) }),
       c('The bands were very narrow before this move. What happened?', ['A Bollinger squeeze led to a volatility expansion', 'RSI divergence', 'A stop hunt', 'Nothing'], 0, 'Low volatility often precedes high volatility.', '3-3', { data: R.bbSqueeze(207), overlays: { bb: true } }),
       c('RSI is above 70 during a powerful uptrend. What is the best interpretation?', ['Strong momentum; overbought alone is not a reason to short', 'Short immediately', 'The trend is over', 'RSI is broken'], 0, 'In strong trends RSI can stay overbought.', '3-2', { data: R.ema(208), panes: ['rsi'] }),
     ],
@@ -6492,6 +7770,7 @@ TM.Glossary = [
       TM.Coach.setContext({ view: 'lesson', hint: null, label: 'Lesson ' + id.replace('-', '.') });
       if (st.type === 'learn') {
         body.insertAdjacentHTML('beforeend', `<h3>${st.title}</h3><div class="learn-text">${st.body}</div>`);
+        TM.glossify(body.querySelector('.learn-text'));
         if (st.visual) {
           const v = U.el('<div class="learn-visual"></div>');
           body.appendChild(v);
@@ -6604,7 +7883,7 @@ TM.Glossary = [
 
     el.innerHTML = `
       ${isCrypto ? '<div class="cx-strip" id="cx-strip"></div>' : ''}
-      <div class="term">
+      <div class="term ${S().settings.beginner !== false ? 'beginner' : ''}">
         <aside class="term-watch card"><div class="tw-h"><b>${isCrypto ? 'Crypto pairs' : 'Watchlist'}</b><span class="sim-tag">SIM</span></div><div class="tw-list"></div></aside>
         <section class="term-center">
           <div class="term-head card">
@@ -6613,8 +7892,9 @@ TM.Glossary = [
           </div>
           <div class="term-tools">
             <div class="seg seg-sm" id="tf">${Object.keys(TM.Live.TF).map((t) => `<button data-v="${t}">${t}</button>`).join('')}</div>
-            <div class="tg-row" id="ind">${Object.keys(IND_NAMES).map((k) => `<button class="tg" data-k="${k}">${IND_NAMES[k]}</button>`).join('')}</div>
-            <div class="tg-row"><button class="tg" id="draw">✎ Draw level</button><button class="tg" id="clear-lv" title="Remove your drawn levels">Clear levels</button></div>
+            <label class="mode-sw" title="Beginner mode hides advanced tools"><span>Beginner mode</span><span class="sw"><input type="checkbox" id="beg-mode" ${S().settings.beginner !== false ? 'checked' : ''}><i></i></span></label>
+            <div class="tg-row" id="ind">${Object.keys(IND_NAMES).map((k) => `<button class="tg ${['ema9', 'ema20'].includes(k) ? '' : 'adv'}" data-k="${k}">${IND_NAMES[k]}</button>`).join('')}</div>
+            <div class="tg-row adv"><button class="tg" id="draw">✎ Draw level</button><button class="tg" id="clear-lv" title="Remove your drawn levels">Clear levels</button></div>
           </div>
           <div class="term-chart card"><div class="tc-box"></div></div>
           <div class="term-tabs card">
@@ -6624,14 +7904,18 @@ TM.Glossary = [
         </section>
         <aside class="term-ticket card">
           <div class="acct-mini"></div>
+          <div class="tk-guide beg-only"><b>How to trade:</b> 1. Tap <b>suggest</b> to set a stop-loss · 2. Tap <b>2R</b> to set a target · 3. Press <b>Buy</b></div>
+          <div class="fld-h"><span class="muted small">Direction</span>${TM.tip('Buy (long) if you think the price will go UP. Sell short if you think it will go DOWN. Beginners: start with Buy.')}</div>
           <div class="seg seg-side" id="tk-side"><button data-v="long" class="on buy">Buy / Long</button><button data-v="short" class="sell">Sell / Short</button></div>
-          <div class="seg seg-sm" id="tk-type"><button data-v="market" class="on">Market</button><button data-v="limit">Limit</button></div>
+          <div class="fld-h adv"><span class="muted small">Order type</span>${TM.tip('Market = buy right now at the current price. Limit = only buy if the price reaches a price you choose.')}</div>
+          <div class="seg seg-sm adv" id="tk-type"><button data-v="market" class="on">Market</button><button data-v="limit">Limit</button></div>
           <label class="fld" id="tk-limit-f" hidden>Limit price<input type="number" step="any" id="tk-limit"></label>
-          <div class="fld"><span>Position size</span><div class="seg seg-sm" id="tk-size"><button data-v="risk" class="on">Risk %</button><button data-v="qty">${isCrypto ? 'Coins' : 'Shares'}</button><button data-v="amount">$ Value</button></div></div>
-          <label class="fld" id="tk-sizef"><span id="tk-size-l">Risk % of account</span><input type="number" step="any" id="tk-sizev" value="1"></label>
-          <label class="fld"><span>Stop-loss <button type="button" class="link" id="tk-atr" title="Suggest a stop beyond the recent swing">suggest</button></span><input type="number" step="any" id="tk-stop" placeholder="Where are you wrong?"></label>
-          <label class="fld"><span>Take-profit <button type="button" class="link" id="tk-2r" title="Set target at 2× the stop distance">2R</button></span><input type="number" step="any" id="tk-target" placeholder="Planned exit"></label>
-          ${isCrypto ? `<label class="fld"><span>Leverage <b class="mono" id="tk-lev-v">2×</b></span><input type="range" min="1" max="25" value="2" id="tk-lev"></label>` : ''}
+          <div class="fld adv"><span>Position size ${TM.tip("How big the trade is. 'Risk %' is safest: the app works out the size so that, if your stop-loss is hit, you lose exactly that % of your account.")}</span><div class="seg seg-sm" id="tk-size"><button data-v="risk" class="on">Risk %</button><button data-v="qty">${isCrypto ? 'Coins' : 'Shares'}</button><button data-v="amount">$ Value</button></div></div>
+          <div class="fld" id="tk-sizef"><span><label for="tk-sizev" id="tk-size-l">Risk % of account</label> ${TM.tip('The % of your account you are willing to lose if the trade goes wrong. 1% is a sensible beginner choice: on a $10,000 account that is $100.')}</span><input type="number" step="any" id="tk-sizev" value="1"></div>
+          <div class="fld"><span><span><label for="tk-stop">Stop-loss</label> ${TM.tip("Stop-loss: the price where you admit you were wrong. If the price reaches it, the trade closes automatically to stop the loss growing. Tap 'suggest' to place one for you.")}</span><button type="button" class="link" id="tk-atr" title="Suggest a stop beyond the recent swing">suggest</button></span><input type="number" step="any" id="tk-stop" placeholder="Where are you wrong?"></div>
+          <div class="fld"><span><span><label for="tk-target">Take-profit</label> ${TM.tip("Take-profit: the price where you will take your profit. If the price reaches it, the trade closes automatically. Tap '2R' to set a target twice as far away as your stop.")}</span><button type="button" class="link" id="tk-2r" title="Set target at 2× the stop distance">2R</button></span><input type="number" step="any" id="tk-target" placeholder="Planned exit"></div>
+          ${isCrypto ? `<label class="fld"><span><span>Leverage ${TM.tip('Leverage borrows money so you can trade bigger. 2× doubles both your gains AND your losses. Keep it at 1–2× while learning.')}</span><b class="mono" id="tk-lev-v">2×</b></span><input type="range" min="1" max="25" value="2" id="tk-lev"></label>` : ''}
+          <div class="fld-h"><span class="muted small">Trade summary</span>${TM.tip("A summary of the trade before you place it. 'Risk if stopped' is what you lose if the stop-loss is hit. 'Reward : Risk' compares your possible gain to that loss. Aim for 2 : 1 or better.")}</div>
           <div class="tk-sum"></div>
           <ul class="tk-warn"></ul>
           <button class="btn btn-buy btn-block btn-lg" id="tk-go">Buy</button>
@@ -6707,13 +7991,29 @@ TM.Glossary = [
 
     /* -------- rendering -------- */
     function renderWatch() {
-      $('.tw-list').innerHTML = assets
-        .map((a) => {
-          const p = TM.Live.price(a.sym);
-          const ch = TM.Live.change(a.sym);
-          return `<button class="tw-row ${a.sym === ui.sym ? 'on' : ''}" data-s="${a.sym}"><span class="tw-s"><b>${isCrypto ? a.pair : a.sym}</b><small class="muted">${a.name}</small></span><span class="tw-p mono">${U.price(p)}<small class="${U.cls(ch)}">${U.pct(ch)}</small></span></button>`;
-        })
-        .join('');
+      const list = $('.tw-list');
+      if (!list.children.length) {
+        list.innerHTML = assets.map((a) => `<button class="tw-row" data-s="${a.sym}"><span class="tw-s"><b>${isCrypto ? a.pair : a.sym}</b><small class="muted">${a.name}</small></span><span class="tw-p mono"><span class="tw-px"></span><small></small></span></button>`).join('');
+      }
+      // update numbers in place (no rebuild = no flicker, hover and focus stay put)
+      U.$$('.tw-row', list).forEach((row) => {
+        const sym = row.dataset.s;
+        const p = TM.Live.price(sym);
+        const ch = TM.Live.change(sym);
+        row.classList.toggle('on', sym === ui.sym);
+        const px = row.querySelector('.tw-px');
+        const prev = +px.dataset.p || p;
+        px.textContent = U.price(p);
+        px.dataset.p = p;
+        if (p !== prev) {
+          px.classList.remove('tick-up', 'tick-down');
+          void px.offsetWidth;
+          px.classList.add(p > prev ? 'tick-up' : 'tick-down');
+        }
+        const sm = row.querySelector('small:last-child');
+        sm.className = U.cls(ch);
+        sm.textContent = U.pct(ch);
+      });
     }
     function renderHead() {
       const d = def();
@@ -7061,6 +8361,17 @@ TM.Glossary = [
       b.classList.toggle('on');
       TM.Store.save();
     });
+    $('#beg-mode').onchange = (e) => {
+      S().settings.beginner = e.target.checked;
+      TM.Store.save();
+      el.querySelector('.term').classList.toggle('beginner', e.target.checked);
+      if (e.target.checked) {
+        // back to the safe defaults
+        U.$$('#tk-type button', el)[0].click();
+        U.$$('#tk-size button', el)[0].click();
+      }
+      chart.resize();
+    };
     $('#draw').onclick = () => {
       drawMode = !drawMode;
       chart.mode = drawMode ? 'level' : 'normal';
@@ -7595,9 +8906,10 @@ TM.Glossary = [
             <div class="card ds-acct"></div>
             <div class="card ds-ticket">
               <div class="seg seg-sm" id="ds-size"><button data-v="risk" class="on">Risk %</button><button data-v="qty">Shares</button></div>
-              <label class="fld"><span id="ds-sizel">Risk % of bankroll</span><input type="number" step="any" id="ds-sizev" value="1"></label>
-              <label class="fld"><span>Stop-loss <button type="button" class="link" id="ds-sug">suggest</button></span><input type="number" step="0.01" id="ds-stop" placeholder="required for Risk %"></label>
-              <label class="fld"><span>Take-profit <button type="button" class="link" id="ds-2r">2R</button></span><input type="number" step="0.01" id="ds-tp" placeholder="optional"></label>
+              <div class="tk-guide"><b>How to trade:</b> 1. Tap <b>suggest</b> · 2. Tap <b>2R</b> · 3. <b>Buy</b> if you expect a rise, <b>Short</b> if you expect a fall</div>
+              <div class="fld"><span><span><label for="ds-sizev" id="ds-sizel">Risk % of bankroll</label> ${TM.tip('The % of your bankroll you are willing to lose if the stop-loss is hit. 1% is a sensible beginner choice.')}</span></span><input type="number" step="any" id="ds-sizev" value="1"></div>
+              <div class="fld"><span><span><label for="ds-stop">Stop-loss</label> ${TM.tip('Stop-loss: the price where you admit you were wrong. If the price reaches it, the trade closes automatically to stop the loss growing.')}</span><button type="button" class="link" id="ds-sug">suggest</button></span><input type="number" step="0.01" id="ds-stop" placeholder="required for Risk %"></div>
+              <div class="fld"><span><span><label for="ds-tp">Take-profit</label> ${TM.tip('Take-profit: the price where you will bank your profit. The trade closes automatically when the price gets there.')}</span><button type="button" class="link" id="ds-2r">2R</button></span><input type="number" step="0.01" id="ds-tp" placeholder="optional"></div>
               <div class="ds-calc small"></div>
               <div class="btn-row"><button class="btn btn-buy" id="ds-buy">Buy</button><button class="btn btn-sell" id="ds-short">Short</button></div>
               <div class="ds-pos"></div>
@@ -8171,9 +9483,10 @@ TM.Glossary = [
           <aside class="sw-side">
             <div class="card sw-ticket">
               <div class="seg seg-side" id="sw-side"><button data-v="long" class="on buy">Buy</button><button data-v="short" class="sell">Short</button></div>
-              <label class="fld"><span>Risk % of bankroll</span><input type="number" step="0.1" id="sw-risk" value="1"></label>
-              <label class="fld"><span>Stop-loss <button class="link" type="button" id="sw-sug">below swing</button></span><input type="number" step="0.01" id="sw-stop"></label>
-              <label class="fld"><span>Take-profit <button class="link" type="button" id="sw-2r">2R</button></span><input type="number" step="0.01" id="sw-tp"></label>
+              <div class="tk-guide"><b>How to trade:</b> 1. Pick a stock · 2. Tap <b>below swing</b> · 3. Tap <b>2R</b> · 4. Place order · 5. Press <b>Next day</b></div>
+              <div class="fld"><span><span><label for="sw-risk">Risk % of bankroll</label> ${TM.tip('The % of your bankroll you are willing to lose if the stop-loss is hit. 1% is a sensible beginner choice.')}</span></span><input type="number" step="0.1" id="sw-risk" value="1"></div>
+              <div class="fld"><span><span><label for="sw-stop">Stop-loss</label> ${TM.tip('Stop-loss: the price where you admit you were wrong. If the price reaches it, the trade closes automatically to stop the loss growing.')}</span><button class="link" type="button" id="sw-sug">below swing</button></span><input type="number" step="0.01" id="sw-stop"></div>
+              <div class="fld"><span><span><label for="sw-tp">Take-profit</label> ${TM.tip('Take-profit: the price where you will bank your profit. The trade closes automatically when the price gets there.')}</span><button class="link" type="button" id="sw-2r">2R</button></span><input type="number" step="0.01" id="sw-tp"></div>
               <div class="small" id="sw-calc"></div>
               <button class="btn btn-buy btn-block" id="sw-go">Place order (fills at today's close)</button>
             </div>
@@ -8771,7 +10084,8 @@ TM.Glossary = [
       const todayPnl = mode === 'all' ? eq - acct.daily.start : trades.filter((t) => U.dayKey(new Date(t.closedAt)) === today).reduce((a, t) => a + t.pnl, 0);
       const un = TM.Trading.unrealized(acct, TM.mainPrice);
       const pf = isFinite(st.profitFactor) ? st.profitFactor.toFixed(2) : st.n ? '∞' : '—';
-      const tile = (k, v, cls = '', sub = '') => `<div class="stat"><span>${k}</span><b class="mono ${cls}">${v}</b>${sub ? `<small class="muted">${sub}</small>` : ''}</div>`;
+      const TIPS = {"Account balance (equity)": "Your cash plus the current value of everything you own in the Practice and Crypto account.", "Buying power": "Cash you can use for new trades right now.", "Unrealised P&L": "Profit or loss on trades that are still open. It changes with every price move.", "Total P&L": "How much you are up or down overall.", "Daily P&L": "How much you are up or down today.", "Win rate": "The % of closed trades that made money. On its own it means little: a 40% win rate can be very profitable if winners are bigger than losers.", "Average win": "The average profit of your winning trades.", "Average loss": "The average loss of your losing trades. You want this smaller than your average win.", "Profit factor": "Total profits \u00f7 total losses. Above 1 = profitable overall. 1.5+ is solid.", "Largest win": "Your single best trade.", "Largest loss": "Your single worst trade. If this is huge, your risk per trade is too big.", "Max drawdown": "The biggest drop from a high point to a low point. Smaller is better.", "Avg planned R:R": "On average, how far your target was compared to your stop. 2:1 means you aimed to make twice what you risked.", "Avg realised R": "Your average result measured in units of risk. +1R = you made what you risked; \u22121R = you lost what you risked.", "Expectancy": "Average profit per trade. Positive = your trading makes money over time.", "Trades with a stop": "The % of trades that had a stop-loss. Aim for 100%."};
+      const tile = (k, v, cls = '', sub = '') => `<div class="stat"><span>${k} ${TIPS[k] ? TM.tip(TIPS[k]) : ''}</span><b class="mono ${cls}">${v}</b>${sub ? `<small class="muted">${sub}</small>` : ''}</div>`;
       // allocation of open positions
       const alloc = {};
       acct.positions.forEach((p) => {
@@ -9202,18 +10516,18 @@ TM.Glossary = [
   const S = () => TM.Store.s;
 
   const NAV = [
-    { id: 'home', icon: '◧', label: 'Dashboard' },
-    { id: 'academy', icon: '🎓', label: 'Trading Academy', n: 1 },
-    { id: 'practice', icon: '📈', label: 'Practice Trading', n: 2 },
-    { id: 'day', icon: '⚡', label: 'Day Trading Sim', n: 3 },
-    { id: 'swing', icon: '🌊', label: 'Swing Trading Sim', n: 4 },
-    { id: 'crypto', icon: '🪙', label: 'Crypto Trading', n: 5 },
-    { id: 'scenarios', icon: '🎬', label: 'Market Scenarios' },
-    { id: 'portfolio', icon: '💼', label: 'Portfolio & Stats', n: 6 },
-    { id: 'challenges', icon: '🏁', label: 'Trading Challenges', n: 7 },
-    { id: 'achievements', icon: '🏅', label: 'Achievements', n: 8 },
-    { id: 'journal', icon: '📓', label: 'Trading Journal', n: 9 },
-    { id: 'tests', icon: '🧠', label: 'Knowledge Tests', n: 10 },
+    { id: 'home', icon: '◧', label: 'Dashboard', g: '' },
+    { id: 'academy', icon: '🎓', label: 'Trading Academy', n: 1, g: 'Learn' },
+    { id: 'practice', icon: '📈', label: 'Practice Trading', n: 2, g: 'Trade' },
+    { id: 'day', icon: '⚡', label: 'Day Trading Sim', n: 3, g: 'Trade' },
+    { id: 'swing', icon: '🌊', label: 'Swing Trading Sim', n: 4, g: 'Trade' },
+    { id: 'crypto', icon: '🪙', label: 'Crypto Trading', n: 5, g: 'Trade' },
+    { id: 'scenarios', icon: '🎬', label: 'Market Scenarios', g: 'Learn' },
+    { id: 'portfolio', icon: '💼', label: 'Portfolio & Stats', n: 6, g: 'Track' },
+    { id: 'challenges', icon: '🏁', label: 'Trading Challenges', n: 7, g: 'Track' },
+    { id: 'achievements', icon: '🏅', label: 'Achievements', n: 8, g: 'Track' },
+    { id: 'journal', icon: '📓', label: 'Trading Journal', n: 9, g: 'Track' },
+    { id: 'tests', icon: '🧠', label: 'Knowledge Tests', n: 10, g: 'Learn' },
   ];
   TM.NAV = NAV;
   TM.Views = TM.Views || {};
@@ -9344,13 +10658,18 @@ TM.Glossary = [
     const side = document.getElementById('side');
     side.innerHTML = `
       <a class="logo" href="#home"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#f0465a"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#f0465a" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#16c784"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#16c784" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#16c784"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#16c784" stroke-width="1.6"/></svg></span><span class="logo-t">TRADE<b>MASTERY</b></span></a>
-      <nav class="nav">${NAV.map((n) => `<a href="#${n.id}" data-id="${n.id}"><span class="nic">${n.icon}</span><span class="nl">${n.label}</span>${TM.Pro.canView(n.id) ? '' : '<span class="pro-tag nav-pro">PRO</span>'}<span class="nbadge" hidden>0</span></a>`).join('')}</nav>
+      <nav class="nav">${['', 'Learn', 'Trade', 'Track']
+        .map((g) => (g ? `<div class="nav-g">${g}</div>` : '') + NAV.filter((n) => n.g === g).map((n) => `<a href="#${n.id}" data-id="${n.id}"><span class="nic">${n.icon}</span><span class="nl">${n.label}</span>${TM.Pro.canView(n.id) ? '' : '<span class="pro-tag nav-pro">PRO</span>'}<span class="nbadge" hidden>0</span></a>`).join(''))
+        .join('')}</nav>
       <div class="side-foot">
-        <button class="btn btn-ghost btn-sm" id="open-settings">⚙ Settings & reset</button>
+        ${TM.Pro.has() ? '' : '<button class="side-up" id="side-up"><b>Upgrade to Pro</b><span>Unlock every simulator & lesson</span></button>'}
+        <button class="btn btn-ghost btn-sm" id="open-settings">⚙ Settings</button>
         <p class="tiny muted">All prices, accounts and trades are <b>simulated</b>. No real money. Educational only — not financial advice.</p>
         <p class="tiny"><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a>${TM.Pro.has() ? '' : ' · <a href="#" id="side-pro">Get Pro</a>'}</p>
       </div>`;
     document.getElementById('open-settings').onclick = settings;
+    const su = document.getElementById('side-up');
+    if (su) su.onclick = () => TM.Pro.upgrade();
     const sp = document.getElementById('side-pro');
     if (sp)
       sp.onclick = (e) => {
@@ -9358,9 +10677,36 @@ TM.Glossary = [
         TM.Pro.upgrade();
       };
     const top = document.getElementById('top');
-    top.innerHTML = `<button class="icon-btn burger" aria-label="Open menu">☰</button><h1 id="page-title">Dashboard</h1><div class="sim-badge" title="Prices are generated by a market simulator">● SIMULATED MARKET</div><div id="top-stats"></div><button class="icon-btn" id="top-settings" aria-label="Settings">⚙</button>`;
+    top.innerHTML = `<button class="icon-btn burger" aria-label="Open menu">☰</button><h1 id="page-title">Dashboard</h1><div class="sim-badge" title="Prices are generated by a market simulator">● SIMULATED MARKET</div><div id="top-stats"></div><button class="icon-btn" id="top-help" aria-label="How this page works" title="How this page works">?</button><div class="acct"><button class="avatar" id="top-acct" aria-haspopup="true" aria-label="Account menu">${U.esc(((TM.Auth.user && (TM.Auth.user.name || TM.Auth.user.email)) || '?').trim()[0].toUpperCase())}${TM.Pro.has() ? '<i class="av-pro">PRO</i>' : ''}</button>
+      <div class="acct-menu" hidden><div class="am-h"><div class="avatar lg">${U.esc(((TM.Auth.user && (TM.Auth.user.name || TM.Auth.user.email)) || '?').trim()[0].toUpperCase())}</div><div><b>${U.esc((TM.Auth.user && TM.Auth.user.name) || 'Trader')}</b><span class="muted small">${U.esc((TM.Auth.user && TM.Auth.user.email) || '')}</span></div></div>
+      <div class="am-plan">${TM.Pro.has() ? '<span class="pill pill-ok">✓ Pro member</span>' : '<span class="pill">Free plan</span><button class="btn btn-sm btn-primary" data-am="pro">Upgrade</button>'}</div>
+      <button data-am="settings">⚙ Settings</button><button data-am="help">? Help for this page</button><a href="index.html">🌐 Website</a><button data-am="out" class="am-out">↩ Sign out</button></div></div>`;
     U.$('.burger', top).onclick = () => document.body.classList.toggle('nav-open');
-    U.$('#top-settings', top).onclick = settings;
+    const am = U.$('.acct-menu', top);
+    U.$('#top-acct', top).onclick = (e) => {
+      e.stopPropagation();
+      am.hidden = !am.hidden;
+    };
+    if (!buildShell.bound) {
+      buildShell.bound = true;
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.acct')) U.$$('.acct-menu').forEach((m) => (m.hidden = true));
+      });
+    }
+    U.on(am, 'click', '[data-am]', async (e, b) => {
+      am.hidden = true;
+      const a = b.dataset.am;
+      if (a === 'settings') settings();
+      if (a === 'help') TM.pageHelpModal(currentId);
+      if (a === 'pro') TM.Pro.upgrade();
+      if (a === 'out') {
+        b.disabled = true;
+        await TM.Auth.signOut();
+        location.hash = '';
+        location.reload();
+      }
+    });
+    U.$('#top-help', top).onclick = () => TM.pageHelpModal(currentId);
     document.getElementById('scrim').onclick = () => document.body.classList.remove('nav-open');
   }
 
@@ -9388,6 +10734,7 @@ TM.Glossary = [
     current = null;
     document.body.classList.remove('nav-open');
     // fresh container per page so event listeners from the previous page never leak or stack
+    document.querySelectorAll('.view-intro').forEach((x) => x.remove());
     const old = document.getElementById('view');
     const view = old.cloneNode(false);
     old.replaceWith(view);
@@ -9408,6 +10755,10 @@ TM.Glossary = [
         return;
       }
       current = TM.Views[id](view, param) || null;
+      if (!param) {
+        const slot = U.el('<div class="view-intro"></div>');
+        if (TM.pageIntro(slot, id)) view.before(slot);
+      }
     } catch (e) {
       console.error(e);
       view.innerHTML = `<div class="card"><h3>Something went wrong</h3><p class="muted">${U.esc(e.message)}</p><a class="btn" href="#home">Back to dashboard</a></div>`;
@@ -9420,16 +10771,18 @@ TM.Glossary = [
   function settings() {
     const s = S();
     const body = U.el(`<div class="settings">
+      <h4 style="margin-top:0">Account</h4>
+      <div class="set-row"><span><b>${U.esc((TM.Auth.user && TM.Auth.user.email) || '')}</b><br><span class="muted small">${TM.Auth.mode() === 'supabase' ? 'Online account · progress syncs across devices' : 'Demo account · saved on this device only'}</span></span><button class="btn btn-sm btn-ghost" id="set-out">Sign out</button></div>
       <label class="fld">Your trader name<input id="set-name" value="${U.esc(s.name)}" maxlength="24"></label>
       <div class="set-row"><span>Sound effects</span><label class="sw"><input type="checkbox" id="set-sound" ${s.settings.sound ? 'checked' : ''}><i></i></label></div>
       <div class="set-row"><span>Coach hints during simulations</span><label class="sw"><input type="checkbox" id="set-hints" ${s.settings.hints ? 'checked' : ''}><i></i></label></div>
       <div class="set-row"><span>Reduce motion</span><label class="sw"><input type="checkbox" id="set-motion" ${s.settings.reduceMotion ? 'checked' : ''}><i></i></label></div>
       <div class="set-row"><span>Unlock all Academy levels <small class="muted">(for experienced traders)</small></span><label class="sw"><input type="checkbox" id="set-unlock" ${s.settings.unlockAll ? 'checked' : ''}><i></i></label></div>
       <div class="set-row"><span>Practice market speed</span><div class="seg seg-sm" id="set-speed">${[0, 1, 2, 5].map((v) => `<button data-v="${v}" class="${s.settings.speed === v ? 'on' : ''}">${v ? v + '×' : '⏸'}</button>`).join('')}</div></div>
-      <h4>Pro license</h4>
-      <div class="set-row"><span>${TM.Pro.has() ? '✓ <b>Pro is unlocked</b> on this device' + (TM.Pro.lic && TM.Pro.lic.email ? ' (' + U.esc(TM.Pro.lic.email) + ')' : '') : 'Free version'}</span>${TM.Pro.has() ? '<button class="btn btn-sm btn-ghost" id="set-pro-off">Remove from this device</button>' : '<button class="btn btn-sm btn-primary" id="set-pro">Upgrade / enter key</button>'}</div>
+      <h4>Plan</h4>
+      <div class="set-row"><span>${TM.Pro.has() ? '✓ <b>Pro</b>' + (TM.Auth.user && TM.Auth.user.pro ? ' (linked to your account)' : ' (license key on this device)') : 'Free plan'}</span>${TM.Pro.has() ? (TM.Auth.user && TM.Auth.user.pro ? '' : '<button class="btn btn-sm btn-ghost" id="set-pro-off">Remove key from this device</button>') : '<button class="btn btn-sm btn-primary" id="set-pro">Upgrade to Pro</button>'}</div>
       <h4>Save data</h4>
-      <p class="muted small">${TM.Store.storageOk() ? 'Progress is saved automatically in this browser.' : '⚠️ Browser storage is blocked here, so progress will not survive a refresh. Use Export to keep a copy.'}</p>
+      <p class="muted small">${TM.Auth.mode() === 'supabase' ? 'Progress saves automatically and syncs to your account.' : TM.Store.storageOk() ? 'Progress is saved automatically on this device.' : '⚠️ Browser storage is blocked here, so progress will not survive a refresh. Use Export to keep a copy.'}</p>
       <div class="btn-row"><button class="btn btn-ghost" id="set-export">Export progress</button><label class="btn btn-ghost">Import progress<input type="file" id="set-import" accept=".json,application/json" hidden></label></div>
       <textarea id="set-export-box" class="mono small" rows="3" hidden readonly></textarea>
       <h4>Reset</h4>
@@ -9442,6 +10795,11 @@ TM.Glossary = [
     const md = U.modal({ title: 'Settings', body, actions: [{ label: 'Done', cls: 'btn-primary' }], onClose: () => route() });
     const $ = (id) => body.querySelector('#' + id);
     if ($('set-pro')) $('set-pro').onclick = () => TM.Pro.upgrade();
+    $('set-out').onclick = async () => {
+      await TM.Auth.signOut();
+      location.hash = '';
+      location.reload();
+    };
     if ($('set-pro-off'))
       $('set-pro-off').onclick = async () => {
         await TM.Pro.deactivate();
@@ -9519,11 +10877,11 @@ TM.Glossary = [
 
   /* ---------------- onboarding ---------------- */
   function onboarding() {
+    const name = S().name;
     const body = U.el(`<div class="onb">
-      <div class="onb-hero"><div class="onb-candles"><i></i><i></i><i></i><i></i><i></i><i></i></div><h2>Welcome to <span>TRADE MASTERY</span></h2><p>You start with <b>$10,000 of simulated money</b> and zero experience. Learn how markets really work, practise on realistic simulated charts, and build the discipline to trade well — before you ever risk real money.</p></div>
-      <div class="onb-grid"><div>🎓<b>Learn</b><span>34 interactive lessons across 7 levels + a crypto track</span></div><div>📈<b>Practise</b><span>Paper trade stocks & crypto, day & swing simulators</span></div><div>🛡️<b>Discipline</b><span>XP rewards good process — even on losing trades</span></div></div>
-      <label class="fld">What should Coach Nova call you?<input id="onb-name" maxlength="24" placeholder="Your name (optional)"></label>
-      <p class="tiny muted">Everything here is simulated and for education only. Nothing is financial advice, and no real trades are ever placed.</p>
+      <div class="onb-hero"><div class="onb-candles"><i></i><i></i><i></i><i></i><i></i><i></i></div><h2>Welcome${name ? ', ' + U.esc(name) : ''}!</h2><p>You have <b>$10,000 of practice money</b>. None of it is real, so you can't lose anything here. We'll start from the very beginning: what trading is and how to read a chart.</p></div>
+      <div class="onb-steps"><div><span>1</span><b>Learn the basics</b><small>5 short lessons. No experience needed.</small></div><div><span>2</span><b>Practise</b><small>Place pretend trades on realistic charts.</small></div><div><span>3</span><b>Build good habits</b><small>The coach grades your discipline, not your luck.</small></div></div>
+      <p class="tiny muted">Stuck anywhere? Tap <b>?</b> at the top of any page, or ask <b>Coach</b> in the bottom-right corner.</p>
     </div>`);
     U.modal({
       title: '',
@@ -9532,14 +10890,13 @@ TM.Glossary = [
       dismissable: false,
       actions: [
         {
-          label: 'Start Level 1 →',
+          label: 'Start with the basics →',
           cls: 'btn-primary btn-lg',
           onClick: () => {
-            S().name = body.querySelector('#onb-name').value.trim();
             S().onboarded = true;
             TM.Store.saveNow();
-            location.hash = '#lesson-1-1';
-            TM.Coach.say(`Welcome${S().name ? ', ' + U.esc(S().name) : ''}! Start with Lesson 1.1. Tap <b>💡 Hint</b> any time you are stuck on an exercise.`);
+            location.hash = '#lesson-0-1';
+            TM.Coach.say(`Welcome${S().name ? ', ' + U.esc(S().name) : ''}! Lesson 0.1 starts from zero. Tap any <b>underlined word</b> for a definition, and <b>💡 Hint</b> if an exercise has you stuck.`);
           },
         },
       ],
@@ -9578,8 +10935,17 @@ TM.Glossary = [
         <div class="hero-l">
           <div class="eyebrow">${s.name ? 'Welcome back, ' + U.esc(s.name) : 'Your trading academy'}</div>
           <h2>${next ? 'Continue: <span>' + U.esc(next.title) + '</span>' : 'Curriculum complete. Keep sharpening.'}</h2>
-          <p class="muted">${next ? `Level ${next.level === 'C' ? 'Crypto' : next.level} · Lesson ${next.id.replace('-', '.')} · ${next.topics.join(' · ')}` : 'Revisit tests, run scenarios and keep journaling your simulated trades.'}</p>
-          <div class="btn-row">${next ? `<a class="btn btn-primary btn-lg" href="#lesson-${next.id}">▶ Continue learning</a>` : ''}<a class="btn btn-ghost" href="#practice">Open the trading terminal</a></div>
+          <p class="muted">${next ? `${next.level === 'C' ? 'Crypto track' : next.level === 0 ? 'Start Here' : 'Level ' + next.level} · Lesson ${next.id.replace('-', '.')} · ${next.topics.join(' · ')}` : 'Revisit tests, run scenarios and keep journaling your simulated trades.'}</p>
+          <div class="btn-row">${next ? `<a class="btn btn-primary btn-lg" href="#lesson-${next.id}">▶ ${done ? 'Continue learning' : 'Start with the basics'}</a>` : ''}<a class="btn btn-ghost" href="#practice">Open the trading terminal</a></div>
+          <div class="path-strip" aria-label="Your learning path">${TM.Lessons.LEVELS.filter((L) => L.id !== 'C')
+            .map((L) => {
+              const ls = TM.Lessons.ofLevel(L.id);
+              const nd = ls.filter((l) => s.lessons[l.id] && s.lessons[l.id].done).length;
+              const cur = next && next.level === L.id;
+              const open = TM.Lessons.levelUnlocked(L.id);
+              return `<a class="ps ${nd === ls.length ? 'done' : ''} ${cur ? 'cur' : ''} ${open ? '' : 'lock'}" href="#academy" title="${U.esc(L.name)}"><span class="muted">${L.id === 0 ? 'Start' : 'Level ' + L.id} ${open ? '' : '🔒'}</span><b>${L.icon} ${U.esc(L.name.replace('Start Here: ', ''))}</b><span class="xpbar"><i style="width:${(nd / ls.length) * 100}%"></i></span></a>`;
+            })
+            .join('')}</div>
         </div>
         <div class="hero-r">
           <div class="rank-big"><span class="rb-ic">${r.icon}</span><div><div class="muted small">Current rank</div><b>${r.name}</b><div class="xpbar xpbar-lg"><i style="width:${lp.pct.toFixed(1)}%"></i></div><div class="small muted">${s.xp} XP${nr ? ` · ${nr.xp - s.xp} XP to <b>${nr.name}</b>` : ' · Top rank'}</div></div></div>
@@ -9613,8 +10979,7 @@ TM.Glossary = [
           <button class="btn btn-ghost btn-sm" data-coach>Ask the coach</button>
         </section>
       </div>
-      <h3 class="sec-h">Main menu</h3>
-      <div class="tiles">${NAV.filter((n) => n.id !== 'home').map(tile).join('')}</div>`;
+      ${['Learn', 'Trade', 'Track'].map((g) => `<div class="tile-g"><h4>${g}</h4><div class="tiles">${NAV.filter((n) => n.g === g).map(tile).join('')}</div></div>`).join('')}`;
     U.lineChart(el.querySelector('#home-eq'), s.account.equityCurve.map((p) => p.v), { baseline: s.account.start, empty: 'Your equity curve appears after you trade' });
     U.$$('[data-coach]', el).forEach((b) => (b.onclick = () => TM.Coach.toggle(true)));
     const off = TM.bus.on('progress', () => {});
@@ -9622,16 +10987,23 @@ TM.Glossary = [
   };
 
   /* ---------------- boot ---------------- */
-  function boot() {
-    TM.Store.init();
+  let started = false;
+  async function start(user, fresh) {
+    if (started) return;
+    started = true;
+    TM.Store.init(user.id);
+    await TM.Auth.pullSave();
+    if (user.name && (!S().name || fresh)) S().name = user.name;
     TM.Pro.init();
     document.body.classList.toggle('reduce-motion', !!S().settings.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (fresh) location.hash = '#home';
     buildShell();
     TM.Coach.init();
     TM.Live.init();
     TM.Progress.daily();
     window.addEventListener('hashchange', route);
     route();
+    document.body.classList.add('app-ready');
     setInterval(loop, 400);
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') U.closeTopModal();
@@ -9642,8 +11014,14 @@ TM.Glossary = [
       route();
     });
     TM.bus.on('xp', updateTop);
-    if (!S().onboarded) setTimeout(onboarding, 250);
+    if (!S().onboarded) setTimeout(onboarding, 350);
     TM.Progress.checkAchievements();
+  }
+  async function boot() {
+    const user = await TM.Auth.init();
+    document.body.classList.remove('booting');
+    if (user) start(user, false);
+    else TM.Login.show((u) => start(u, true));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

@@ -65,6 +65,7 @@
     /* ---------------- achievements ---------------- */
     ACH: [
       { id: 'first-lesson', icon: '📘', name: 'First Step', desc: 'Complete your first lesson.', xp: 25, test: (s) => Object.values(s.lessons).some((l) => l.done) },
+      { id: 'lvl-0', icon: '👋', name: 'The Basics', desc: 'Finish the Start Here level.', xp: 50, test: (s) => P.levelDone(0) },
       { id: 'lvl-1', icon: '🏛️', name: 'Market Basics Graduate', desc: 'Complete every Level 1 lesson.', xp: 75, test: (s) => P.levelDone(1) },
       { id: 'lvl-2', icon: '🕯️', name: 'Chart Reader', desc: 'Complete every Level 2 lesson.', xp: 75, test: (s) => P.levelDone(2) },
       { id: 'lvl-3', icon: '📐', name: 'Indicator Expert', desc: 'Complete every Level 3 lesson.', xp: 75, test: (s) => P.levelDone(3) },

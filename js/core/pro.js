@@ -49,11 +49,19 @@
       if (this.lic && this.lic.key && Date.now() - (this.lic.checkedAt || 0) > RECHECK_MS) this.revalidate();
     },
     has() {
+      if (TM.Auth && TM.Auth.user && TM.Auth.user.pro) return true;
       const l = this.lic;
       if (!l || !l.active) return false;
       return Date.now() - (l.checkedAt || 0) < GRACE_MS + RECHECK_MS;
     },
     storeReady: () => C.provider === 'lemonsqueezy' && !!C.checkoutUrl,
+    checkoutLink() {
+      // pass the account to the store so the webhook can mark THIS account as Pro
+      const u = TM.Auth && TM.Auth.user;
+      if (!u || TM.Auth.mode() !== 'supabase') return C.checkoutUrl;
+      const sep = C.checkoutUrl.includes('?') ? '&' : '?';
+      return C.checkoutUrl + sep + 'checkout[email]=' + encodeURIComponent(u.email) + '&checkout[custom][user_id]=' + encodeURIComponent(u.id) + (u.name ? '&checkout[name]=' + encodeURIComponent(u.name) : '');
+    },
     /* ---- what is free ---- */
     lessonFree: (l) => C.free.lessonLevels.includes(l.level),
     scenarioFree: (id) => C.free.scenarios.includes(id),
@@ -114,14 +122,32 @@
     panel(reason) {
       const ready = Pro.storeReady();
       const el = U.el(`<div class="pro-panel">
-        <div class="pro-head"><span class="pro-badge">PRO</span><div><h3>${U.esc(reason || 'Unlock everything in ' + C.productName)}</h3><p class="muted small">The free version includes Levels 1–2, Practice Trading, 2 scenarios, your journal and stats.</p></div></div>
+        <div class="pro-head"><span class="pro-badge">PRO</span><div><h3>${U.esc(reason || 'Unlock everything in ' + C.productName)}</h3><p class="muted small">Free includes Start Here, Levels 1–2, Practice Trading, 2 scenarios, your journal and stats.</p></div></div>
         <ul class="pro-list">${Pro.FEATURES.map((f) => `<li>✓ ${f}</li>`).join('')}</ul>
         <div class="pro-buy"><div><b class="pro-price">${U.esc(C.price)}</b><span class="muted small">${U.esc(C.priceNote)}</span></div>
-          ${ready ? `<a class="btn btn-primary btn-lg" href="${U.esc(C.checkoutUrl)}" target="_blank" rel="noopener">Buy Pro →</a>` : '<span class="pill">Pro is coming soon</span>'}</div>
-        <form class="pro-key"><label class="fld">Already bought? Enter your license key<input id="pro-key-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label><button class="btn">Activate</button></form>
+          ${ready ? `<a class="btn btn-primary btn-lg" href="${U.esc(Pro.checkoutLink())}" target="_blank" rel="noopener">Buy Pro →</a>` : '<span class="pill">Pro is coming soon</span>'}</div>
+        ${TM.Auth && TM.Auth.mode() === 'supabase' ? `<div class="pro-acct"><span class="muted small">Pro is added to <b>${U.esc(TM.Auth.user.email)}</b> automatically after you pay.</span><button class="btn btn-sm" id="pro-refresh">I've paid: refresh my Pro status</button></div>` : ''}
+        <form class="pro-key" ${TM.Auth && TM.Auth.mode() === 'supabase' ? 'hidden' : ''}><label class="fld">Already bought? Enter your license key<input id="pro-key-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label><button class="btn">Activate</button></form>
         <div class="w-fb pro-fb"></div>
         <p class="tiny muted">${U.esc(C.activationLimitNote)} Questions? ${U.esc(C.supportEmail)} · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
       </div>`);
+      const rf = el.querySelector('#pro-refresh');
+      if (rf)
+        rf.onclick = async () => {
+          rf.disabled = true;
+          rf.textContent = 'Checking…';
+          const ok = await TM.Auth.refreshPro();
+          rf.disabled = false;
+          rf.textContent = "I've paid: refresh my Pro status";
+          const f = el.querySelector('.pro-fb');
+          f.className = 'w-fb pro-fb show ' + (ok ? 'fb-ok' : 'fb-info');
+          f.textContent = ok ? '✓ Pro is active on your account. Enjoy!' : 'No Pro purchase found for this account yet. Payments can take a minute to arrive. Try again shortly, and use the same email you paid with.';
+          if (ok)
+            setTimeout(() => {
+              U.closeTopModal();
+              TM.route();
+            }, 900);
+        };
       const form = el.querySelector('.pro-key');
       const fbx = el.querySelector('.pro-fb');
       form.onsubmit = async (e) => {

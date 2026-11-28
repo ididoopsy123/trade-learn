@@ -277,9 +277,10 @@
             <div class="card ds-acct"></div>
             <div class="card ds-ticket">
               <div class="seg seg-sm" id="ds-size"><button data-v="risk" class="on">Risk %</button><button data-v="qty">Shares</button></div>
-              <label class="fld"><span id="ds-sizel">Risk % of bankroll</span><input type="number" step="any" id="ds-sizev" value="1"></label>
-              <label class="fld"><span>Stop-loss <button type="button" class="link" id="ds-sug">suggest</button></span><input type="number" step="0.01" id="ds-stop" placeholder="required for Risk %"></label>
-              <label class="fld"><span>Take-profit <button type="button" class="link" id="ds-2r">2R</button></span><input type="number" step="0.01" id="ds-tp" placeholder="optional"></label>
+              <div class="tk-guide"><b>How to trade:</b> 1. Tap <b>suggest</b> · 2. Tap <b>2R</b> · 3. <b>Buy</b> if you expect a rise, <b>Short</b> if you expect a fall</div>
+              <div class="fld"><span><span><label for="ds-sizev" id="ds-sizel">Risk % of bankroll</label> ${TM.tip('The % of your bankroll you are willing to lose if the stop-loss is hit. 1% is a sensible beginner choice.')}</span></span><input type="number" step="any" id="ds-sizev" value="1"></div>
+              <div class="fld"><span><span><label for="ds-stop">Stop-loss</label> ${TM.tip('Stop-loss: the price where you admit you were wrong. If the price reaches it, the trade closes automatically to stop the loss growing.')}</span><button type="button" class="link" id="ds-sug">suggest</button></span><input type="number" step="0.01" id="ds-stop" placeholder="required for Risk %"></div>
+              <div class="fld"><span><span><label for="ds-tp">Take-profit</label> ${TM.tip('Take-profit: the price where you will bank your profit. The trade closes automatically when the price gets there.')}</span><button type="button" class="link" id="ds-2r">2R</button></span><input type="number" step="0.01" id="ds-tp" placeholder="optional"></div>
               <div class="ds-calc small"></div>
               <div class="btn-row"><button class="btn btn-buy" id="ds-buy">Buy</button><button class="btn btn-sell" id="ds-short">Short</button></div>
               <div class="ds-pos"></div>

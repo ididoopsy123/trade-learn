@@ -1,7 +1,8 @@
 /* TRADE MASTERY — persistent game state (localStorage, versioned, safe) */
 (function () {
   'use strict';
-  const KEY = 'tradeMastery.save.v1';
+  const BASE = 'tradeMastery.save.v1';
+  let KEY = BASE; // becomes BASE + ':' + accountId once someone signs in
   const START_CASH = 10000;
 
   function newAccount(cash = START_CASH) {
@@ -82,7 +83,12 @@
   let storageOk = true;
   function load() {
     try {
-      const raw = localStorage.getItem(KEY);
+      let raw = localStorage.getItem(KEY);
+      // the first account on this device adopts progress made before accounts existed
+      if (!raw && KEY !== BASE && !localStorage.getItem(BASE + '.claimed')) {
+        raw = localStorage.getItem(BASE);
+        if (raw) localStorage.setItem(BASE + '.claimed', KEY);
+      }
       if (raw) return merge(defaults(), JSON.parse(raw));
     } catch (e) {
       storageOk = false;
@@ -95,11 +101,14 @@
     s: null,
     START_CASH,
     newAccount,
-    init() {
+    init(accountId) {
+      KEY = accountId ? BASE + ':' + accountId : BASE;
       this.s = load();
     },
     storageOk: () => storageOk,
     saveNow() {
+      this.s.savedAt = Date.now();
+      if (TM.Auth && TM.Auth.queueSync) TM.Auth.queueSync();
       try {
         localStorage.setItem(KEY, JSON.stringify(this.s));
         storageOk = true;
@@ -121,6 +130,13 @@
       } catch (e) {}
       this.s = defaults();
       this.saveNow();
+    },
+    replace(obj) {
+      // used by cloud sync when the server copy is newer
+      this.s = merge(defaults(), obj);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(this.s));
+      } catch (e) {}
     },
     exportData() {
       return JSON.stringify(this.s);

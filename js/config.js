@@ -22,12 +22,20 @@ window.TM_CONFIG = {
   /* Support contact shown to buyers (plain text, shown on the page). */
   supportEmail: 'support@example.com',
 
+  /* ---- Accounts ----
+     Leave empty for DEMO accounts (saved on each device only, nothing to set up).
+     Fill in both to switch on real online accounts with Supabase (see SELLING.md, step 2). */
+  auth: {
+    supabaseUrl: '', // e.g. 'https://abcdefgh.supabase.co'
+    supabaseAnonKey: '', // the "anon public" key from Supabase → Project Settings → API (safe to publish)
+  },
+
   /* ---- What is free ----
      Everything not listed here needs Pro. */
   free: {
-    lessonLevels: [1, 2], // Academy levels that are free
+    lessonLevels: [0, 1, 2], // Academy levels that are free
     scenarios: ['A', 'F'], // free market scenarios
-    testLevels: [1, 2], // free knowledge tests
+    testLevels: [0, 1, 2], // free knowledge tests
     views: ['home', 'academy', 'practice', 'portfolio', 'challenges', 'achievements', 'journal', 'tests', 'scenarios', 'lesson'],
   },
 };

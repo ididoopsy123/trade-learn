@@ -12,6 +12,7 @@
   const argmax = (arr, f) => arr.reduce((b, x, i) => (f(x, i) > f(arr[b], b) ? i : b), 0);
 
   const LEVELS = [
+    { id: 0, name: 'Start Here: The Basics', icon: '👋', rank: 'Market Beginner', blurb: 'Never traded before? Start here. What trading is, what a chart is, and what every part of the screen means.' },
     { id: 1, name: 'Market Basics', icon: '🏛️', rank: 'Market Beginner', blurb: 'What you are actually buying, and why prices move.' },
     { id: 2, name: 'Reading Charts', icon: '🕯️', rank: 'Chart Reader', blurb: 'Candles, timeframes, support, resistance and trends.' },
     { id: 3, name: 'Technical Analysis', icon: '📐', rank: 'Technical Analyst', blurb: 'Indicators, breakouts, pullbacks and patterns — and when they lie.' },
@@ -23,6 +24,182 @@
   ];
 
   const L = [];
+
+  /* ============================== LEVEL 0: START HERE ============================== */
+  const lineOnly = { chartType: 'line', volume: false };
+  const highIdx = (d) => {
+    const mx = Math.max(...d.map((c) => c.c));
+    return d.map((c, i) => (c.c >= mx * 0.997 ? i : -1)).filter((i) => i >= 0);
+  };
+  const lowIdx = (d) => {
+    const mn = Math.min(...d.map((c) => c.c));
+    return d.map((c, i) => (c.c <= mn * 1.003 ? i : -1)).filter((i) => i >= 0);
+  };
+  L.push({
+    id: '0-1',
+    level: 0,
+    title: 'What Is Trading?',
+    topics: ['Buying and selling', 'Profit and loss', 'Practice money'],
+    steps: [
+      learn(
+        'Trading in one sentence',
+        `<p>Trading means <b>buying something, then selling it later</b>, and hoping to sell for more than you paid.</p>
+        <ul class="bul"><li>Buy at <b>$10</b>, sell at <b>$12</b> → you made <b class="up">$2</b> on each share. That is a <b>profit</b>.</li><li>Buy at <b>$10</b>, sell at <b>$8</b> → you lost <b class="down">$2</b> on each share. That is a <b>loss</b>.</li><li>That's really it. Everything else in this academy is about doing it <b>carefully</b>: choosing when to buy, when to sell, and how much to risk.</li></ul>`,
+        { w: 'html', html: `<div class="flow"><div class="flow-c"><span class="flow-t">You buy</span><b class="mono">$10</b></div><div class="flow-a">→ price rises →</div><div class="flow-c up-bd"><span class="flow-t">You sell</span><b class="mono up">$12</b></div><div class="flow-r up">= +$2 profit per share</div></div><div class="flow"><div class="flow-c"><span class="flow-t">You buy</span><b class="mono">$10</b></div><div class="flow-a">→ price falls →</div><div class="flow-c down-bd"><span class="flow-t">You sell</span><b class="mono down">$8</b></div><div class="flow-r down">= −$2 loss per share</div></div>` }
+      ),
+      learn(
+        'Why we practise with pretend money',
+        `<ul class="bul"><li>Everything in Trade Mastery uses <b>simulated (pretend) money</b>. You start with <b>$10,000</b> that isn't real.</li><li>Prices come from a <b>market simulator</b> that behaves like a real market, so your practice feels real but costs nothing.</li><li>Real trading is risky. <b>Most beginners lose money</b>, usually because they never learned to manage risk. That is exactly what you will practise here.</li></ul>`,
+        { w: 'html', html: `<div class="cmp"><div><h4>🎮 In this app</h4><ul><li>Pretend $10,000</li><li>Mistakes cost nothing</li><li>Learn at your own pace</li></ul></div><div><h4>🏦 Real trading</h4><ul><li>Your own money</li><li>Mistakes cost real money</li><li>Only after you've practised</li></ul></div></div>` }
+      ),
+      ex('numeric', { given: 'You buy <b>5 shares</b> at <b>$10</b> each. Later you sell all 5 at <b>$12</b> each.', prompt: 'How much profit did you make in total?', prefix: '$', answer: 10, tol: 0, hint: 'Profit per share is $12 − $10 = $2. You had 5 shares.', explain: '$2 per share × 5 shares = <b>$10 profit</b>.' }),
+      ex('numeric', { given: 'You buy <b>4 shares</b> at <b>$20</b> each. The price drops and you sell at <b>$17</b>.', prompt: 'How much money did you lose? (Type the amount as a positive number.)', prefix: '$', answer: 12, tol: 0, hint: 'You lost $3 on each share ($20 − $17). You had 4 shares.', explain: '$3 × 4 = <b>$12 loss</b>. Losses are a normal part of trading. The skill is keeping them small.' }),
+      quiz(q('You buy at $50 and sell at $55. What happened?', ['You made $5 per share', 'You lost $5 per share', 'You broke even', "You can't tell"], 0, 'Selling higher than you bought = profit.'), q('Is the $10,000 in this app real money?', ['No, it is simulated practice money', 'Yes', 'Only after Level 7', 'Only in Crypto'], 0, 'Every dollar, price and trade in the app is simulated.'), q('What is the main goal of this academy?', ['Learn to trade carefully and manage risk before using real money', 'Get rich quickly', 'Find a trade that always wins', 'Copy other traders'], 0, 'No trade always wins. Good traders win by keeping losses small and following a plan.')),
+      scen(
+        Object.assign({}, lineOnly, {
+          intro: 'You bought 10 shares of a simulated company at <b>$100</b>. The blue line marks your buy price.',
+          data: R.uptrend(83),
+          stages: [
+            { reveal: 20, lines: [{ price: 100, color: '#4d8dff', label: 'You bought' }], q: 'The price line is now <b>above</b> the blue line where you bought. Right now you are…', options: [opt('In profit: the price is higher than what you paid', 3, "Yes! Above your buy price means you're up. But it isn't locked in until you sell."), opt('In a loss', 0, 'A loss would mean the price is BELOW your buy price.'), opt('Exactly even', 1, 'Even would mean the price is right on your buy line.')] },
+            { reveal: 40, lines: [{ price: 100, color: '#4d8dff', label: 'You bought' }], q: 'The price went even higher. If you sell now, your profit becomes…', options: [opt('Locked in. Selling makes it real', 3, 'Selling turns a "paper" profit into a real (realised) one.'), opt('Still just on paper', 1, 'Only while you keep holding. Selling locks it in.'), opt('Gone', 0, 'Selling locks the profit in. It does not remove it.')] },
+          ],
+          outro: 'Buy low, sell higher. Simple to say, hard to do well. The rest of the academy shows you how.',
+        })
+      ),
+    ],
+  });
+
+  L.push({
+    id: '0-2',
+    level: 0,
+    title: 'What Is a Price Chart?',
+    topics: ['Time and price axes', 'Reading a line chart', 'Up, down and sideways'],
+    steps: [
+      learn(
+        'A chart is a picture of price over time',
+        `<ul class="bul"><li>Read a chart <b>left to right</b>, like a book. The left side is the past, the right side is now.</li><li><b>Higher</b> on the chart = <b>higher price</b>. Lower = cheaper.</li><li>The numbers along the <b>right edge</b> are prices. The labels along the <b>bottom</b> are times.</li><li>👆 <b>Tap anywhere on the line below</b> to read the exact price at that moment.</li></ul>`,
+        Object.assign({ w: 'chart', data: R.uptrend(84), lineInfo: true, caption: 'This line chart shows the simulated price of a stock, hour by hour.' }, lineOnly)
+      ),
+      learn(
+        'Up, down or sideways?',
+        `<p>At any moment, a chart is doing one of three things:</p><div class="cmp3"><div><b class="up">↗ Going up</b><p>The line climbs. Each high point is higher than the last. Traders call this an <b>uptrend</b>.</p></div><div><b class="down">↘ Going down</b><p>The line falls. Each low point is lower than the last. This is a <b>downtrend</b>.</p></div><div><b>→ Sideways</b><p>The line bounces up and down inside a band, going nowhere. This is a <b>range</b>.</p></div></div>`,
+        Object.assign({ w: 'chart', data: R.downtrend(85), caption: 'Example: a downtrend. The price keeps making lower lows.' }, lineOnly)
+      ),
+      ex('clickCandle', Object.assign({ data: R.reversal(86), prompt: 'Click the <b>highest price</b> on this chart: the very top of the line.', target: highIdx, tol: 1, hint: 'Find the tallest point of the line, then click right on it.', explain: 'That is the peak, the most expensive moment on this chart. After it, the price fell.' }, lineOnly)),
+      ex('clickCandle', Object.assign({ data: R.reversal(86), prompt: 'Now click the <b>lowest price</b> on the chart.', target: lowIdx, tol: 1, hint: 'Look for the lowest point of the line. It may be at the very start or the very end.', explain: 'That is the cheapest moment on the chart. Finding highs and lows like this is the first step to reading support and resistance later.' }, lineOnly)),
+      ex('chartChoice', Object.assign({ data: R.uptrend(87), prompt: 'Looking at the whole chart from left to right, what did the price do?', options: ['It went up (uptrend)', 'It went down (downtrend)', 'It stayed flat (sideways)'], answer: 0, explain: 'The right side is much higher than the left, and each dip stays above the last one. That is an uptrend.' }, lineOnly)),
+      quiz(q('On a price chart, what does moving to the RIGHT mean?', ['Later in time', 'A higher price', 'A lower price', 'More shares'], 0, 'Time runs from left (past) to right (now).'), q('A point HIGHER up on the chart means…', ['A higher price', 'A later time', 'More people trading', 'A loss'], 0, 'Up = more expensive.'), q('Where are the price numbers usually shown?', ['Along the right edge', 'In the middle', 'Nowhere', 'Only in the top-left corner'], 0, 'The price scale sits on the right edge of every chart in the app.')),
+      scen(
+        Object.assign({}, lineOnly, {
+          intro: 'A friend shows you this simulated chart and asks which way it is heading.',
+          data: R.range(88, 97, 103),
+          stages: [{ reveal: 60, q: 'The line keeps bouncing between roughly the same high and low prices. What is the market doing?', options: [opt('Moving sideways (a range)', 3, 'Right: it keeps hitting the same floor and ceiling.'), opt('A strong uptrend', 0, 'An uptrend would keep making HIGHER peaks.'), opt('Crashing', 0, 'A crash would be a big, fast fall.')] }],
+          outro: 'Before anything else, ask: is this chart going up, down or sideways? That one question guides most trading decisions.',
+        })
+      ),
+    ],
+  });
+
+  L.push({
+    id: '0-3',
+    level: 0,
+    title: 'From Lines to Candles',
+    topics: ['Why traders use candles', 'Green and red candles', 'Open, high, low, close'],
+    steps: [
+      learn(
+        'Same price, more detail',
+        `<p>A line shows only <b>one price</b> for each period. A <b>candle</b> shows <b>four</b>:</p><ul class="bul"><li><b>Open</b>: the price when the period started</li><li><b>Close</b>: the price when it ended</li><li><b>High</b>: the highest price reached</li><li><b>Low</b>: the lowest price reached</li></ul><p>👆 Use the <b>Line / Candles</b> switch below. It's the <b>same data</b>, drawn two ways. Then tap a candle to read its four prices.</p>`,
+        { w: 'chart', data: R.uptrend(89), typeToggle: true, volume: false, clickInfo: true, caption: 'Each candle here covers one hour of trading.' }
+      ),
+      learn(
+        'Green candles and red candles',
+        `<ul class="bul"><li><b class="up">Green candle</b>: the price <b>finished higher</b> than it started. Buyers won that period.</li><li><b class="down">Red candle</b>: the price <b>finished lower</b> than it started. Sellers won.</li><li>The thick part is the <b>body</b>, from the open to the close.</li><li>The thin lines are <b>wicks</b>. They show how high and how low the price went before it settled.</li></ul>`,
+        { w: 'html', html: `<svg viewBox="0 0 420 210" class="anat"><line x1="110" x2="110" y1="20" y2="190" stroke="#16c784" stroke-width="3"/><rect x="88" y="60" width="44" height="80" fill="#16c784" rx="2"/><text x="20" y="24" fill="#aab4c3" font-size="12">High →</text><text x="12" y="64" fill="#aab4c3" font-size="12">Close →</text><text x="16" y="144" fill="#aab4c3" font-size="12">Open →</text><text x="26" y="192" fill="#aab4c3" font-size="12">Low →</text><text x="78" y="205" fill="#16c784" font-size="12" font-weight="700">GREEN</text><line x1="310" x2="310" y1="30" y2="180" stroke="#f0465a" stroke-width="3"/><rect x="288" y="55" width="44" height="80" fill="#f0465a" rx="2"/><text x="342" y="34" fill="#aab4c3" font-size="12">← High</text><text x="342" y="60" fill="#aab4c3" font-size="12">← Open</text><text x="342" y="140" fill="#aab4c3" font-size="12">← Close</text><text x="342" y="182" fill="#aab4c3" font-size="12">← Low</text><text x="286" y="205" fill="#f0465a" font-size="12" font-weight="700">RED</text><text x="150" y="105" fill="#5d6778" font-size="11">← body →</text></svg>` }
+      ),
+      ex('sort', {
+        prompt: 'Would each of these make a <b>green</b> or a <b>red</b> candle?',
+        buckets: ['Green', 'Red'],
+        items: [
+          { t: 'Opened at $10, closed at $12', b: 0, why: 'Closed higher than it opened → green.' },
+          { t: 'Opened at $10, closed at $9', b: 1, why: 'Closed lower than it opened → red.' },
+          { t: 'The price finished the hour higher than it started', b: 0, why: 'That is the definition of green.' },
+          { t: 'Opened at $50.00, closed at $49.50', b: 1, why: 'Even a small drop makes a red candle.' },
+        ],
+        hint: 'Only compare the open and the close. Close above open = green.',
+      }),
+      ex('clickCandle', { data: R.bullFlag(90), volume: false, prompt: 'Click any <b>red</b> candle on this chart.', target: (d) => d.map((c, i) => (c.c < c.o ? i : -1)).filter((i) => i >= 0), tol: 0, hint: 'Red candles are the ones coloured red. Click right on one.', explain: 'Red means the close was below the open: sellers won that hour.' }),
+      ex('clickCandle', { data: R.bullFlag(90), volume: false, prompt: 'Now click the <b>biggest green</b> candle: the one that rose the most in one hour.', target: (d) => [argmax(d, (c) => c.c - c.o)], tol: 1, hint: 'Look for the tallest green body.', explain: 'A big green body means buyers were firmly in control for that whole hour.' }),
+      quiz(q('A candle opened at $20 and closed at $25. What colour is it?', ['Green', 'Red', 'Grey', "You can't tell"], 0, 'Closed higher than it opened → green.'), q('What does the top of the thin wick show?', ['The highest price reached', 'The closing price', 'How much was traded', 'The opening price'], 0, 'Wicks show the extremes: the very highest and lowest prices.'), q('Why do traders prefer candles to a simple line?', ['They show open, high, low and close: more detail', 'They look nicer', 'They predict the future', 'They are required'], 0, 'Four prices per period tell a richer story than one.')),
+      scen({
+        intro: 'This chart has been falling toward a price where it bounced before.',
+        data: R.support(91),
+        stages: [{ reveal: 25, q: 'Look at the latest candle (far right). It has a long thin wick pointing <b>down</b>, but it closed near its top. What does that tell you?', options: [opt('Price dropped a lot during that period, but buyers pushed it back up', 3, 'Exactly. The wick shows how low it went, and the close shows who won by the end.'), opt('Nothing. Wicks are just decoration', 0, 'Wicks show real prices that were traded.'), opt('The price closed at its lowest point', 1, 'If it closed at the low, there would be no lower wick.')] }],
+        outro: 'Every candle tells a small story: where price started, how far it travelled, and where it ended.',
+      }),
+    ],
+  });
+
+  L.push({
+    id: '0-4',
+    level: 0,
+    title: 'Reading the Trading Screen',
+    topics: ['Price & time scales', 'Volume bars', 'Indicator lines', 'Chart controls'],
+    steps: [
+      learn('Every chart in this app has the same parts', `<p>Before you trade, you need to know where to look. In the next step you'll tap through each part of a real chart screen, one by one.</p><p>Tip: on <b>every</b> chart in the app you'll find a button marked <span class="pill">? What am I looking at?</span> It explains everything on that particular chart, whenever you need it.</p>`),
+      ex('tour', {
+        data: R.ema(92),
+        overlays: { ema20: true },
+        height: 340,
+        prompt: 'Tap each <b>numbered circle</b> to learn what that part of the screen is.',
+        spots: [
+          { at: 'priceAxis', t: 'Price scale', d: 'These numbers are prices. The higher up the chart, the more expensive.' },
+          { at: 'timeAxis', t: 'Time scale', d: 'Times or dates. The left is the past; the right is the most recent.' },
+          { at: 'candle', t: 'A candle', d: 'One period of trading. Green = finished higher, red = finished lower. The wicks show the high and the low.' },
+          { at: 'volume', t: 'Volume bars', d: 'How many shares changed hands in each period. A tall bar means lots of buying and selling.' },
+          { at: 'last', t: 'Latest price', d: 'This coloured tag shows the most recent price. The dotted line runs across the whole chart so you can compare.' },
+          { at: 'legend', t: 'Info line', d: 'Shows the Open, High, Low and Close (O H L C) of the candle under your mouse or finger, plus indicator values.' },
+          { at: 'overlay', k: 'ema20', t: 'Indicator line', d: 'This blue line is the EMA 20: a smoothed average of recent prices that makes the trend easier to see. Level 3 covers indicators.' },
+          { at: 'zoom', t: 'Zoom buttons', d: 'Press − or + to zoom out or in, and ⇥ to jump back to the latest price. You can also drag the chart left and right.' },
+        ],
+      }),
+      ex('chartChoice', { data: R.breakout(93), prompt: 'One bar at the <b>bottom</b> of this chart is much taller than the others. What does it mean?', options: ['A lot of trading happened in that period (high volume)', 'The price was highest at that moment', 'The market was closed', 'Nothing important'], answer: 0, explain: 'Volume bars measure activity. A tall bar means lots of people bought and sold, usually because something important happened.' }),
+      quiz(q('What do the bars along the bottom of a chart show?', ['Volume: how much was traded', 'Price', 'Time', 'Profit'], 0, 'Volume = how many shares changed hands.'), q('Where can you see the latest price?', ['In the coloured tag on the right edge', 'In the bottom-left corner', 'On the first candle', 'On the volume bars'], 0, 'The latest-price tag sits on the right-hand price scale.'), q("A chart in the app confuses you. What's the quickest help?", ['Tap "What am I looking at?" on the chart', 'Press Buy', 'Guess', 'Reset everything'], 0, 'Every chart has that button, and the Coach can answer questions too.')),
+      scen({
+        intro: 'Here is a candlestick chart with one indicator line, the blue EMA 20.',
+        data: R.uptrend(94),
+        overlays: { ema20: true },
+        stages: [{ reveal: 40, q: 'The candles are mostly <b>above</b> the blue EMA 20 line, and the line is sloping upward. What does that suggest?', options: [opt('The recent trend is up', 3, 'Yes. Price above a rising average line is a classic sign of an uptrend.'), opt('The trend is down', 0, 'A downtrend would show price below a falling line.'), opt('The market is closed', 0, 'The chart is still moving.')] }],
+        outro: "You can now read every part of a chart. Next, let's place a practice trade.",
+      }),
+    ],
+  });
+
+  L.push({
+    id: '0-5',
+    level: 0,
+    title: 'Your First Practice Trade',
+    topics: ['Buying and selling', 'Unrealised vs realised profit', 'Your account balance'],
+    steps: [
+      learn(
+        'The words you will see when you trade',
+        `<ul class="bul"><li><b>Buy</b>: you pay cash and now <b>own</b> shares. Owning shares is called having a <b>position</b>.</li><li><b>Unrealised P&L</b>: your profit or loss <i>right now</i>, as if you sold this second. It changes every time the price moves. (P&L means "profit and loss".)</li><li><b>Sell</b>: you close the position and get cash back.</li><li><b>Realised P&L</b>: the profit or loss you locked in by selling. It won't change any more.</li><li><b>Equity</b>: your cash plus the current value of everything you own: your total account value.</li></ul>`,
+        { w: 'html', html: `<div class="flow"><div class="flow-c"><span class="flow-t">1. Buy</span><b>Open a position</b></div><div class="flow-a">→</div><div class="flow-c"><span class="flow-t">2. Hold</span><b>Unrealised P&L moves</b></div><div class="flow-a">→</div><div class="flow-c"><span class="flow-t">3. Sell</span><b>P&L becomes realised</b></div></div>` }
+      ),
+      ex('minitrade', { prompt: 'Try a full trade with <b>$1,000</b> of practice cash: press <b>Buy</b>, watch your unrealised P&L change, then press <b>Sell</b> to lock it in.' }),
+      quiz(q("You own shares and the price rises, but you haven't sold. Your profit is…", ['Unrealised: on paper, and it can still change', 'Realised', 'Lost', 'Zero'], 0, 'Until you sell, profit can still grow or disappear.'), q('What does selling your shares do?', ['Closes the position and locks in the profit or loss', 'Doubles your shares', 'Nothing', 'Opens a new position'], 0, 'Selling turns unrealised P&L into realised P&L.'), q('Your cash is $500 and your shares are worth $520. Your equity is…', ['$1,020', '$500', '$520', '$20'], 0, 'Equity = cash + value of what you own.')),
+      scen(
+        Object.assign({}, lineOnly, {
+          intro: 'You bought 10 simulated shares at <b>$100</b> (blue line). The price is moving.',
+          data: R.reversal(95),
+          stages: [
+            { reveal: 21, lines: [{ price: 100, color: '#4d8dff', label: 'You bought' }], q: "The price is near its high and you have an unrealised profit. If the price falls back to $100 before you sell, your profit becomes…", options: [opt('Zero. Unrealised profit can disappear', 3, "Exactly. Until you sell, it's only on paper."), opt('Still yours forever', 0, 'Unrealised profit changes with the price.'), opt('Doubled', 0, 'Falling prices shrink a profit, they never double it.')] },
+            { reveal: 46, lines: [{ price: 100, color: '#4d8dff', label: 'You bought' }], q: 'The price has fallen back toward your buy price. What does this teach you?', options: [opt('Plan your exit before you buy. The coming levels show exactly how', 3, 'That is what take-profit and stop-loss orders are for. You will learn them in Level 4.'), opt('Never sell anything', 0, 'Holding forever is not a plan.'), opt('Trading is pure luck', 1, 'Short-term moves are noisy, but planning and managing risk are learnable skills.')] },
+          ],
+          outro: '🎉 You have finished the basics! Next: Level 1, Market Basics, then your first real practice trade in the Practice Trading terminal.',
+        })
+      ),
+    ],
+  });
 
   /* ============================== LEVEL 1 ============================== */
   L.push({
@@ -798,7 +975,9 @@
       const s = TM.Store.s;
       if (s.settings.unlockAll) return true;
       const idx = LEVELS.findIndex((x) => x.id === l.level);
-      if (l.level === 1) return true;
+      if (l.level === 0) return true;
+      // anyone who already started a level keeps access to it
+      if (L.some((x) => x.level === l.level && s.lessons[x.id] && s.lessons[x.id].done)) return true;
       if (l.level === 'C') return TM.Progress.levelDone(1);
       const prev = LEVELS[idx - 1];
       // a level unlocks when the previous level is complete

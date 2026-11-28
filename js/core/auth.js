@@ -1,0 +1,244 @@
+/* TRADE MASTERY — accounts.
+   Two modes, chosen automatically from js/config.js:
+   • Supabase (real accounts): set auth.supabaseUrl + auth.supabaseAnonKey. Users sign up with email + password,
+     their progress syncs to the cloud, and Pro is read from their profile (set by the Lemon Squeezy webhook, see SELLING.md).
+   • Demo (no server): accounts are stored in THIS browser only. Good for testing; not a real login system.
+   Talks to Supabase's REST API directly with fetch, so no extra library is needed. */
+(function () {
+  'use strict';
+  const U = TM.U;
+  const C = () => window.TM_CONFIG.auth || {};
+  const SESSION = 'tradeMastery.session';
+  const ACCOUNTS = 'tradeMastery.accounts';
+
+  const ls = {
+    get(k) {
+      try {
+        return JSON.parse(localStorage.getItem(k) || 'null');
+      } catch (e) {
+        return null;
+      }
+    },
+    set(k, v) {
+      try {
+        v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v));
+      } catch (e) {}
+    },
+  };
+  async function sha256(text) {
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    } catch (e) {
+      // very old browsers / insecure context: simple fallback (demo mode only)
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+      return 'f' + (h >>> 0).toString(16);
+    }
+  }
+  const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+
+  /* ---------------- Supabase REST helpers ---------------- */
+  async function sb(path, { method = 'GET', body, token, headers = {} } = {}) {
+    const c = C();
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(c.supabaseUrl.replace(/\/$/, '') + path, {
+        method,
+        headers: Object.assign({ apikey: c.supabaseAnonKey, 'Content-Type': 'application/json', Authorization: 'Bearer ' + (token || c.supabaseAnonKey) }, headers),
+        body: body ? JSON.stringify(body) : undefined,
+        signal: ctl.signal,
+        keepalive: method !== 'GET' && JSON.stringify(body || '').length < 60000,
+      });
+      const txt = await r.text();
+      let j = null;
+      try {
+        j = txt ? JSON.parse(txt) : null;
+      } catch (e) {}
+      if (!r.ok) {
+        const msg = (j && (j.error_description || j.msg || j.message || j.error)) || 'Request failed (' + r.status + ')';
+        const err = new Error(msg);
+        err.status = r.status;
+        throw err;
+      }
+      return j;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+  const friendly = (e) => {
+    const m = (e && e.message) || '';
+    if (/invalid login|invalid_grant|credentials/i.test(m)) return 'Wrong email or password.';
+    if (/already registered|already exists/i.test(m)) return 'An account with this email already exists. Try signing in instead.';
+    if (/email not confirmed/i.test(m)) return 'Please confirm your email first. Check your inbox for the link.';
+    if (/password/i.test(m) && /6|short|weak/i.test(m)) return 'Password is too short. Use at least 8 characters.';
+    if (/abort|network|failed to fetch/i.test(m)) return 'Could not reach the server. Check your internet connection and try again.';
+    return m || 'Something went wrong. Please try again.';
+  };
+
+  const Auth = (TM.Auth = {
+    user: null, // { id, email, name, pro, provider }
+    session: null, // supabase tokens
+    mode: () => (C().supabaseUrl && C().supabaseAnonKey ? 'supabase' : 'local'),
+
+    async init() {
+      const sess = ls.get(SESSION);
+      if (!sess) return null;
+      if (Auth.mode() === 'local') {
+        const acc = (ls.get(ACCOUNTS) || {})[sess.email];
+        if (!acc) return null;
+        Auth.user = { id: acc.id, email: sess.email, name: acc.name, pro: false, provider: 'local' };
+        return Auth.user;
+      }
+      // supabase: refresh tokens if expired, then load the profile
+      Auth.session = sess;
+      try {
+        if (!sess.expires_at || Date.now() / 1000 > sess.expires_at - 60) await Auth._refresh();
+        await Auth._loadProfile();
+        return Auth.user;
+      } catch (e) {
+        if (e.status === 400 || e.status === 401) {
+          ls.set(SESSION, null);
+          return null;
+        }
+        // offline: trust the cached user so the app still opens
+        Auth.user = sess.user || null;
+        return Auth.user;
+      }
+    },
+    async _refresh() {
+      const j = await sb('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: Auth.session.refresh_token } });
+      Auth._setSession(j);
+    },
+    _setSession(j) {
+      Auth.session = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user: Auth.session && Auth.session.user };
+      ls.set(SESSION, Auth.session);
+    },
+    async _loadProfile() {
+      const u = await sb('/auth/v1/user', { token: Auth.session.access_token });
+      let prof = null;
+      try {
+        const rows = await sb(`/rest/v1/profiles?id=eq.${u.id}&select=name,is_pro`, { token: Auth.session.access_token });
+        prof = rows && rows[0];
+      } catch (e) {}
+      Auth.user = { id: u.id, email: u.email, name: (prof && prof.name) || (u.user_metadata && u.user_metadata.name) || '', pro: !!(prof && prof.is_pro), provider: 'supabase' };
+      Auth.session.user = Auth.user;
+      ls.set(SESSION, Auth.session);
+    },
+    async refreshPro() {
+      if (Auth.mode() !== 'supabase' || !Auth.session) return Auth.user && Auth.user.pro;
+      const before = Auth.user && Auth.user.pro;
+      try {
+        if (Date.now() / 1000 > Auth.session.expires_at - 60) await Auth._refresh();
+        await Auth._loadProfile();
+      } catch (e) {}
+      if (Auth.user && Auth.user.pro !== before) TM.bus.emit('pro');
+      return Auth.user && Auth.user.pro;
+    },
+
+    async signUp(name, email, password) {
+      email = String(email).trim().toLowerCase();
+      name = String(name || '').trim().slice(0, 30);
+      if (!name) return { ok: false, msg: 'Please enter your name.' };
+      if (!validEmail(email)) return { ok: false, msg: 'Please enter a valid email address.' };
+      if (String(password).length < 8) return { ok: false, msg: 'Use a password with at least 8 characters.' };
+      if (Auth.mode() === 'local') {
+        const all = ls.get(ACCOUNTS) || {};
+        if (all[email]) return { ok: false, msg: 'An account with this email already exists on this device. Sign in instead.' };
+        const salt = U.uid();
+        all[email] = { id: 'local-' + U.uid(), name, salt, hash: await sha256(salt + password), created: Date.now() };
+        ls.set(ACCOUNTS, all);
+        return Auth.signIn(email, password, true);
+      }
+      try {
+        const j = await sb('/auth/v1/signup', { method: 'POST', body: { email, password, data: { name } } });
+        if (!j.access_token) return { ok: true, confirm: true, msg: 'Account created! We sent a confirmation link to ' + email + '. Click it, then sign in.' };
+        Auth._setSession(j);
+        await Auth._loadProfile();
+        return { ok: true, isNew: true };
+      } catch (e) {
+        return { ok: false, msg: friendly(e) };
+      }
+    },
+    async signIn(email, password, isNew) {
+      email = String(email).trim().toLowerCase();
+      if (!validEmail(email)) return { ok: false, msg: 'Please enter a valid email address.' };
+      if (!password) return { ok: false, msg: 'Please enter your password.' };
+      if (Auth.mode() === 'local') {
+        const acc = (ls.get(ACCOUNTS) || {})[email];
+        if (!acc || acc.hash !== (await sha256(acc.salt + password))) return { ok: false, msg: 'Wrong email or password.' };
+        ls.set(SESSION, { email });
+        Auth.user = { id: acc.id, email, name: acc.name, pro: false, provider: 'local' };
+        return { ok: true, isNew: !!isNew };
+      }
+      try {
+        const j = await sb('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } });
+        Auth._setSession(j);
+        await Auth._loadProfile();
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, msg: friendly(e) };
+      }
+    },
+    async resetPassword(email) {
+      email = String(email).trim().toLowerCase();
+      if (!validEmail(email)) return { ok: false, msg: 'Enter the email address you signed up with.' };
+      if (Auth.mode() === 'local') return { ok: false, msg: 'Password reset needs the online account system (not set up yet). In demo mode, create a new account instead.' };
+      try {
+        await sb('/auth/v1/recover', { method: 'POST', body: { email } });
+        return { ok: true, msg: 'If an account exists for ' + email + ', a reset link is on its way.' };
+      } catch (e) {
+        return { ok: false, msg: friendly(e) };
+      }
+    },
+    async signOut() {
+      if (TM.Store && TM.Store.s) {
+        TM.Store.saveNow();
+        await Auth.pushNow();
+      }
+      if (Auth.mode() === 'supabase' && Auth.session) {
+        try {
+          await sb('/auth/v1/logout', { method: 'POST', token: Auth.session.access_token });
+        } catch (e) {}
+      }
+      ls.set(SESSION, null);
+      Auth.user = null;
+      Auth.session = null;
+    },
+
+    /* ---------------- cloud save sync (Supabase only) ---------------- */
+    async pullSave() {
+      if (Auth.mode() !== 'supabase' || !Auth.user) return;
+      try {
+        const rows = await sb(`/rest/v1/saves?user_id=eq.${Auth.user.id}&select=data,updated_at`, { token: Auth.session.access_token });
+        const remote = rows && rows[0] && rows[0].data;
+        if (remote && remote.v === 1 && (remote.savedAt || 0) > (TM.Store.s.savedAt || 0)) {
+          TM.Store.replace(remote);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    },
+    _timer: null,
+    queueSync() {
+      if (Auth.mode() !== 'supabase' || !Auth.user) return;
+      clearTimeout(Auth._timer);
+      Auth._timer = setTimeout(() => Auth.pushNow(), 20000);
+    },
+    async pushNow() {
+      if (Auth.mode() !== 'supabase' || !Auth.user || !TM.Store.s) return;
+      clearTimeout(Auth._timer);
+      try {
+        if (Date.now() / 1000 > Auth.session.expires_at - 60) await Auth._refresh();
+        await sb('/rest/v1/saves', { method: 'POST', token: Auth.session.access_token, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { user_id: Auth.user.id, data: TM.Store.s, updated_at: new Date().toISOString() } });
+      } catch (e) {
+        /* offline: the next save will retry */
+      }
+    },
+  });
+  window.addEventListener('pagehide', () => Auth.user && Auth.mode() === 'supabase' && Auth.pushNow());
+  window.addEventListener('focus', U.debounce(() => Auth.user && Auth.refreshPro(), 1500));
+})();

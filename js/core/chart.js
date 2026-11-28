@@ -97,6 +97,10 @@
         }
       });
       this.host.appendChild(b);
+      // beginner help: explains every element on THIS chart
+      const h = U.el(`<button class="chart-help" title="Explain this chart" aria-label="Explain what is on this chart"><b>?</b><span>What am I looking at?</span></button>`);
+      h.addEventListener('click', () => TM.chartHelp && TM.chartHelp(this));
+      this.host.appendChild(h);
     }
     count() {
       return this.limitIdx != null ? Math.min(this.data.length, this.limitIdx + 1) : this.data.length;
