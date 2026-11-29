@@ -1,0 +1,5 @@
+# Netlify / Cloudflare Pages: always fetch the newest service worker and config
+/sw.js
+  Cache-Control: no-cache
+/js/config.js
+  Cache-Control: no-cache
