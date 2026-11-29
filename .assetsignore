@@ -1,0 +1,12 @@
+# Files that should NOT be published on the website
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+supabase
+tools
+dist
+node_modules
+README.md
+SELLING.md
+.wrangler

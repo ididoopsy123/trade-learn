@@ -1,0 +1,8 @@
+// Cloudflare deployment settings: serve this folder as a static website (no server code).
+{
+  "name": "trade-learn",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./"
+  }
+}
