@@ -8,10 +8,11 @@ window.TM_CONFIG = {
   priceNote: 'one-time payment · lifetime access · all future updates',
 
   /* ---- Store ----
-     provider: 'lemonsqueezy' (recommended: handles worldwide sales tax and issues license keys)
-               or 'none' (paywall shows "coming soon"; nothing can be bought yet).
-     checkoutUrl: your Lemon Squeezy checkout link, e.g. 'https://YOURSTORE.lemonsqueezy.com/buy/xxxxxxxx'
-     productId:   your Lemon Squeezy product ID (number). Keys from any other product are rejected. */
+     provider: 'stripe'  → checkoutUrl is your Stripe Payment Link, e.g. 'https://buy.stripe.com/xxxxxxxx'.
+                           Needs real accounts (auth below), because Pro is saved on the buyer's account.
+               'lemonsqueezy' → legacy (Lemon Squeezy closed to new sellers in Nov 2026).
+               'none' → paywall shows "coming soon"; nothing can be bought yet.
+     productId: only used by 'lemonsqueezy'. */
   provider: 'none',
   checkoutUrl: '',
   productId: null,

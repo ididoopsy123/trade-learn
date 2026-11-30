@@ -169,7 +169,8 @@
   document.getElementById('lp-price-note').textContent = C.priceNote;
   document.getElementById('lp-support').textContent = 'Support: ' + C.supportEmail;
   var buy = document.getElementById('lp-buy');
-  if (C.provider === 'lemonsqueezy' && C.checkoutUrl) { buy.href = C.checkoutUrl; buy.target = '_blank'; buy.rel = 'noopener'; }
+  // buying happens inside the app (signed in), so the purchase is linked to the right account
+  if (C.checkoutUrl && (C.provider === 'stripe' || C.provider === 'lemonsqueezy')) { buy.textContent = 'Get Pro'; buy.href = 'app.html'; }
   else { buy.textContent = 'Pro — coming soon'; buy.href = 'app.html'; }
   // ambient candlestick background
   var cv = document.getElementById('hero-cv'), c = cv.getContext('2d');

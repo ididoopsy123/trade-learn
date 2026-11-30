@@ -54,12 +54,15 @@
       if (!l || !l.active) return false;
       return Date.now() - (l.checkedAt || 0) < GRACE_MS + RECHECK_MS;
     },
-    storeReady: () => C.provider === 'lemonsqueezy' && !!C.checkoutUrl,
+    // Stripe can only unlock Pro through a real (Supabase) account, so it needs auth to be configured
+    storeReady: () => !!C.checkoutUrl && (C.provider === 'lemonsqueezy' || (C.provider === 'stripe' && TM.Auth && TM.Auth.mode() === 'supabase')),
     checkoutLink() {
       // pass the account to the store so the webhook can mark THIS account as Pro
       const u = TM.Auth && TM.Auth.user;
       if (!u || TM.Auth.mode() !== 'supabase') return C.checkoutUrl;
       const sep = C.checkoutUrl.includes('?') ? '&' : '?';
+      // Stripe Payment Links accept client_reference_id + prefilled_email; the webhook uses them to find the account
+      if (C.provider === 'stripe') return C.checkoutUrl + sep + 'client_reference_id=' + encodeURIComponent(u.id) + '&prefilled_email=' + encodeURIComponent(u.email);
       return C.checkoutUrl + sep + 'checkout[email]=' + encodeURIComponent(u.email) + '&checkout[custom][user_id]=' + encodeURIComponent(u.id) + (u.name ? '&checkout[name]=' + encodeURIComponent(u.name) : '');
     },
     /* ---- what is free ---- */
