@@ -16,6 +16,13 @@ window.TM_CONFIG = {
   checkoutUrl: '',
   productId: null,
 
+  /* Promo codes that unlock Pro on the device they are typed into (for you, testers, giveaways).
+     Only SHA-256 hashes are stored here, so the codes can't be read from the website.
+     To remove a code, delete its line. To make a new one, ask Claude or see SELLING.md. */
+  promoCodeHashes: [
+    '9ceb076a55b082aaa268965d875160e5c20823f4bd4578fdae12811a1bde6224', // owner code (created Nov 2026)
+  ],
+
   /* How many devices one license key can activate (set the same limit in Lemon Squeezy). */
   activationLimitNote: 'Use your key on up to 3 devices.',
 

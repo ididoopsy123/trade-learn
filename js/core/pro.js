@@ -76,7 +76,21 @@
     async activate(rawKey) {
       const key = String(rawKey || '').trim();
       if (key.length < 8) return { ok: false, msg: 'That does not look like a license key. Copy the whole key from your purchase email.' };
-      if (C.provider !== 'lemonsqueezy') return { ok: false, msg: 'The store is not set up yet, so keys cannot be checked.' };
+      // promo codes: only the SHA-256 hash is stored in config.js, so the code itself never appears in the website's files
+      if ((C.promoCodeHashes || []).length) {
+        let h = '';
+        try {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key.toUpperCase()));
+          h = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        } catch (e) {}
+        if (C.promoCodeHashes.includes(h)) {
+          this.lic = { key: 'promo', promo: true, active: true, checkedAt: Date.now() + 100 * 365 * 864e5 };
+          save(this.lic);
+          TM.bus.emit('pro');
+          return { ok: true };
+        }
+      }
+      if (C.provider !== 'lemonsqueezy') return { ok: false, msg: "That code isn't valid. Check it and try again." };
       let j;
       try {
         j = await call('activate', { license_key: key, instance_name: 'TM ' + navigator.platform + ' ' + new Date().toISOString().slice(0, 10) });
@@ -92,7 +106,7 @@
     },
     async revalidate() {
       const l = this.lic;
-      if (!l || !l.key) return;
+      if (!l || !l.key || l.promo) return;
       try {
         const j = await call('validate', { license_key: l.key, instance_id: l.instanceId || '' });
         if (j && j.valid && productOk(j.meta) && (!j.license_key || ['active', 'inactive'].includes(j.license_key.status))) {
@@ -127,7 +141,7 @@
         <div class="pro-buy"><div><b class="pro-price">${U.esc(C.price)}</b><span class="muted small">${U.esc(C.priceNote)}</span></div>
           ${ready ? `<a class="btn btn-primary btn-lg" href="${U.esc(Pro.checkoutLink())}" target="_blank" rel="noopener">Buy Pro →</a>` : '<span class="pill">Pro is coming soon</span>'}</div>
         ${TM.Auth && TM.Auth.mode() === 'supabase' ? `<div class="pro-acct"><span class="muted small">Pro is added to <b>${U.esc(TM.Auth.user.email)}</b> automatically after you pay.</span><button class="btn btn-sm" id="pro-refresh">I've paid: refresh my Pro status</button></div>` : ''}
-        <form class="pro-key" ${TM.Auth && TM.Auth.mode() === 'supabase' ? 'hidden' : ''}><label class="fld">Already bought? Enter your license key<input id="pro-key-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label><button class="btn">Activate</button></form>
+        <form class="pro-key"><label class="fld">${TM.Auth && TM.Auth.mode() === 'supabase' ? 'Have a promo code?' : 'Already bought? Enter your license key or promo code'}<input id="pro-key-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label><button class="btn">Activate</button></form>
         <div class="w-fb pro-fb"></div>
         <p class="tiny muted">${U.esc(C.activationLimitNote)} Questions? ${U.esc(C.supportEmail)} · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
       </div>`);
