@@ -4,7 +4,7 @@ window.TM_CONFIG = {
   productName: 'Trade Mastery',
 
   /* ---- Pricing shown on the landing page and upgrade screen ---- */
-  price: '$29',
+  price: '$20 CAD',
   priceNote: 'one-time payment · lifetime access · all future updates',
 
   /* ---- Store ----
@@ -13,8 +13,8 @@ window.TM_CONFIG = {
                'lemonsqueezy' → legacy (Lemon Squeezy closed to new sellers in Nov 2026).
                'none' → paywall shows "coming soon"; nothing can be bought yet.
      productId: only used by 'lemonsqueezy'. */
-  provider: 'none',
-  checkoutUrl: '',
+  provider: 'stripe',
+  checkoutUrl: 'https://buy.stripe.com/test_8x28wRflje61c76fkdcAo00', // TEST MODE link: swap for the live link before launch
   productId: null,
 
   /* Promo codes that unlock Pro on the device they are typed into (for you, testers, giveaways).
