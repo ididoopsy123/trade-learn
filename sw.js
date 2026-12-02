@@ -1,6 +1,6 @@
 /* TRADE MASTERY — service worker: caches the app so it installs and runs offline.
    Bump VERSION whenever you deploy a new release so players get the update. */
-const VERSION = 'tm-v2';
+const VERSION = 'tm-v3';
 const SHELL = [
   "./",
   "app.html",
@@ -46,10 +46,17 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return; // never cache license checks or market APIs
-  // network first for pages (fresh releases), cache first for static files
-  if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then((r) => { const cp = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request).then((r) => r || caches.match('app.html'))));
-    return;
-  }
-  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => { const cp = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, cp)); return r; })));
+  // Always try the network first so every update (prices, settings, fixes) reaches people right away.
+  // The saved copy is only used when offline.
+  e.respondWith(
+    fetch(e.request, { cache: 'no-cache' })
+      .then((r) => {
+        if (r.ok) {
+          const cp = r.clone();
+          caches.open(VERSION).then((c) => c.put(e.request, cp));
+        }
+        return r;
+      })
+      .catch(() => caches.match(e.request).then((r) => r || (e.request.mode === 'navigate' ? caches.match('app.html') : undefined)))
+  );
 });
