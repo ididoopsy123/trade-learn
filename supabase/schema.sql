@@ -34,6 +34,14 @@ create policy "insert own save" on public.saves for insert with check (auth.uid(
 drop policy if exists "update own save" on public.saves;
 create policy "update own save" on public.saves for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
+-- Table access. Newer Supabase projects don't grant this automatically; without it the app
+-- can't read profiles or sync saves, and the payment webhook can't mark buyers as Pro.
+-- (Row level security above still limits each user to their own rows.)
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.profiles to authenticated;
+grant select, insert, update on public.saves to authenticated;
+grant all on public.profiles, public.saves to service_role;
+
 -- 4) Create a profile automatically when someone signs up.
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
