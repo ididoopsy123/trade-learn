@@ -38,7 +38,7 @@ Pro is saved on each buyer's account, so set this up first.
    },
    ```
    The anon key is designed to be public. The security rules in `schema.sql` stop anyone from giving themselves Pro.
-4. **Authentication → URL Configuration:** set the Site URL to your website, `https://trade-learn.hassanalmosawi7358.workers.dev` (or your own domain later).
+4. **Authentication → URL Configuration:** set the Site URL to your website, `https://trademastery.ca` (or your own domain later).
 
 **Seeing who bought Pro:** Supabase → Table Editor → `profiles`, filtered to `is_pro = true`. To give someone Pro by hand, tick `is_pro` on their row.
 
