@@ -27,7 +27,9 @@
       return rew / risk;
     },
     equity(acct, priceFn) {
-      return acct.cash + acct.positions.reduce((s, p) => s + p.margin + T.pnl(p, priceFn(p.sym)), 0);
+      // entry fees were already taken from cash when the position opened, so add them back here
+      // (T.pnl subtracts them for reporting) to avoid charging them twice
+      return acct.cash + acct.positions.reduce((s, p) => s + p.margin + (p.fees || 0) + T.pnl(p, priceFn(p.sym)), 0);
     },
     unrealized(acct, priceFn) {
       return acct.positions.reduce((s, p) => s + T.pnl(p, priceFn(p.sym)), 0);
@@ -124,7 +126,8 @@
       const exitFee = pos.qty * price * (pos.feeRate || 0);
       pnl -= exitFee;
       if (reason === 'liquidation') pnl = -pos.margin - (pos.fees || 0);
-      acct.cash += Math.max(0, pos.margin + pnl);
+      // entry fee was paid from cash at open; pnl already subtracts it, so add it back once
+      acct.cash += Math.max(0, pos.margin + (pos.fees || 0) + pnl);
       const r = pos.riskPlanned ? pnl / pos.riskPlanned : null;
       const trade = Object.assign({}, pos, {
         exit: price,
@@ -153,12 +156,16 @@
           p.mfe = Math.max(p.mfe, fav * p.qty);
           p.mae = Math.max(p.mae, adv * p.qty);
           const open = bar.o != null ? bar.o : bar.c;
+          // a stop that sits before the liquidation price is reached first, so it fills first
+          const stopFirst = p.stop && (!p.liq || (dir > 0 ? p.stop > p.liq : p.stop < p.liq));
+          const stopHit = p.stop && ((dir > 0 && bar.l <= p.stop) || (dir < 0 && bar.h >= p.stop));
+          const gapPastLiq = p.liq && ((dir > 0 && open <= p.liq) || (dir < 0 && open >= p.liq));
           // liquidation
-          if (p.liq && ((dir > 0 && bar.l <= p.liq) || (dir < 0 && bar.h >= p.liq))) {
+          if (p.liq && ((dir > 0 && bar.l <= p.liq) || (dir < 0 && bar.h >= p.liq)) && !(stopFirst && stopHit && !gapPastLiq)) {
             closed.push(T.close(acct, p, p.liq, 'liquidation', opts));
             return;
           }
-          if (p.stop && ((dir > 0 && bar.l <= p.stop) || (dir < 0 && bar.h >= p.stop))) {
+          if (stopHit) {
             const gapped = opts.gap && ((dir > 0 && open < p.stop) || (dir < 0 && open > p.stop));
             closed.push(T.close(acct, p, gapped ? open : p.stop, gapped ? 'gap-stop' : 'stop', opts));
             return;

@@ -375,7 +375,7 @@
         <div class="cards4 small">
           <div><b>Pairs</b><p>BTC/USD = dollars per 1 BTC. You can buy fractions.</p></div>
           <div><b>24/7</b><p>No closing bell — risk never sleeps. Weekends can be volatile.</p></div>
-          <div><b>Funding</b><p>Leveraged longs pay shorts every 8h when funding is positive.</p></div>
+          <div><b>Funding</b><p>Leveraged longs pay shorts every 8h when funding is positive. (Shown for learning; this simulator does not charge it.)</p></div>
           <div><b>Liquidation</b><p>≈ 100% ÷ leverage away. Keep it far beyond your stop.</p></div>
           <div><b>Dominance</b><p>BTC share of the crypto market. Falling = traders chasing alts.</p></div>
           <div><b>Altcoins</b><p>Usually follow BTC with bigger moves both ways.</p></div>
