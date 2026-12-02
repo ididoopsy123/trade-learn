@@ -63,9 +63,9 @@ Lemon Squeezy closed to new sellers in November 2026 and now sends people to Str
    supabase functions deploy stripe-webhook --no-verify-jwt
    ```
 5. In Stripe → **Developers → Webhooks → Add endpoint**, paste `https://YOUR_PROJECT_REF.functions.supabase.co/stripe-webhook` and select the events **checkout.session.completed**, **checkout.session.async_payment_succeeded** and **charge.refunded**. Copy the **signing secret** (`whsec_...`).
-6. Save both secrets in Supabase:
+6. Save the signing secret in Supabase:
    ```
-   supabase secrets set STRIPE_SECRET_KEY=sk_live_... STRIPE_WEBHOOK_SECRET=whsec_...
+   supabase secrets set STRIPE_WEBHOOK_SECRET=whsec_...
    ```
 7. Test it in Stripe **test mode** with card `4242 4242 4242 4242` while signed in to a test account. The account should switch to Pro within seconds.
 
