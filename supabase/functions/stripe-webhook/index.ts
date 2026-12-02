@@ -3,13 +3,14 @@
 // Refunds switch Pro off again.
 //
 // Deploy:   supabase functions deploy stripe-webhook --no-verify-jwt
-// Secrets:  supabase secrets set STRIPE_SECRET_KEY=sk_live_...  STRIPE_WEBHOOK_SECRET=whsec_...
+// Secret:   supabase secrets set STRIPE_WEBHOOK_SECRET=whsec_...   (only the webhook signing secret is needed)
 // (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided to Edge Functions automatically.)
 
 import Stripe from 'https://esm.sh/stripe@14.25.0?target=deno';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 
-const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '', { apiVersion: '2023-10-16', httpClient: Stripe.createFetchHttpClient() });
+// Verifying a webhook signature needs only the signing secret, never your Stripe API key.
+const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') || 'sk_not_needed_for_signature_checks', { apiVersion: '2023-10-16', httpClient: Stripe.createFetchHttpClient() });
 const cryptoProvider = Stripe.createSubtleCryptoProvider();
 
 Deno.serve(async (req) => {
