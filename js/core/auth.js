@@ -46,9 +46,15 @@
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), 15000);
     try {
-      const r = await fetch(c.supabaseUrl.replace(/\/$/, '') + path, {
+      // accept the project URL with or without a trailing /rest/v1/
+      const base = c.supabaseUrl.replace(/\/(rest|auth)\/v1\/?$/, '').replace(/\/$/, '');
+      // new-style keys (sb_publishable_...) go only in the apikey header; old JWT anon keys also go in Authorization
+      const h = { apikey: c.supabaseAnonKey, 'Content-Type': 'application/json' };
+      if (token) h.Authorization = 'Bearer ' + token;
+      else if (!/^sb_/.test(c.supabaseAnonKey)) h.Authorization = 'Bearer ' + c.supabaseAnonKey;
+      const r = await fetch(base + path, {
         method,
-        headers: Object.assign({ apikey: c.supabaseAnonKey, 'Content-Type': 'application/json', Authorization: 'Bearer ' + (token || c.supabaseAnonKey) }, headers),
+        headers: Object.assign(h, headers),
         body: body ? JSON.stringify(body) : undefined,
         signal: ctl.signal,
         keepalive: method !== 'GET' && JSON.stringify(body || '').length < 60000,

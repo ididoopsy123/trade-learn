@@ -34,8 +34,8 @@ window.TM_CONFIG = {
      Leave empty for DEMO accounts (saved on each device only, nothing to set up).
      Fill in both to switch on real online accounts with Supabase (see SELLING.md, step 2). */
   auth: {
-    supabaseUrl: '', // e.g. 'https://abcdefgh.supabase.co'
-    supabaseAnonKey: '', // the "anon public" key from Supabase → Project Settings → API (safe to publish)
+    supabaseUrl: 'https://ssmoewvwvstfnjswliih.supabase.co',
+    supabaseAnonKey: 'sb_publishable_-ltkOzsgehIUd9ek8k4lEQ_QgqxNaAb', // publishable key from Supabase → Project Settings → API (safe to publish)
   },
 
   /* ---- What is free ----
