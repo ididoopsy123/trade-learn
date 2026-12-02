@@ -14,7 +14,7 @@ window.TM_CONFIG = {
                'none' → paywall shows "coming soon"; nothing can be bought yet.
      productId: only used by 'lemonsqueezy'. */
   provider: 'stripe',
-  checkoutUrl: 'https://buy.stripe.com/test_8x28wRflje61c76fkdcAo00', // TEST MODE link: swap for the live link before launch
+  checkoutUrl: 'https://buy.stripe.com/28E4gyao62JNcV6aOV8og00', // LIVE payment link ($20 CAD)
   productId: null,
 
   /* Promo codes that unlock Pro on the device they are typed into (for you, testers, giveaways).
