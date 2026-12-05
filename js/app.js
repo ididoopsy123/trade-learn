@@ -485,7 +485,15 @@
     if (user.name && (!S().name || fresh)) S().name = user.name;
     TM.Pro.init();
     document.body.classList.toggle('reduce-motion', !!S().settings.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    if (fresh) location.hash = '#home';
+    const intro = new URLSearchParams(location.search).get('intro');
+    const completion = localStorage.getItem('tradeMastery.introComplete');
+    const continuing = completion && (intro === 'continue' || !location.hash);
+    if (continuing) {
+      if (!S().lessons['0-1']?.done) S().lessons['0-1'] = JSON.parse(completion);
+      TM.Store.saveNow();
+      localStorage.removeItem('tradeMastery.introComplete');
+      history.replaceState(null, '', 'app.html#lesson-0-2');
+    } else if (fresh) location.hash = '#home';
     buildShell();
     TM.Coach.init();
     TM.Live.init();
@@ -503,14 +511,26 @@
       route();
     });
     TM.bus.on('xp', updateTop);
-    if (!S().onboarded) setTimeout(onboarding, 350);
+    if (!continuing && !S().onboarded) setTimeout(onboarding, 350);
     TM.Progress.checkAchievements();
   }
   async function boot() {
     const user = await TM.Auth.init();
     document.body.classList.remove('booting');
     if (user) start(user, false);
-    else TM.Login.show((u) => start(u, true));
+    else {
+      const intro = new URLSearchParams(location.search).get('intro');
+      if (intro === 'lesson' && location.hash === '#lesson-0-1') {
+        TM.Store.initPreview();
+        document.body.classList.add('intro-preview');
+        const view = document.getElementById('view');
+        TM.Views.lesson(view, '0-1', true);
+        const back = view.querySelector('.lesson-top a');
+        back.href = 'index.html';
+        back.textContent = '← Home';
+        window.addEventListener('hashchange', () => location.reload());
+      } else TM.Login.show((u) => start(u, true), intro === 'continue' ? 'up' : undefined);
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
