@@ -101,12 +101,17 @@
     s: null,
     START_CASH,
     newAccount,
+    initPreview() {
+      KEY = null;
+      this.s = defaults();
+    },
     init(accountId) {
       KEY = accountId ? BASE + ':' + accountId : BASE;
       this.s = load();
     },
     storageOk: () => storageOk,
     saveNow() {
+      if (KEY === null) return;
       this.s.savedAt = Date.now();
       if (TM.Auth && TM.Auth.queueSync) TM.Auth.queueSync();
       try {
