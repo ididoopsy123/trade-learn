@@ -49,7 +49,7 @@
   };
 
   /* ---------------- lesson player ---------------- */
-  TM.Views.lesson = function (el, id) {
+  TM.Views.lesson = function (el, id, preview = false) {
     const lesson = TM.Lessons.byId(id);
     if (!lesson) {
       location.hash = '#academy';
@@ -164,6 +164,14 @@
     const finish = () => {
       if (widget && widget.destroy) widget.destroy();
       widget = null;
+      if (preview) {
+        const completion = { done: true, at: Date.now(), quiz: { r: res.quizRight, t: res.quizTotal }, scen: res.scen };
+        localStorage.setItem('tradeMastery.introComplete', JSON.stringify(completion));
+        el.querySelector('.lesson-nav').replaceChildren();
+        body.innerHTML = `<h3>Lesson 1 complete!</h3><p>You answered ${res.quizRight} of ${res.quizTotal} quiz questions correctly.</p>
+          <a class="btn btn-primary" href="app.html?intro=continue">Create an account to continue to lesson 2</a>`;
+        return;
+      }
       let xp = 0;
       if (firstTime) {
         xp = 80 + res.quizRight * 10 + res.exFirst * 10 + (res.scen != null && res.scen >= 70 ? 20 : 0);
