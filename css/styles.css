@@ -850,6 +850,9 @@ kbd { background: var(--raise); border: 1px solid var(--line2); border-radius: 5
 @media (max-width: 640px) { .cmp3 { grid-template-columns: 1fr; } }
 
 /* ---------- login / accounts ---------- */
+body.intro-preview #side, body.intro-preview #top { display: none; }
+body.intro-preview #main { margin: 0 auto; width: 100%; max-width: 960px; }
+body.intro-preview #app { display: block; }
 body.booting #app, body.booting #coach, body.logged-out #app, body.logged-out #coach { display: none; }
 .auth { position: fixed; inset: 0; z-index: 500; display: grid; grid-template-columns: 1.1fr 1fr; background: radial-gradient(90% 120% at 0% 0%, rgba(77, 141, 255, 0.14), transparent 60%), radial-gradient(80% 100% at 100% 100%, rgba(22, 199, 132, 0.10), transparent 60%), var(--bg); overflow-y: auto; opacity: 0; transition: opacity 0.4s ease; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .auth.show { opacity: 1; }
