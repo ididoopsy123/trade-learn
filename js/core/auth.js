@@ -94,10 +94,22 @@
     session: null, // supabase tokens
     linkType: null, // 'signup' | 'recovery' | 'magiclink' when the app was opened from an email link
     linkError: null, // friendly message when an email link was expired or invalid
+    pendingVerify: null, // { token_hash, type } from a tap-to-confirm email link, verified on tap
     mode: () => (C().supabaseUrl && C().supabaseAnonKey ? 'supabase' : 'local'),
 
     /* Supabase email links come back as #access_token=...&type=signup (or #error=...). Turn that into a session. */
     _consumeLink() {
+      // New-style links (?th=<token_hash>&tt=email|recovery) are only verified when the person taps a button,
+      // so inbox link scanners that open every link can't use up the one-time token first.
+      const sq = new URLSearchParams(location.search);
+      if (sq.get('th')) {
+        Auth.pendingVerify = { token_hash: sq.get('th'), type: sq.get('tt') === 'recovery' ? 'recovery' : 'email' };
+        sq.delete('th');
+        sq.delete('tt');
+        const rest = sq.toString();
+        history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+        return;
+      }
       const h = location.hash || '';
       if (!/access_token=|error_description=|error_code=/.test(h)) return;
       const q = new URLSearchParams(h.slice(1));
@@ -111,6 +123,29 @@
         Auth.linkError = /expired/i.test(code + q.get('error_description'))
           ? 'That email link has expired. Sign in below, or use "Resend confirmation email" to get a new one.'
           : 'That email link did not work (it may have been used already). Try signing in below.';
+        if (Auth.linkError && /expired/.test(Auth.linkError))
+          Auth.linkError = 'That email link was already used or has expired. Some email apps open links automatically, so your email may already be confirmed: try signing in below. Otherwise use "Resend confirmation email".';
+      }
+    },
+
+    /* Called when the person taps "Confirm" on the page a new-style email link opens. Returns the user. */
+    async verifyPending() {
+      const pv = Auth.pendingVerify;
+      if (!pv) return null;
+      try {
+        const j = await sb('/auth/v1/verify', { method: 'POST', body: { type: pv.type, token_hash: pv.token_hash } });
+        Auth.pendingVerify = null;
+        Auth.linkType = pv.type === 'recovery' ? 'recovery' : 'signup';
+        Auth._setSession(j);
+        await Auth._loadProfile();
+        return Auth.user;
+      } catch (e) {
+        Auth.pendingVerify = null;
+        Auth.linkError =
+          pv.type === 'recovery'
+            ? 'That reset link was already used or has expired. Use "Forgot password?" below to get a new one.'
+            : 'That confirmation link was already used or has expired. If you already confirmed, just sign in below. Otherwise use "Resend confirmation email".';
+        return null;
       }
     },
 

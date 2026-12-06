@@ -587,10 +587,37 @@
       ],
     });
   }
+  /* Tap-to-confirm page for email links. Verifying only on a tap stops inbox link scanners from using up the link. */
+  function verifyScreen() {
+    const rec = TM.Auth.pendingVerify.type === 'recovery';
+    document.body.classList.add('logged-out');
+    const box = TM.U.el(`<div class="verify-wrap"><div class="verify-card">
+      <div class="verify-ic">${rec ? '🔑' : '✉️'}</div>
+      <h1>${rec ? 'Reset your password' : 'One tap to finish'}</h1>
+      <p>${rec ? 'Tap below to continue, then choose a new password.' : 'Tap below to confirm your email. You’ll go straight to your next lesson.'}</p>
+      <button class="btn btn-primary btn-lg" id="verify-go">${rec ? 'Continue to new password →' : 'Confirm my email →'}</button>
+      <p class="verify-msg tiny muted" role="status"></p>
+    </div></div>`);
+    document.body.appendChild(box);
+    const go = box.querySelector('#verify-go');
+    go.addEventListener('click', async () => {
+      go.disabled = true;
+      go.textContent = 'Confirming…';
+      const u = await TM.Auth.verifyPending();
+      box.remove();
+      if (u) start(u, true);
+      else {
+        const intro = new URLSearchParams(location.search).get('intro');
+        TM.Login.show((x) => start(x, true), intro === 'reset' || intro === 'confirmed' ? 'in' : undefined);
+      }
+    });
+  }
+
   async function boot() {
     const user = await TM.Auth.init();
     document.body.classList.remove('booting');
     if (user) start(user, !!TM.Auth.linkType);
+    else if (TM.Auth.pendingVerify) verifyScreen();
     else {
       const params = new URLSearchParams(location.search);
       const intro = params.get('intro');

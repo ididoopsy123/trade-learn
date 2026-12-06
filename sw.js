@@ -1,6 +1,6 @@
 /* TRADE MASTERY — service worker: caches the app so it installs and runs offline.
    Bump VERSION whenever you deploy a new release so players get the update. */
-const VERSION = 'tm-v6';
+const VERSION = 'tm-v7';
 const SHELL = [
   "./",
   "app.html",

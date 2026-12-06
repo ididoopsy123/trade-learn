@@ -12,6 +12,8 @@
       try {
         guestDone = JSON.parse(localStorage.getItem('tradeMastery.introComplete') || 'null');
       } catch (e) {}
+      const introQ = new URLSearchParams(location.search).get('intro');
+      const returning = introQ === 'confirmed' || !!TM.Auth.linkError || startTab === 'in';
       const root = U.el(`<div class="auth" id="auth">
         <canvas class="auth-bg" aria-hidden="true"></canvas>
         <section class="auth-brand">
@@ -26,7 +28,7 @@
         </section>
         <section class="auth-card" aria-label="Sign in">
           ${proIntent && !guestDone ? `<div class="auth-progress"><b>Getting Pro</b><span>Sign in, or create a free account first. Pro is linked to your account, so it works on all your devices. Checkout opens right after.</span></div>` : ''}
-          ${guestDone ? `<div class="auth-progress"><b>✓ Lesson 1 complete${guestDone.quiz && guestDone.quiz.t ? ` · ${guestDone.quiz.r}/${guestDone.quiz.t} quiz` : ''}</b><span>Create your free account to save it and start <b>Lesson 2: What Is a Price Chart?</b> No card needed.</span></div>` : ''}
+          ${guestDone ? `<div class="auth-progress"><b>✓ Lesson 1 complete${guestDone.quiz && guestDone.quiz.t ? ` · ${guestDone.quiz.r}/${guestDone.quiz.t} quiz` : ''}</b><span>${returning ? 'Sign in to save it' : 'Create your free account to save it'} and start <b>Lesson 2: What Is a Price Chart?</b>${returning ? '' : ' No card needed.'}</span></div>` : ''}
           <div class="auth-tabs" role="tablist"><button role="tab" data-t="in" class="on">Sign in</button><button role="tab" data-t="up">Create account</button><i class="auth-ind"></i></div>
           <form class="auth-form" data-f="in" novalidate>
             <h2>Welcome back</h2><p class="muted small">Sign in to continue where you left off.</p>
