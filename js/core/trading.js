@@ -99,6 +99,7 @@
         mae: 0,
         ctx: spec.ctx || null,
         meta: spec.meta || {},
+        entryQuote: spec.quote || null, // {bid, ask, mid} when the order filled, so reviews can show the spread
       };
       acct.positions.push(pos);
       return pos;
@@ -123,7 +124,7 @@
       if (i < 0) return null;
       acct.positions.splice(i, 1);
       let pnl = T.pnl(pos, price);
-      const exitFee = pos.qty * price * (pos.feeRate || 0);
+      const exitFee = reason === 'liquidation' ? 0 : pos.qty * price * (pos.feeRate || 0);
       pnl -= exitFee;
       if (reason === 'liquidation') pnl = -pos.margin - (pos.fees || 0);
       // entry fee was paid from cash at open; pnl already subtracts it, so add it back once
@@ -139,6 +140,9 @@
         closedT: extra.t || null,
         closedBar: extra.bar != null ? extra.bar : null,
         held: Date.now() - pos.openedAt,
+        exitFee,
+        exitQuote: extra.quote || null,
+        stopTrigger: extra.stopTrigger != null ? extra.stopTrigger : null,
       });
       delete trade.stopMovesRaw;
       return trade;
@@ -167,7 +171,10 @@
           }
           if (stopHit) {
             const gapped = opts.gap && ((dir > 0 && open < p.stop) || (dir < 0 && open > p.stop));
-            closed.push(T.close(acct, p, gapped ? open : p.stop, gapped ? 'gap-stop' : 'stop', opts));
+            // a triggered stop becomes a market order: with opts.stopFill the simulator fills it at the real
+            // bid/ask after the trigger (spread + any jump past the stop = slippage); otherwise at the stop price
+            const fill = opts.stopFill ? opts.stopFill(p, bar) : gapped ? open : p.stop;
+            closed.push(T.close(acct, p, fill, gapped ? 'gap-stop' : 'stop', Object.assign({}, opts, { stopTrigger: p.stop })));
             return;
           }
           if (p.target && ((dir > 0 && bar.h >= p.target) || (dir < 0 && bar.l <= p.target))) {
@@ -207,6 +214,20 @@
       acct.maxDD = Math.max(acct.maxDD || 0, dd);
       const key = U.dayKey();
       if (!acct.daily || acct.daily.date !== key) acct.daily = { date: key, start: eq };
+    },
+
+    /* What the fills cost, for the trade review. Everything is already inside t.pnl; this only explains it.
+       Returns null for trades recorded before quotes were stored (and in sims without a bid/ask). */
+    costs(t) {
+      if (!t.entryQuote) return null;
+      const dir = t.side === 'long' ? 1 : -1;
+      const spreadIn = Math.max(0, (t.entry - t.entryQuote.mid) * dir * t.qty);
+      const spreadOut = t.exitQuote ? Math.max(0, (t.exitQuote.mid - t.exit) * dir * t.qty) : 0;
+      const slip = t.stopTrigger != null ? (t.stopTrigger - t.exit) * dir * t.qty : 0; // >0 = filled worse than the stop price
+      const exitFee = t.exitFee != null ? t.exitFee : t.qty * t.exit * (t.feeRate || 0);
+      const fees = (t.fees || 0) + exitFee;
+      const gross = (t.exit - t.entry) * dir * t.qty; // price move between YOUR fills
+      return { spreadIn, spreadOut, slip, fees, funding: t.funding || 0, gross, net: t.pnl, plannedLoss: t.riskPlanned };
     },
 
     /* ---------------- statistics ---------------- */
@@ -384,16 +405,49 @@
         .slice(0, 3)
         .map((l) => `<a class="chip" href="#lesson-${l.id}">📘 ${l.id.replace('-', '.')} ${U.esc(l.title)}</a>`)
         .join('');
+      const good = rv.grade === 'A' || rv.grade === 'B';
+      const poor = rv.grade === 'D' || rv.grade === 'F';
+      const why =
+        t.pnl > 0 && poor
+          ? `<b>Profit, but a ${rv.grade}.</b> The grade scores your decisions, not the money. This trade made money while breaking the plan (the ✕ items below). Repeat that habit and one bad trade can wipe out many lucky ones.`
+          : t.pnl <= 0 && good
+            ? `<b>A loss, but a ${rv.grade}.</b> You planned where you were wrong and sized the trade so it cost what you expected. Losses like this are normal, and a good process is what pays off over many trades.`
+            : `<b>Grade and profit are scored separately.</b> The grade looks at your plan, risk and exit. Profit depends partly on luck on any single trade.`;
+      const c = TM.Trading.costs(t);
+      const m = (v) => U.money(Math.abs(v));
+      const costRows = c
+        ? [
+            [`Quote when you ${t.side === 'long' ? 'bought' : 'sold'}`, `Bid ${U.price(t.entryQuote.bid)} · Ask ${U.price(t.entryQuote.ask)}`],
+            ['Your entry fill', `${U.price(t.entry)} <span class="muted">(${t.side === 'long' ? 'buyers pay the ask' : 'sellers get the bid'}: spread cost ${m(c.spreadIn)})</span>`],
+            [
+              'Your exit fill',
+              t.stopTrigger != null
+                ? `${U.price(t.exit)} <span class="muted">(stop triggered at ${U.price(t.stopTrigger)}, then filled at the next ${t.side === 'long' ? 'bid' : 'ask'}: ${c.slip > 0 ? 'slippage ' + m(c.slip) : 'no slippage'})</span>`
+                : t.exitQuote
+                  ? `${U.price(t.exit)} <span class="muted">(${t.side === 'long' ? 'sold at the bid' : 'bought back at the ask'}: spread cost ${m(c.spreadOut)})</span>`
+                  : `${U.price(t.exit)} <span class="muted">(${t.exitReason === 'target' ? 'take-profit is a limit order: filled at your price' : t.exitReason})</span>`,
+            ],
+            ['Fees', c.fees ? `${m(c.fees)} <span class="muted">(${((t.feeRate || 0) * 100).toFixed(2)}% per side)</span>` : `$0.00 <span class="muted">(no commission on simulated stocks; the spread is your cost)</span>`],
+          ]
+            .concat(c.funding ? [['Funding (leverage)', `${c.funding > 0 ? '−' : '+'}${m(c.funding)}`]] : [])
+            .concat([[`<b>Result after costs</b>`, `<b class="${U.cls(t.pnl)}">${U.smoney(t.pnl)}</b>`]])
+        : null;
+      const planNote =
+        c && t.exitReason !== 'liquidation' && c.plannedLoss && t.pnl < 0 && (t.exitReason === 'stop' || t.exitReason === 'gap-stop')
+          ? `<p class="tiny muted">Your plan risked ${U.money(c.plannedLoss)} from entry to the stop price. The actual loss was ${m(t.pnl)}${Math.abs(t.pnl) > c.plannedLoss + 0.005 ? ' because a stop fills at the next available price (and any fees). That is normal, and it is why careful traders keep risk per trade small' : ''}.</p>`
+          : '';
       return `<div class="review">
         <div class="rv-top">
-          <div class="rv-grade g-${rv.grade}">${rv.grade}<small>process</small></div>
+          <div class="rv-grade g-${rv.grade}">${rv.grade}<small>decision grade</small></div>
           <div class="rv-sum">
             <div class="rv-line"><b>${t.side === 'long' ? 'LONG' : 'SHORT'} ${U.esc(name)}</b> · ${U.num(t.qty, t.qty < 1 ? 4 : t.qty % 1 ? 3 : 0)} @ ${U.price(t.entry)} → ${U.price(t.exit)}${t.lev > 1 ? ` · ${t.lev}×` : ''}</div>
             <div class="rv-out ${U.cls(t.pnl)}">${U.smoney(t.pnl)} ${t.r != null ? `<span class="muted">(${t.r >= 0 ? '+' : ''}${t.r.toFixed(2)}R)</span>` : ''} <span class="pill">${exitTxt}</span></div>
             <div class="rv-verdict">${rv.verdict}</div>
           </div>
         </div>
+        <div class="rv-why">${why}</div>
         <ul class="rv-list">${li}</ul>
+        ${costRows ? `<details class="rv-costs" open><summary>Fills & costs: how the simulator filled this trade</summary><table>${costRows.map(([k, v]) => `<tr><td>${k}</td><td class="mono">${v}</td></tr>`).join('')}</table>${planNote}</details>` : ''}
         ${lessonLinks ? `<div class="rv-lessons"><span class="muted">Recommended:</span> ${lessonLinks}</div>` : ''}
       </div>`;
     },

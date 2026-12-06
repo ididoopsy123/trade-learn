@@ -22,3 +22,39 @@ group by 1 order by 1 desc;
 
 -- 3) Who is coming back: accounts whose progress synced in the last 7 days
 select count(*) as active_last_7_days from public.saves where updated_at > now() - interval '7 days';
+
+-- 4) DROP-OFF BY SOURCE AND DEVICE (needs analytics.enabled = true in js/config.js).
+--    Each column counts distinct visitors (or accounts) who reached that step in the last 7 days.
+--    Test traffic (?tm_test=1 browsers, localhost) is excluded. Add your own account ids to `me` to hide them too.
+with me(uid) as (values ('00000000-0000-0000-0000-000000000000'::uuid)),
+e as (
+  select *, coalesce(src, '(direct / unknown)') as source
+  from public.events
+  where not is_test and at > now() - interval '7 days' and (uid is null or uid not in (select uid from me))
+)
+select source, device,
+  count(distinct vid) filter (where name = 'landing_view')      as homepage_visitors,
+  count(distinct vid) filter (where name = 'start_click')       as clicked_start,
+  count(distinct vid) filter (where name = 'lesson1_start')     as lesson1_started,
+  count(distinct vid) filter (where name = 'lesson1_complete')  as lesson1_done,
+  count(distinct vid) filter (where name = 'signup_start')      as signup_started,
+  count(distinct vid) filter (where name = 'signup_complete')   as signed_up,
+  count(distinct uid) filter (where name = 'account_active')    as confirmed_and_in,
+  count(distinct uid) filter (where name = 'lesson2_complete')  as lesson2_done,
+  count(distinct uid) filter (where name = 'first_trade_closed') as first_trade,
+  count(distinct coalesce(uid::text, vid)) filter (where name = 'checkout_click') as checkout_clicks
+from e group by 1, 2 order by homepage_visitors desc;
+
+-- 5) PAID ORDERS BY SOURCE. Purchases come only from Stripe-confirmed payments (the webhook writes order_id);
+--    one row per account, so a repeated webhook can't double count.
+with first_seen as (
+  select distinct on (uid) uid, coalesce(src, '(direct / unknown)') as source
+  from public.events where uid is not null and not is_test order by uid, at
+)
+select coalesce(f.source, '(signed up before tracking)') as source, count(*) as paid_orders
+from public.profiles p left join first_seen f on f.uid = p.id
+where p.order_id is not null and p.pro_since is not null
+group by 1 order by 2 desc;
+
+-- 6) Checkout STARTS (Stripe sessions created) and abandoned checkouts live in Stripe:
+--    Dashboard -> Payments -> Checkout sessions (status "expired" = opened but not paid).

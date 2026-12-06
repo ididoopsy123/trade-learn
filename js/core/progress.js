@@ -253,6 +253,9 @@
       if (s.xpToday.trades === 15) {
         TM.Coach && TM.Coach.say('You have closed 15 trades today. <b>Overtrading</b> is one of the fastest ways to lose. Quality beats quantity — consider reviewing your journal instead of taking more trades.');
       }
+      const mainModes = (t) => t.mode === 'practice' || t.mode === 'crypto';
+      trade.firstMain = mainModes(trade) && s.trades.filter(mainModes).length === 1;
+      if (window.TMTrack && mainModes(trade)) TMTrack.once('first_trade_closed', { grade: rv.grade, guided: !!(trade.meta && trade.meta.guided), exit: trade.exitReason }, true);
       TM.Store.save();
       TM.bus.emit('trade:recorded', trade);
       P.checkAchievements();
@@ -270,21 +273,52 @@
         return Promise.resolve();
       }
       U.sound(trade.pnl >= 0 ? 'win' : 'loss');
-      return P.showReview(trade, rv);
+      return P.showReview(trade, rv, { offer: trade.firstMain || (trade.meta && trade.meta.guided) });
     },
-    showReview(trade, rv) {
+    /* optional Pro offer shown once, under the review of a beginner's first practice trade */
+    proOffer(trade) {
+      if (!TM.Pro || TM.Pro.has() || !TM.Pro.storeReady()) return null;
+      const C = window.TM_CONFIG;
+      const el = U.el(`<div class="rv-offer">
+        <div class="eyebrow">Want more practice like this? <span class="pro-tag">PRO</span></div>
+        <p>You just planned a trade, sized it by risk and got your decisions graded. Pro gives you more situations to practise exactly that:</p>
+        <ul>
+          <li><b>Day Trading Simulator</b>: full sessions from the open to the close, 5 hidden day types, every trade graded</li>
+          <li><b>Swing Trading Simulator</b>: 8-week campaigns with overnight gaps and earnings, where a stop can fill far from its price</li>
+          <li><b>Levels 3–7 + Crypto Track</b>: 25 more lessons, including the full Risk Management level (position sizing, leverage, emotions)</li>
+          <li><b>All 9 market scenarios</b>: fake breakouts, news shocks, stop hunts and more (free includes 2)</li>
+        </ul>
+        <div class="rv-offer-buy"><span><b>${U.esc(C.price)}</b> <span class="muted small">one-time, lifetime access${C.taxNote ? ' · ' + U.esc(C.taxNote) : ''}</span></span>
+          <span class="btn-row"><button class="btn btn-ghost btn-sm" data-o="free">Keep practising free</button><button class="btn btn-primary btn-sm" data-o="pro">See Pro →</button></span></div>
+      </div>`);
+      el.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-o]');
+        if (!b) return;
+        if (window.TMTrack) TMTrack.perSession('pro_offer_' + b.dataset.o);
+        if (b.dataset.o === 'pro') {
+          U.closeTopModal();
+          TM.Pro.upgrade('Practise more situations with Pro');
+        } else el.remove();
+      });
+      if (window.TMTrack) TMTrack.perSession('pro_offer_view');
+      return el;
+    },
+    showReview(trade, rv, opts = {}) {
       rv = rv || TM.Review.analyze(trade);
       return new Promise((resolve) => {
         const body = U.el('<div></div>');
         body.innerHTML = TM.Review.html(trade, rv);
+        const offer = opts.offer ? P.proOffer(trade) : null;
         const already = S().journal[trade.id];
         let form = null;
         if (!already && TM.JournalUI) {
           const wrap = U.el(`<details class="jr-inline" open><summary>✍️ Journal this trade <span class="muted">(+20 XP)</span></summary></details>`);
           form = TM.JournalUI.form(trade);
           wrap.appendChild(form.el);
+          if (offer) wrap.open = false; // keep the first review short: grade, costs, then the optional offer
           body.appendChild(wrap);
         }
+        if (offer) body.appendChild(offer);
         const actions = already
           ? [{ label: 'Close', cls: 'btn-primary' }]
           : [

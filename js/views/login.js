@@ -7,6 +7,11 @@
     show(onDone, startTab) {
       document.body.classList.add('logged-out');
       const local = TM.Auth.mode() === 'local';
+      const proIntent = new URLSearchParams(location.search).get('intent') === 'pro';
+      let guestDone = null;
+      try {
+        guestDone = JSON.parse(localStorage.getItem('tradeMastery.introComplete') || 'null');
+      } catch (e) {}
       const root = U.el(`<div class="auth" id="auth">
         <canvas class="auth-bg" aria-hidden="true"></canvas>
         <section class="auth-brand">
@@ -20,16 +25,18 @@
           <p class="tiny muted">Educational simulator only. Not financial advice.</p>
         </section>
         <section class="auth-card" aria-label="Sign in">
+          ${proIntent && !guestDone ? `<div class="auth-progress"><b>Getting Pro</b><span>Sign in, or create a free account first. Pro is linked to your account, so it works on all your devices. Checkout opens right after.</span></div>` : ''}
+          ${guestDone ? `<div class="auth-progress"><b>✓ Lesson 1 complete${guestDone.quiz && guestDone.quiz.t ? ` · ${guestDone.quiz.r}/${guestDone.quiz.t} quiz` : ''}</b><span>Create your free account to save it and start <b>Lesson 2: What Is a Price Chart?</b> No card needed.</span></div>` : ''}
           <div class="auth-tabs" role="tablist"><button role="tab" data-t="in" class="on">Sign in</button><button role="tab" data-t="up">Create account</button><i class="auth-ind"></i></div>
           <form class="auth-form" data-f="in" novalidate>
             <h2>Welcome back</h2><p class="muted small">Sign in to continue where you left off.</p>
             <label class="fld">Email<input type="email" id="in-email" autocomplete="email" required placeholder="you@example.com"></label>
             <label class="fld">Password<span class="pw"><input type="password" id="in-pw" autocomplete="current-password" required placeholder="Your password"><button type="button" class="pw-eye" aria-label="Show password">Show</button></span></label>
             <button class="btn btn-primary btn-lg btn-block" type="submit">Sign in</button>
-            <button type="button" class="link auth-forgot">Forgot your password?</button>
+            <div class="auth-links"><button type="button" class="link auth-forgot">Forgot your password?</button>${local ? '' : '<button type="button" class="link auth-resend">Resend confirmation email</button>'}</div>
           </form>
           <form class="auth-form" data-f="up" novalidate hidden>
-            <h2>Create your free account</h2><p class="muted small">Takes 20 seconds. No payment needed.</p>
+            <h2>Create your free account</h2><p class="muted small">Takes 20 seconds. No card needed. ${local ? '' : 'We email you a link to confirm your address.'}</p>
             <label class="fld">Your name<input id="up-name" autocomplete="given-name" maxlength="30" required placeholder="What should we call you?"></label>
             <label class="fld">Email<input type="email" id="up-email" autocomplete="email" required placeholder="you@example.com"></label>
             <label class="fld">Password<span class="pw"><input type="password" id="up-pw" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters"><button type="button" class="pw-eye" aria-label="Show password">Show</button></span></label>
@@ -65,6 +72,14 @@
       };
       U.on(root, 'click', '.auth-tabs button', (e, b) => tab(b.dataset.t));
       $('.auth-forgot').onclick = () => tab('forgot');
+      const rs = root.querySelector('.auth-resend');
+      if (rs)
+        rs.onclick = async () => {
+          rs.disabled = true;
+          const r = await TM.Auth.resendConfirmation($('#in-email').value);
+          rs.disabled = false;
+          say(r.msg, r.ok ? 'good' : 'bad');
+        };
       $('.auth-back').onclick = () => tab('in');
       U.on(root, 'click', '.pw-eye', (e, b) => {
         const i = b.previousElementSibling;
@@ -107,13 +122,15 @@
         e.preventDefault();
         const f = e.target;
         busy(f, true, 'Creating account…');
+        if (window.TMTrack) TMTrack.once('signup_start');
         const r = await TM.Auth.signUp($('#up-name').value, $('#up-email').value, $('#up-pw').value);
         busy(f, false);
+        if (r.ok && window.TMTrack) TMTrack.once('signup_complete', { confirm: !!r.confirm });
         if (r.ok && r.confirm) {
-          say(r.msg, 'good');
           tab('in');
-          say(r.msg, 'good');
           $('#in-email').value = $('#up-email').value;
+          say(r.msg, 'good');
+          root.classList.add('auth-sent');
         } else if (r.ok) finish(r);
         else say(r.msg);
       };
@@ -124,7 +141,8 @@
         busy(e.target, false);
         say(r.msg, r.ok ? 'good' : 'bad');
       };
-      tab(startTab || (localStorage.getItem('tradeMastery.session.seen') ? 'in' : 'up'));
+      tab(startTab || (guestDone ? 'up' : localStorage.getItem('tradeMastery.session.seen') ? 'in' : 'up'));
+      if (TM.Auth.linkError) say(TM.Auth.linkError, 'bad');
       try {
         localStorage.setItem('tradeMastery.session.seen', '1');
       } catch (e) {}

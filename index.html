@@ -37,6 +37,10 @@
   .hero-lp p.lead { font-size: 1.12rem; color: #b8c1cf; max-width: 34em; }
   .hero-shot { border-radius: 14px; border: 1px solid var(--line2); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(77, 141, 255, 0.12); width: 100%; display: block; }
   .trust { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; color: var(--muted); font-size: 0.86rem; }
+  .cta-note { margin: 10px 0 0; color: #b8c1cf; font-size: 0.9rem; }
+  .hero-fig { margin: 0; }
+  .hero-fig figcaption { color: var(--muted); font-size: 0.8rem; margin-top: 8px; text-align: center; }
+  .lp-links a { white-space: nowrap; }
   section.lp-sec { padding: 64px 0; border-top: 1px solid var(--line); }
   .lp-sec h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); max-width: 22em; }
   .lp-sec .sub { color: var(--muted); max-width: 46em; font-size: 1.02rem; margin-bottom: 28px; }
@@ -54,7 +58,7 @@
   .feat h3 { font-size: 1.45rem; }
   .feat ul { padding-left: 18px; color: #b8c1cf; }
   .feat li { margin: 6px 0; }
-  .disc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .disc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .disc div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
   .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 860px; }
   .plan-c { background: var(--panel); border: 1px solid var(--line2); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
@@ -76,29 +80,30 @@
     .hero-lp .lp, .feat, .feat:nth-child(even) { grid-template-columns: 1fr; }
     .feat:nth-child(even) .feat-t { order: 0; }
     .path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .disc { grid-template-columns: 1fr; }
+    .disc { grid-template-columns: 1fr 1fr; }
     .lp-links a:not(.btn):not(.lp-login) { display: none; }
   }
-  @media (max-width: 560px) { .price-grid { grid-template-columns: 1fr; } .path { grid-template-columns: 1fr; } .hero-lp { padding-top: 40px; } }
+  @media (max-width: 560px) { .price-grid { grid-template-columns: 1fr; } .path { grid-template-columns: 1fr; } .hero-lp { padding-top: 32px; } .disc { grid-template-columns: 1fr; } .lp-nav .btn { padding-left: 12px; padding-right: 12px; } }
 </style>
 </head>
 <body>
 <header class="lp-nav"><div class="lp">
   <a class="logo" href="#"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#f0465a"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#f0465a" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#16c784"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#16c784" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#16c784"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#16c784" stroke-width="1.6"/></svg></span><span class="logo-t">TRADE<b>MASTERY</b></span></a>
-  <nav class="lp-links"><a href="#learn">Curriculum</a><a href="#features">Simulators</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="lp-login" href="app.html">Log in</a><a class="btn btn-primary" href="app.html?intro=lesson#lesson-0-1">Start free</a></nav>
+  <nav class="lp-links"><a href="#learn">Curriculum</a><a href="#features">Simulators</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="lp-login" href="app.html">Log in</a><a class="btn btn-primary" data-cta="nav" href="app.html?intro=lesson#lesson-0-1">Start free</a></nav>
 </div></header>
 
 <section class="hero-lp">
   <canvas id="hero-cv" aria-hidden="true"></canvas>
   <div class="lp">
     <div>
-      <div class="eyebrow">Trading academy + market simulator</div>
+      <div class="eyebrow">For beginners and newer traders · lessons + market simulator</div>
       <h1>Learn to trade <em>before</em> you risk real money.</h1>
-      <p class="lead">Start with $10,000 of simulated money and zero experience. Interactive lessons, realistic simulated markets and a coach that grades your <b>discipline</b>, not your luck.</p>
-      <div class="btn-row"><a class="btn btn-primary btn-lg" href="app.html?intro=lesson#lesson-0-1">Start learning free →</a><a class="btn btn-ghost btn-lg" href="#pricing">See pricing</a></div>
-      <div class="trust"><span>✓ Free account</span><span>✓ Works on phone, tablet & desktop</span><span>✓ Install it like an app</span></div>
+      <p class="lead">Short interactive lessons that start from zero, then practice trades with $10,000 of simulated money. Fills include the bid/ask spread, and a coach grades your <b>decisions</b> separately from your profit.</p>
+      <div class="btn-row"><a class="btn btn-primary btn-lg" data-cta="hero" href="app.html?intro=lesson#lesson-0-1">Try lesson 1 free →</a><a class="btn btn-ghost btn-lg" href="#pricing">See pricing</a></div>
+      <p class="cta-note">Opens the first lesson right away: no account, no card. Create a free account after it to save your progress.</p>
+      <div class="trust"><span>✓ 14 lessons free</span><span>✓ Simulated money only</span><span>✓ Works on phone & desktop</span></div>
     </div>
-    <img class="hero-shot" src="assets/shots/terminal.jpg" alt="The Trade Mastery trading terminal: a candlestick chart with EMA lines, a watchlist and an order ticket with stop-loss and take-profit." width="1800" height="1075">
+    <figure class="hero-fig"><img class="hero-shot" src="assets/shots/lesson1.jpg" alt="Lesson 1 of Trade Mastery: a short explanation of buying and selling with a worked profit and loss example, and Next and Back buttons." width="1896" height="1200"><figcaption>This is lesson 1, the page the button opens.</figcaption></figure>
   </div>
 </section>
 
@@ -131,6 +136,7 @@
     <div><b>🧘 Good losses earn XP</b><p class="muted">Stopped out at a planned 1% risk? That's a good trade. Reckless wins earn nothing.</p></div>
     <div><b>⚖️ Risk-first order ticket</b><p class="muted">Size positions by risk %, see reward:risk live, and get warned before a bad trade.</p></div>
     <div><b>📓 A journal that finds your mistakes</b><p class="muted">Record every trade; recurring mistakes and emotions vs. results show up automatically.</p></div>
+    <div><b>💸 Costs you'd pay for real</b><p class="muted">You buy at the ask and sell at the bid, a triggered stop fills at the next available price, and crypto adds fees and funding. Each review shows what every cost took.</p></div>
   </div>
 </div></section>
 
@@ -139,12 +145,12 @@
   <p class="sub">Start free. Upgrade once when you're ready for the full academy and every simulator.</p>
   <div class="price-grid">
     <div class="plan-c"><div class="eyebrow">Free</div><div class="amt">$0</div>
-      <ul><li>Start Here + Levels 1–2 (14 lessons)</li><li>Practice Trading terminal</li><li>2 market scenarios</li><li>Free account, progress saved</li><li>Journal, stats, challenges & coach</li><li class="no">Levels 3–7 & Crypto Track</li><li class="no">Day, Swing & Crypto simulators</li></ul>
-      <a class="btn btn-ghost btn-lg" href="app.html?intro=lesson#lesson-0-1">Start free</a></div>
+      <ul><li>Start Here + Levels 1–2 (14 lessons)</li><li>Practice Trading terminal + a guided first trade</li><li>2 market scenarios</li><li>Free account, progress saved</li><li>Journal, stats, challenges & coach</li><li class="no">Levels 3–7 & Crypto Track</li><li class="no">Day, Swing & Crypto simulators</li></ul>
+      <a class="btn btn-ghost btn-lg" data-cta="pricing" href="app.html?intro=lesson#lesson-0-1">Try lesson 1 free</a></div>
     <div class="plan-c pro"><div class="eyebrow">Pro <span class="pro-tag">BEST</span></div><div class="amt" id="lp-price">$20 CAD</div><div class="muted small" id="lp-price-note"></div>
       <ul><li>Everything in Free</li><li>All 39 lessons incl. the Crypto Track</li><li>Day Trading Simulator</li><li>Swing Trading Simulator</li><li>Crypto trading with leverage & funding</li><li>All 9 scenarios & every test</li></ul>
-      <a class="btn btn-primary btn-lg" id="lp-buy" href="app.html">Get Pro</a>
-      <span class="tiny muted">Pro unlocks on your account automatically after you pay.</span></div>
+      <a class="btn btn-primary btn-lg" id="lp-buy" href="app.html?intent=pro">Get Pro</a>
+      <span class="tiny muted">Sign in or create a free account first, so Pro is linked to you. It unlocks automatically after you pay.</span></div>
   </div>
 </div></section>
 
@@ -152,9 +158,11 @@
   <h2>Questions</h2>
   <details><summary>Is any of this real money?</summary><p>No. Every account, price and trade is simulated. You can't deposit money or place real trades. It's a safe place to make mistakes.</p></details>
   <details><summary>Will this make me profitable?</summary><p>No product can promise that, and you should be wary of any that does. Trade Mastery teaches how markets work, how to manage risk and how to build a disciplined process. Most people who day trade real money lose money.</p></details>
-  <details><summary>Do I need an account?</summary><p>Yes: a free account (just a name, email and password) keeps your progress safe, and it is how Pro is linked to you after you buy.</p></details>
+  <details><summary>Do I need an account?</summary><p>Not to start: lesson 1 opens without one. To keep going you create a free account (name, email and password). It saves your progress, unlocks the other free lessons and the practice simulator, and is how Pro is linked to you if you buy it.</p></details>
+  <details><summary>What's the difference between Free and Pro?</summary><p>Free: the Start Here level and Levels 1–2 (14 lessons), the Practice Trading terminal with a guided first trade, 2 market scenarios, tests 0–2, the journal, stats and challenges. Pro adds Levels 3–7 and the Crypto Track (25 more lessons), the Day, Swing and Crypto trading simulators, all 9 scenarios and every test. Pro is a one-time payment, not a subscription.</p></details>
+  <details><summary>How realistic is the simulator?</summary><p>Prices are simulated, but trades are filled the way real orders are: you buy at the ask and sell at the bid, a stop-loss becomes a market order when it triggers and fills at the next available price (so losses can be slightly bigger than planned), and crypto trades pay a 0.05% fee plus funding on leveraged positions. Each trade review breaks down the spread, slippage and fees, and your result after costs. Stock trades have no commission, like most brokers today.</p></details>
   <details><summary>Can I use it on my phone?</summary><p>Yes. It works in any modern browser, and you can install it to your home screen (Share → Add to Home Screen on iPhone, or the install prompt on Android and desktop Chrome). It also works offline.</p></details>
-  <details><summary>Are the prices real?</summary><p>Simulated prices are generated by a market engine that copies how real markets behave: trends, ranges, volatility, gaps. Stocks are fictional companies; crypto uses real coin names but simulated prices.</p></details>
+  <details><summary>Are the prices real?</summary><p>No. Simulated prices are generated by a market engine that copies how real markets behave: trends, ranges, volatility, gaps. Stocks are fictional companies; crypto uses real coin names but simulated prices.</p></details>
   <details><summary>Refunds?</summary><p id="lp-refund">If Pro isn't for you, email support@trademastery.ca within 14 days of purchase for a refund.</p></details>
   <div class="risk-note"><b>Educational use only.</b> Trade Mastery is an educational simulator and does not provide financial, investment or trading advice. Trading involves substantial risk of loss. Past simulated performance does not indicate future results.</div>
 </div></section>
@@ -165,17 +173,24 @@
 </div></footer>
 
 <script src="js/config.js"></script>
+<script src="js/core/track.js"></script>
 <script>
 (function () {
   var C = window.TM_CONFIG;
   document.getElementById('yr').textContent = new Date().getFullYear();
   document.getElementById('lp-price').textContent = C.price;
-  document.getElementById('lp-price-note').textContent = C.priceNote;
+  document.getElementById('lp-price-note').textContent = C.priceNote + (C.taxNote ? ' · ' + C.taxNote : '');
   document.getElementById('lp-support').textContent = 'Support: ' + C.supportEmail;
   var buy = document.getElementById('lp-buy');
   // buying happens inside the app (signed in), so the purchase is linked to the right account
-  if (C.checkoutUrl && (C.provider === 'stripe' || C.provider === 'lemonsqueezy')) { buy.textContent = 'Get Pro'; buy.href = 'app.html'; }
+  if (C.checkoutUrl && (C.provider === 'stripe' || C.provider === 'lemonsqueezy')) { buy.textContent = 'Get Pro'; buy.href = 'app.html?intent=pro'; }
   else { buy.textContent = 'Pro — coming soon'; buy.href = 'app.html'; }
+  // funnel steps (inactive unless analytics is switched on in js/config.js)
+  if (window.TMTrack) {
+    TMTrack.perSession('landing_view');
+    document.querySelectorAll('[data-cta]').forEach(function (a) { a.addEventListener('click', function () { TMTrack.send('start_click', { where: a.getAttribute('data-cta') }); }); });
+    buy.addEventListener('click', function () { TMTrack.send('pricing_pro_click'); });
+  }
   // ambient candlestick background
   var cv = document.getElementById('hero-cv'), c = cv.getContext('2d');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
