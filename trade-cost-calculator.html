@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Cost Calculator: Spread, Slippage, Fees and Real Risk — Trade Mastery</title>
+<meta name="description" content="Free trade cost calculator. Enter the bid, ask, stop and fees to see your spread cost, what you really lose if the stop fills with slippage, your break-even price, reward-to-risk after costs and a 1% position size.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="canonical" href="https://trademastery.ca/trade-cost-calculator">
+<link rel="icon" type="image/png" href="assets/icons/favicon-48.png">
+<meta property="og:title" content="Trade Cost Calculator: what a trade really costs">
+<meta property="og:description" content="Spread, stop slippage and fees, then real risk, break-even and position size. Free, no sign-up.">
+<meta property="og:url" content="https://trademastery.ca/trade-cost-calculator">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+body{background:var(--bg)}
+.calc{max-width:880px;margin:0 auto;padding:32px 16px 72px}
+.calc h1{font-family:var(--f-display);font-size:clamp(1.6rem,4.5vw,2.2rem);margin:.4em 0 .3em;line-height:1.2}
+.calc .lede{color:#c3cbd7;line-height:1.6;max-width:62ch}
+.calc h2{font-family:var(--f-display);font-size:1.15rem;margin:1.8em 0 .6em}
+.calc p,.calc li{color:#c3cbd7;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted);min-width:0}
+.fields label.full{grid-column:1/-1}
+.fields input,.fields select{background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r-sm);color:var(--text);font:600 .98rem var(--f-mono);padding:9px 10px;width:100%;min-width:0}
+.fields input:focus,.fields select:focus{outline:2px solid var(--accent);outline-offset:0}
+.seg{display:flex;gap:6px;grid-column:1/-1}
+.seg button{flex:1;padding:9px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--bg2);color:var(--muted);font:600 .92rem var(--f-body);cursor:pointer}
+.seg button[aria-pressed="true"].long{background:var(--green-d);border-color:var(--green);color:var(--green)}
+.seg button[aria-pressed="true"].short{background:var(--red-d);border-color:var(--red);color:var(--red)}
+table.out{width:100%;border-collapse:collapse;font-size:.92rem}
+table.out td{padding:8px 4px;border-bottom:1px solid var(--line)}
+table.out td:last-child{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+table.out tr.big td{font-weight:700;color:var(--text);font-size:1rem}
+.up{color:var(--green)}.down{color:var(--red)}
+.note{font-size:.84rem;color:var(--muted);margin-top:10px;line-height:1.5}
+.warn{background:var(--gold-d);border:1px solid rgba(242,184,75,.4);border-radius:var(--r-sm);padding:10px 12px;font-size:.88rem;color:#f5d593;margin-top:12px}
+.cta{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.cta p{margin:0;max-width:52ch}
+.cta a.btn{text-decoration:none;display:inline-block;padding:11px 16px}
+.back{font-size:.9rem}
+</style>
+</head><body>
+<main class="calc">
+<p class="back"><a href="index.html">← Trade Mastery</a></p>
+<h1>Trade cost calculator</h1>
+<p class="lede">The price on the chart isn't the price you get. You buy at the ask, sell at the bid, and a stop fills at the next available price. Enter a trade to see what it really costs, what you lose if the stop is hit, and how many shares keep that loss inside your risk limit.</p>
+
+<div class="grid">
+  <section class="card" aria-labelledby="in-h">
+    <h2 id="in-h" style="margin-top:0">Your trade</h2>
+    <div class="fields">
+      <div class="seg" role="group" aria-label="Direction">
+        <button type="button" class="long" id="d-long" aria-pressed="true">Long (buy)</button>
+        <button type="button" class="short" id="d-short" aria-pressed="false">Short (sell)</button>
+      </div>
+      <label>Bid<input id="bid" type="number" inputmode="decimal" step="0.01" min="0" value="50.00"></label>
+      <label>Ask<input id="ask" type="number" inputmode="decimal" step="0.01" min="0" value="50.03"></label>
+      <label>Stop price<input id="stop" type="number" inputmode="decimal" step="0.01" min="0" value="49.50"></label>
+      <label>Target (limit)<input id="target" type="number" inputmode="decimal" step="0.01" min="0" value="51.10"></label>
+      <label>Shares<input id="qty" type="number" inputmode="numeric" step="1" min="1" value="100"></label>
+      <label>Expected stop slippage ($/share)<input id="slip" type="number" inputmode="decimal" step="0.01" min="0" value="0.02"></label>
+      <label>Commission per order ($)<input id="fee" type="number" inputmode="decimal" step="0.01" min="0" value="0"></label>
+      <label>Fee per side (%)<input id="pct" type="number" inputmode="decimal" step="0.01" min="0" value="0"></label>
+      <label>Account size ($)<input id="acct" type="number" inputmode="decimal" step="100" min="0" value="10000"></label>
+      <label>Max risk per trade (%)<input id="risk" type="number" inputmode="decimal" step="0.1" min="0" value="1"></label>
+    </div>
+    <p class="note">Stocks at many brokers: commission $0, fee 0%. Crypto exchanges usually charge a % fee per side (for example 0.05–0.1%).</p>
+  </section>
+
+  <section class="card" aria-labelledby="out-h" aria-live="polite">
+    <h2 id="out-h" style="margin-top:0">What it really costs</h2>
+    <table class="out"><tbody id="out"></tbody></table>
+    <div id="warns"></div>
+  </section>
+</div>
+
+<div class="cta">
+  <p><b>Want to see this happen on a practice trade?</b> Trade Mastery's simulator fills you at the bid and ask, shows the slippage on every stop, and grades the decision separately from the profit. Lesson 1 opens without an account.</p>
+  <a class="btn btn-primary" href="app.html?intro=lesson&amp;utm_source=calculator&amp;utm_medium=tool&amp;utm_campaign=trade_cost#lesson-0-1">Try lesson 1 free →</a>
+</div>
+
+<h2>How the numbers are worked out</h2>
+<ul>
+  <li><b>Spread cost:</b> (ask − bid) × shares. A long fills at the ask but is only worth the bid, so every trade starts slightly negative.</li>
+  <li><b>Chart risk:</b> the distance from your fill to the stop price × shares. This is what most people think they're risking.</li>
+  <li><b>Real loss if stopped:</b> a stop becomes a market order, so it fills at the next price. That's your stop price minus the slippage (plus it for a short), plus commissions and % fees on both orders.</li>
+  <li><b>Break-even exit:</b> the price you'd need to close at to cover the spread and all fees.</li>
+  <li><b>Reward-to-risk after costs:</b> the profit at your target (a limit order fills at your price) after fees, divided by the real loss if stopped.</li>
+  <li><b>Position size:</b> the most shares whose real loss if stopped stays within your max risk.</li>
+</ul>
+<p class="note">Estimates for learning only, not financial advice. Real slippage can be much larger in fast markets or when price gaps past your stop overnight. Short selling can also involve borrow fees, which aren't included.</p>
+<p class="note"><a href="index.html">Trade Mastery</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</main>
+<script>
+(function(){
+  var dir = 'long';
+  var $ = function(id){ return document.getElementById(id); };
+  var num = function(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+  var usd = function(v){ var s = Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); return (v < -0.0049 ? '−$' : '$') + s; };
+  var px = function(v){ return '$' + v.toFixed(Math.abs(v) < 1 ? 4 : 2); };
+  function row(label, value, cls, big){ return '<tr' + (big ? ' class="big"' : '') + '><td>' + label + '</td><td' + (cls ? ' class="' + cls + '"' : '') + '>' + value + '</td></tr>'; }
+  function calc(){
+    var bid = num('bid'), ask = num('ask'), stop = num('stop'), target = num('target');
+    var q = Math.max(0, Math.floor(num('qty'))), slip = Math.max(0, num('slip'));
+    var fee = Math.max(0, num('fee')), pct = Math.max(0, num('pct')) / 100;
+    var acct = Math.max(0, num('acct')), risk = Math.max(0, num('risk')) / 100;
+    var out = '', warns = [];
+    if (!(bid > 0 && ask > 0) || ask < bid) {
+      $('out').innerHTML = row('Enter a bid and an ask (the ask is the higher one)', '—');
+      $('warns').innerHTML = ''; return;
+    }
+    var long = dir === 'long';
+    var entry = long ? ask : bid;                       // you pay the ask / receive the bid
+    var stopFill = long ? stop - slip : stop + slip;    // stop fills at the next price
+    var perShareStop = long ? entry - stopFill : stopFill - entry;
+    var perShareFeeStop = pct * (entry + Math.max(stopFill, 0));
+    var spread = (ask - bid) * q;
+    var chartRisk = (long ? entry - stop : stop - entry) * q;
+    var feesStop = 2 * fee + perShareFeeStop * q;
+    var realLoss = perShareStop * q + feesStop;
+    var feesTarget = 2 * fee + pct * (entry + target) * q;
+    var gain = (long ? target - entry : entry - target) * q - feesTarget;
+    // break-even exit price p: long (p - entry)q = 2fee + pct(entry+p)q  ->  p = (entry(1+pct) + 2fee/q) / (1-pct)
+    var be = q > 0 ? (long ? (entry * (1 + pct) + 2 * fee / q) / (1 - pct) : (entry * (1 - pct) - 2 * fee / q) / (1 + pct)) : entry;
+    var badStop = long ? stop >= entry : stop <= entry;
+    var badTarget = long ? target <= entry : target >= entry;
+    out += row('You fill at (' + (long ? 'ask' : 'bid') + ')', px(entry));
+    out += row('Spread cost, paid on entry', usd(-spread), spread > 0 ? 'down' : '');
+    if (badStop) {
+      warns.push('Your stop is on the wrong side of your entry. For a ' + (long ? 'long it must be below the ask.' : 'short it must be above the bid.'));
+    } else {
+      out += row('Chart risk (fill to stop price)', usd(-chartRisk), 'down');
+      out += row('Stop likely fills at', px(stopFill));
+      out += row('Fees if stopped (both orders)', usd(-feesStop), feesStop > 0 ? 'down' : '');
+      out += row('Real loss if stopped', usd(-realLoss), 'down', true);
+      if (chartRisk > 0) out += row('Real loss vs chart risk', '+' + ((realLoss / chartRisk - 1) * 100).toFixed(1) + '%', 'down');
+    }
+    out += row('Break-even exit price', px(be));
+    if (badTarget) {
+      warns.push('Your target is on the wrong side of your entry, so it would lock in a loss.');
+    } else {
+      out += row('Profit at target, after fees', usd(gain), gain >= 0 ? 'up' : 'down');
+      if (!badStop && realLoss > 0) out += row('Reward-to-risk after costs', (gain / realLoss).toFixed(2) + 'R', '', true);
+    }
+    if (!badStop && acct > 0 && risk > 0) {
+      var budget = acct * risk;
+      var perShareAll = perShareStop + perShareFeeStop;
+      var maxQ = perShareAll > 0 ? Math.floor((budget - 2 * fee) / perShareAll) : 0;
+      maxQ = Math.max(0, maxQ);
+      var needCash = long ? maxQ * entry : 0;
+      out += row('Max loss allowed (' + (risk * 100).toFixed(risk * 100 % 1 ? 1 : 0) + '% of account)', usd(budget));
+      out += row('Shares that fit that risk', maxQ.toLocaleString('en-US'), '', true);
+      if (q > maxQ) warns.push('At ' + q.toLocaleString('en-US') + ' shares, the real loss if stopped (' + usd(realLoss).replace('−','') + ') is more than your ' + (risk * 100) + '% limit. ' + maxQ.toLocaleString('en-US') + ' shares fits it.');
+      if (long && needCash > acct) warns.push('Buying ' + maxQ.toLocaleString('en-US') + ' shares needs ' + usd(needCash) + ', more than the account holds. Without margin, the most you can buy is ' + Math.floor(acct / entry).toLocaleString('en-US') + '.');
+    }
+    if (ask - bid > 0 && (ask - bid) / bid > 0.005) warns.push('The spread is wider than 0.5% of the price. Wide spreads are common in small caps, options and thin crypto pairs, and they make quick trades expensive.');
+    $('out').innerHTML = out;
+    $('warns').innerHTML = warns.map(function(w){ return '<div class="warn">' + w + '</div>'; }).join('');
+  }
+  function setDir(d){
+    dir = d;
+    $('d-long').setAttribute('aria-pressed', String(d === 'long'));
+    $('d-short').setAttribute('aria-pressed', String(d === 'short'));
+    // flip the example stop/target around the price so a fresh switch stays valid
+    var bid = num('bid'), ask = num('ask'), stop = num('stop'), target = num('target');
+    var mid = (bid + ask) / 2, flip = function(){ $('stop').value = (2 * mid - stop).toFixed(2); $('target').value = (2 * mid - target).toFixed(2); };
+    if (d === 'short' && stop < bid && target > ask) flip();
+    if (d === 'long' && stop > ask && target < bid) flip();
+    calc();
+  }
+  $('d-long').onclick = function(){ setDir('long'); };
+  $('d-short').onclick = function(){ setDir('short'); };
+  document.querySelectorAll('.fields input').forEach(function(i){ i.addEventListener('input', calc); });
+  calc();
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Trade Cost Calculator","url":"https://trademastery.ca/trade-cost-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"Trade Mastery","url":"https://trademastery.ca/"}}</script>
+</body></html>
