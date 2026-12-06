@@ -590,7 +590,7 @@
   /* Tap-to-confirm page for email links. Verifying only on a tap stops inbox link scanners from using up the link. */
   function verifyScreen() {
     const rec = TM.Auth.pendingVerify.type === 'recovery';
-    document.body.classList.add('logged-out');
+    // (the full-screen card covers the app; no logged-out class, so start() can show the app straight after)
     const box = TM.U.el(`<div class="verify-wrap"><div class="verify-card">
       <div class="verify-ic">${rec ? '🔑' : '✉️'}</div>
       <h1>${rec ? 'Reset your password' : 'One tap to finish'}</h1>
