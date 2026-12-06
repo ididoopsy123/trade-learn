@@ -979,3 +979,49 @@ html { scroll-behavior: smooth; }
   .daybar.big small { display: none; }
   .daybar span { font-size: 0.66rem; }
 }
+
+/* ---------- first-customer journey (guest lesson → sign-up → guided trade → review) ---------- */
+.auth-progress { display: flex; flex-direction: column; gap: 3px; background: var(--green-d); border: 1px solid rgba(22, 199, 132, 0.35); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.86rem; }
+.auth-progress b:first-child { color: var(--green); }
+.auth-links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.guest-done p { max-width: 560px; margin-left: auto; margin-right: auto; }
+.next-up { display: flex; flex-direction: column; gap: 4px; text-align: left; max-width: 520px; margin: 14px auto; padding: 12px 14px; border: 1px solid var(--line2); border-radius: 10px; background: var(--panel2); }
+.next-up b { font: 600 1.05rem var(--f-display); }
+.guided-cta { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 16px auto; max-width: 560px; padding: 14px; border-radius: 12px; border: 1px solid rgba(22, 199, 132, 0.35); background: var(--green-d); }
+.guide { border: 1px solid rgba(77, 141, 255, 0.45); background: linear-gradient(180deg, var(--accent-d), var(--panel)); margin-bottom: 12px; }
+.guide-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.guide-h b { font: 600 1.05rem var(--f-display); flex: 1; min-width: 200px; }
+.guide p { margin: 8px 0 10px; max-width: 760px; }
+.guide-dots { display: flex; gap: 6px; margin-top: 10px; }
+.guide-dots i { width: 22px; height: 4px; border-radius: 4px; background: var(--line2); }
+.guide-dots i.d { background: var(--green); }
+.guide-dots i.on { background: var(--accent); }
+.guide-hl { scroll-margin-top: 76px; outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; box-shadow: 0 0 0 6px var(--accent-d); animation: guidePulse 1.6s ease-in-out infinite; }
+@keyframes guidePulse { 50% { box-shadow: 0 0 0 10px rgba(77, 141, 255, 0.05); } }
+.reduce-motion .guide-hl { animation: none; }
+.first-trade-note { margin: 8px 0 0; }
+.rv-why { margin: 12px 0 4px; padding: 10px 12px; border-radius: 10px; background: var(--panel2); font-size: 0.9rem; }
+.rv-costs { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.rv-costs summary { cursor: pointer; font-weight: 600; }
+.rv-costs table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; }
+.rv-costs td { padding: 5px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+.rv-costs td:first-child { color: var(--muted); width: 38%; font-family: var(--f-body); }
+.rv-costs td.mono { font-family: var(--f-body); }
+.rv-offer { margin-top: 14px; padding: 14px; border-radius: 12px; border: 1px solid rgba(242, 184, 75, 0.4); background: var(--gold-d); }
+.rv-offer p { margin: 6px 0; }
+.rv-offer ul { margin: 6px 0 10px; padding-left: 18px; font-size: 0.88rem; }
+.rv-offer li { margin: 3px 0; }
+.rv-offer-buy { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pro-secure { margin: 8px 0 0; }
+@media (max-width: 700px) {
+  .rv-costs td:first-child { width: 42%; }
+  .guide-h .guide-x { order: -1; }
+}
+.lesson-nav[hidden] { display: none !important; }
+/* phones: keep the guide's instructions on screen while the page scrolls to the highlighted control */
+.guide-sheet { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 60; max-height: 42vh; overflow: auto; margin: 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6); background: var(--panel); }
+.guide-sheet p { font-size: 0.92rem; margin: 6px 0 8px; }
+.guide-sheet .guide-dots { display: none; }
+.has-guide-sheet .view { padding-bottom: 46vh; }
+.has-guide-sheet .coach-fab { bottom: calc(42vh + 18px); }
+.has-guide-sheet #toasts { top: calc(var(--top-h) + 8px); bottom: auto; }

@@ -123,6 +123,8 @@
         mode,
         feeRate: isCrypto ? 0.0005 : 0,
         equity: equity(),
+        quote: TM.quoteOf(ui.sym),
+        meta: opt.guided ? { guided: true } : undefined,
       };
     }
 
@@ -174,7 +176,8 @@
       const d = def();
       $('#tk-size-l').textContent = { risk: 'Risk % of account', qty: isCrypto ? 'Coins' : 'Shares', amount: 'Position value ($)' }[tk.size];
       const lines = [
-        ['Est. entry', U.price(sp.entry)],
+        ['Bid / Ask', `${U.price(sp.quote.bid)} / ${U.price(sp.quote.ask)}`],
+        [tk.type === 'limit' ? 'Limit entry' : `Est. entry (${tk.side === 'long' ? 'ask' : 'bid'})`, U.price(sp.entry)],
         [isCrypto ? 'Coins' : 'Shares', sp.qty ? U.num(sp.qty, qtyDec()) : '—'],
         ['Position value', U.money(c.notional)],
       ];
@@ -375,7 +378,7 @@
         <div class="cards4 small">
           <div><b>Pairs</b><p>BTC/USD = dollars per 1 BTC. You can buy fractions.</p></div>
           <div><b>24/7</b><p>No closing bell — risk never sleeps. Weekends can be volatile.</p></div>
-          <div><b>Funding</b><p>Leveraged longs pay shorts every 8h when funding is positive. (Shown for learning; this simulator does not charge it.)</p></div>
+          <div><b>Funding</b><p>Leveraged longs pay shorts every 8h when funding is positive. This simulator charges it on leveraged crypto positions.</p></div>
           <div><b>Liquidation</b><p>≈ 100% ÷ leverage away. Keep it far beyond your stop.</p></div>
           <div><b>Dominance</b><p>BTC share of the crypto market. Falling = traders chasing alts.</p></div>
           <div><b>Altcoins</b><p>Usually follow BTC with bigger moves both ways.</p></div>
@@ -651,7 +654,7 @@
       if (!p) return;
       if (b.dataset.a === 'close') {
         const q = TM.Live.quote(p.sym);
-        const t = TM.Trading.close(s.account, p, p.side === 'long' ? q.bid : q.ask, 'manual', { t: TM.Live.simT });
+        const t = TM.Trading.close(s.account, p, p.side === 'long' ? q.bid : q.ask, 'manual', { t: TM.Live.simT, quote: TM.quoteOf(p.sym) });
         TM.Store.save();
         renderTabs();
         drawLines();
@@ -724,15 +727,126 @@
     renderStrip();
     renderCryptoLearn();
     renderReal();
-    if (!S().settings.speed) U.toast('The market is paused. Change the speed in Settings.', 'info');
+    const guide = opt.guided ? guided() : null;
+    if (!S().settings.speed && !opt.guided) U.toast('The market is paused. Change the speed in Settings.', 'info');
     return {
       destroy() {
         offTick();
         offTrade();
         offStorm();
+        if (guide) guide.destroy();
         chart.destroy();
       },
     };
+
+    /* -------- guided first trade: walks a beginner through one planned trade in this terminal -------- */
+    function guided() {
+      const box = U.el('<section class="guide card" aria-live="polite"></section>');
+      // phones: a bottom sheet attached to <body> (page containers animate, which breaks position:fixed inside them)
+      const sheet = window.matchMedia('(max-width: 900px)').matches;
+      if (sheet) {
+        box.classList.add('guide-sheet');
+        document.body.appendChild(box);
+        document.body.classList.add('has-guide-sheet');
+      } else el.prepend(box);
+      // a calm, beginner-friendly setup: buy, market order, size by 1% risk
+      tk.side = 'long';
+      tk.type = 'market';
+      tk.size = 'risk';
+      tk.risk = 1;
+      $('#tk-sizev').value = 1;
+      U.$$('#tk-side button', el).forEach((b) => b.classList.toggle('on', b.dataset.v === 'long'));
+      if (!S().settings.speed) S().settings.speed = 1;
+      let k = 0;
+      let done = null;
+      const q = () => TM.Live.quote(ui.sym);
+      const open = () => s.account.positions.find((p) => p.mode === mode && p.meta && p.meta.guided);
+      const STEPS = [
+        { t: 'Your first practice trade', b: () => `You have <b>${U.money(equity())}</b> of simulated money. In a few short steps you'll place one trade the way careful traders do: decide where you're wrong <i>before</i> you buy, size the trade so being wrong costs about 1%, and plan your exit. Then the coach grades your <b>decisions</b>, separately from whether you made money.`, next: 'Start →' },
+        { t: '1 of 6 · Read the quote', b: () => `${def().name} is trading around <b>${U.price(TM.Live.price(ui.sym))}</b>. Buyers pay the <b>ask (${U.price(q().ask)})</b> and sellers get the <b>bid (${U.price(q().bid)})</b>. That small gap is the <b>spread</b>: a real cost, so every trade starts slightly down. Your results will include it.`, hl: '.th-info', next: 'Got it →' },
+        { t: '2 of 6 · Choose a direction', b: () => `We'll <b>buy</b> (go long): you make money if the price rises and lose if it falls. "Buy / Long" is already selected.`, hl: '#tk-side', next: 'Next →' },
+        { t: '3 of 6 · Decide where you are wrong', b: () => `Tap <b>suggest</b> next to Stop-loss. It puts your stop just below the recent low. If price falls that far, your idea was wrong, and the trade closes automatically while the loss is still small.`, hl: '#tk-atr', wait: () => +tk.stop > 0 },
+        {
+          t: '4 of 6 · Size it to risk 1%',
+          b: () => {
+            const sp = spec();
+            const c = TM.Trading.check(s.account, sp, sp.equity).calc;
+            const shares = `${U.num(sp.qty, qtyDec())} shares`;
+            if (tk.capped && c.risk != null)
+              return `Size is set to <b>Risk 1%</b>, but your stop is close to the price, so risking a full 1% would need more money than the account has. The app capped the size at your buying power (${shares}): if the stop is hit you lose about <b>${U.money(c.risk)} (${c.riskPct.toFixed(2)}%)</b>, plus a little spread. Risking less than planned is fine.`;
+            return `Size is set to <b>Risk 1%</b>. The app works out the size (${shares}) so that hitting your stop loses about <b>${c.risk != null ? U.money(c.risk) : U.money(equity() * 0.01)}</b>, plus a little spread. That's how careful traders survive losing streaks: ten losses in a row still leave about 90% of the account.`;
+          },
+          hl: '#tk-sizef',
+          next: 'Next →',
+        },
+        { t: '5 of 6 · Plan your exit', b: () => `Tap <b>2R</b> next to Take-profit. Your target is twice as far away as your stop, so one win pays for two losses.`, hl: '#tk-2r', wait: () => +tk.target > 0 },
+        { t: '6 of 6 · Place the trade', b: () => `Check the trade summary: risk if stopped and reward : risk. Then press the green <b>Buy</b> button. If a ⚠ warning appears, read it; the button changes to "Place anyway".`, hl: '#tk-go', wait: () => !!open() },
+        { t: 'Now let the plan work', b: () => `Your trade is live. The hard part is <b>not touching it</b>: the stop or the target will close it automatically. Speed up the market to see the result sooner. (Moving your stop further away would lower your grade.)`, extra: true, wait: () => !!done },
+      ];
+      function draw() {
+        U.$$('.guide-hl', el).forEach((x) => x.classList.remove('guide-hl'));
+        if (done) {
+          box.innerHTML = `<div class="guide-h"><span class="eyebrow">Guided trade · complete</span><b>✓ Your first trade is graded: ${done.review ? done.review.grade : '—'} for decisions, ${U.smoney(done.pnl)} result</b></div>
+            <p class="muted small">Open the review any time from the History tab. Try another trade on your own: same steps, different stock.</p>
+            <div class="btn-row"><button class="btn btn-ghost btn-sm" data-g="review">See the review again</button><a class="btn btn-primary btn-sm" href="#academy">Back to lessons →</a><a class="btn btn-ghost btn-sm" href="#practice">Keep practising</a></div>`;
+          return;
+        }
+        const st = STEPS[k];
+        box.innerHTML = `<div class="guide-h"><span class="eyebrow">Guided trade</span><b>${st.t}</b><a class="btn btn-ghost btn-sm guide-x" href="#academy">← Lessons</a></div><p>${st.b()}</p>
+          <div class="btn-row">${st.next ? `<button class="btn btn-primary btn-sm" data-g="next">${st.next}</button>` : ''}${st.extra ? `<button class="btn btn-sm" data-g="fast">⏩ Speed up 5×</button><button class="btn btn-ghost btn-sm" data-g="close">Close the trade now</button>` : ''}${st.wait && !st.extra ? '<span class="muted small">Waiting for you…</span>' : ''}</div>
+          <div class="guide-dots">${STEPS.map((_, i) => `<i class="${i < k ? 'd' : i === k ? 'on' : ''}"></i>`).join('')}</div>`;
+        if (st.hl) {
+          const target = $(st.hl);
+          if (target) {
+            target.classList.add('guide-hl');
+            if (window.innerWidth < 900) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+      box.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-g]');
+        if (!b) return;
+        const a = b.dataset.g;
+        if (a === 'next') {
+          k = Math.min(k + 1, STEPS.length - 1);
+          draw();
+        } else if (a === 'fast') {
+          S().settings.speed = 5;
+          TM.Store.save();
+          U.$$('#speed button', document).forEach((x) => x.classList.toggle('on', +x.dataset.v === 5));
+          U.toast('Market speed 5×', 'info');
+        } else if (a === 'close') {
+          const row = el.querySelector('.tab-body tr[data-id] [data-a="close"]');
+          if (row) row.click();
+        } else if (a === 'review' && done) TM.Progress.showReview(done);
+      });
+      const iv = setInterval(() => {
+        const st = STEPS[k];
+        if (!done && st.wait && st.wait()) {
+          k = Math.min(k + 1, STEPS.length - 1);
+          draw();
+        }
+      }, 300);
+      const off = TM.bus.on('trade:recorded', (t) => {
+        if (t && t.meta && t.meta.guided && !done) {
+          done = t;
+          S().guidedDone = true;
+          TM.Store.save();
+          draw();
+        }
+      });
+      draw();
+      return {
+        destroy() {
+          clearInterval(iv);
+          if (sheet) {
+            box.remove();
+            document.body.classList.remove('has-guide-sheet');
+          }
+          off();
+        },
+      };
+    }
   };
 
   TM.Views.practice = (el) => {
@@ -741,6 +855,13 @@
     el.appendChild(host);
     speedCtl(el.querySelector('#speed'));
     return TM.Terminal(host, { mode: 'practice' });
+  };
+  TM.Views.guided = (el) => {
+    el.insertAdjacentHTML('afterbegin', `<div class="page-head slim"><div><h2>Your first practice trade</h2><p class="muted">Simulated stocks and $10,000 of virtual money. Nothing here is real, so mistakes cost nothing.</p></div><div class="speed-ctl" id="speed"></div></div>`);
+    const host = U.el('<div></div>');
+    el.appendChild(host);
+    speedCtl(el.querySelector('#speed'));
+    return TM.Terminal(host, { mode: 'practice', guided: true });
   };
   TM.Views.crypto = (el) => {
     el.insertAdjacentHTML('afterbegin', `<div class="page-head slim"><div><h2>Crypto Trading</h2><p class="muted">Simulated Bitcoin, Ethereum, Solana, XRP and Dogecoin. The market runs 24/7 — with leverage, funding rates and liquidation. Shares your $10,000 virtual account.</p></div><div class="speed-ctl" id="speed"></div></div>`);

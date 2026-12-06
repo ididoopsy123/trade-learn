@@ -141,13 +141,17 @@
       const el = U.el(`<div class="pro-panel">
         <div class="pro-head"><span class="pro-badge">PRO</span><div><h3>${U.esc(reason || 'Unlock everything in ' + C.productName)}</h3><p class="muted small">Free includes Start Here, Levels 1–2, Practice Trading, 2 scenarios, your journal and stats.</p></div></div>
         <ul class="pro-list">${Pro.FEATURES.map((f) => `<li>✓ ${f}</li>`).join('')}</ul>
-        <div class="pro-buy"><div><b class="pro-price">${U.esc(C.price)}</b><span class="muted small">${U.esc(C.priceNote)}</span></div>
-          ${ready ? `<a class="btn btn-primary btn-lg" href="${U.esc(Pro.checkoutLink())}" target="_blank" rel="noopener">Buy Pro →</a>` : '<span class="pill">Pro is coming soon</span>'}</div>
+        <div class="pro-buy"><div><b class="pro-price">${U.esc(C.price)}</b><span class="muted small">${U.esc(C.priceNote)}${C.taxNote ? ' · ' + U.esc(C.taxNote) : ''}</span></div>
+          ${ready ? `<a class="btn btn-primary btn-lg" id="pro-buy-link" href="${U.esc(Pro.checkoutLink())}" target="_blank" rel="noopener">Buy Pro →</a>` : '<span class="pill">Pro is coming soon</span>'}</div>
+        ${ready ? '<p class="tiny muted pro-secure">Secure checkout by Stripe opens in a new tab. Pro switches on automatically when you come back. Closed the tab without paying? Nothing is charged; you can buy any time.</p>' : ''}
         ${TM.Auth && TM.Auth.mode() === 'supabase' ? `<div class="pro-acct"><span class="muted small">Pro is added to <b>${U.esc(TM.Auth.user.email)}</b> automatically after you pay.</span><button class="btn btn-sm" id="pro-refresh">I've paid: refresh my Pro status</button></div>` : ''}
         <form class="pro-key"><label class="fld">${TM.Auth && TM.Auth.mode() === 'supabase' ? 'Have a promo code?' : 'Already bought? Enter your license key or promo code'}<input id="pro-key-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label><button class="btn">Activate</button></form>
         <div class="w-fb pro-fb"></div>
         <p class="tiny muted">${U.esc(C.activationLimitNote)} Questions? ${U.esc(C.supportEmail)} · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
       </div>`);
+      const buyLink = el.querySelector('#pro-buy-link');
+      if (buyLink && window.TMTrack) buyLink.addEventListener('click', () => TMTrack.perSession('checkout_click'));
+      if (window.TMTrack) TMTrack.perSession('pro_view');
       const rf = el.querySelector('#pro-refresh');
       if (rf)
         rf.onclick = async () => {

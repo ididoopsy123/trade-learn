@@ -27,6 +27,12 @@
   TM.mainPrice = (sym) => TM.Live.price(sym);
   TM.mainEquity = () => TM.Trading.equity(S().account, TM.mainPrice);
 
+  const quoteOf = (sym) => {
+    const q = TM.Live.quote(sym);
+    return { bid: q.bid, ask: q.ask, mid: q.last };
+  };
+  TM.quoteOf = quoteOf;
+
   /* ---------------- global market loop ---------------- */
   let lastSample = 0;
   function processMain() {
@@ -50,6 +56,7 @@
           equity: eq,
           ctx: TM.Market.context(TM.Live.series(o.sym, '1m')),
           t: TM.Live.simT,
+          quote: quoteOf(o.sym),
         }));
         filled.forEach((p2) => {
           U.toast(`Limit order filled: ${p2.side.toUpperCase()} ${U.num(p2.qty, p2.qty % 1 ? 4 : 0)} ${p2.sym} @ ${U.price(p2.entry)}`, 'good');
@@ -57,8 +64,15 @@
         });
       }
       if (acct.positions.some((x) => x.sym === d.sym)) {
-        const closed = TM.Trading.process(acct, d.sym, bar, { t: TM.Live.simT });
-        closed.forEach((t) => TM.Progress.afterTrade(t, { silent: true }));
+        const q = quoteOf(d.sym);
+        const closed = TM.Trading.process(acct, d.sym, bar, {
+          t: TM.Live.simT,
+          // a triggered stop is a market order: it fills at the current bid (long) or ask (short), never better than the stop
+          stopFill: (pos) => (pos.side === 'long' ? Math.min(pos.stop, q.bid) : Math.max(pos.stop, q.ask)),
+          quote: null,
+        });
+        // the guided first trade gets the full review (with the Pro offer); other automatic exits just toast
+        closed.forEach((t) => TM.Progress.afterTrade(t, { silent: !(t.meta && t.meta.guided) }));
       }
     });
   }
@@ -404,6 +418,7 @@
     const eq = TM.mainEquity();
     const done = TM.Lessons.list.filter((l) => s.lessons[l.id] && s.lessons[l.id].done).length;
     const rec = TM.Coach.recommend();
+    const firstTradeDue = !s.trades.some((t) => t.mode === 'practice' || t.mode === 'crypto') && !s.account.positions.length;
     const tile = (n) => `<a class="tile" href="#${n.id}"><span class="tile-ic">${n.icon}</span><b>${n.label}${TM.Pro.canView(n.id) ? '' : ' ' + TM.Pro.tag()}</b><span class="muted small">${
       {
         academy: `${done}/${TM.Lessons.list.length} lessons complete`,
@@ -425,7 +440,8 @@
           <div class="eyebrow">${s.name ? 'Welcome back, ' + U.esc(s.name) : 'Your trading academy'}</div>
           <h2>${next ? 'Continue: <span>' + U.esc(next.title) + '</span>' : 'Curriculum complete. Keep sharpening.'}</h2>
           <p class="muted">${next ? `${next.level === 'C' ? 'Crypto track' : next.level === 0 ? 'Start Here' : 'Level ' + next.level} · Lesson ${next.id.replace('-', '.')} · ${next.topics.join(' · ')}` : 'Revisit tests, run scenarios and keep journaling your simulated trades.'}</p>
-          <div class="btn-row">${next ? `<a class="btn btn-primary btn-lg" href="#lesson-${next.id}">▶ ${done ? 'Continue learning' : 'Start with the basics'}</a>` : ''}<a class="btn btn-ghost" href="#practice">Open the trading terminal</a></div>
+          <div class="btn-row">${next ? `<a class="btn btn-primary btn-lg" href="#lesson-${next.id}">▶ ${done ? 'Continue learning' : 'Start with the basics'}</a>` : ''}${firstTradeDue ? '<a class="btn btn-buy" href="#guided">🎯 Your first practice trade (3 min)</a>' : '<a class="btn btn-ghost" href="#practice">Open the trading terminal</a>'}</div>
+          ${firstTradeDue ? '<p class="small muted first-trade-note">New here? After a lesson or two, try one <b>guided practice trade</b>: pick a stop, size it to risk 1%, set a target, and get your decisions graded. Simulated money only.</p>' : ''}
           <div class="path-strip" aria-label="Your learning path">${TM.Lessons.LEVELS.filter((L) => L.id !== 'C')
             .map((L) => {
               const ls = TM.Lessons.ofLevel(L.id);
@@ -484,16 +500,34 @@
     await TM.Auth.pullSave();
     if (user.name && (!S().name || fresh)) S().name = user.name;
     TM.Pro.init();
+    if (window.TMTrack) {
+      TMTrack.uid = user.id;
+      TMTrack.perSession('app_open');
+      TMTrack.once('account_active', null, true); // first time this account is seen signed in (after email confirmation)
+    }
     document.body.classList.toggle('reduce-motion', !!S().settings.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const intro = new URLSearchParams(location.search).get('intro');
-    const completion = localStorage.getItem('tradeMastery.introComplete');
-    const continuing = completion && (intro === 'continue' || !location.hash);
+    const params = new URLSearchParams(location.search);
+    const intro = params.get('intro');
+    const intent = params.get('intent');
+    let completion = null;
+    try {
+      completion = JSON.parse(localStorage.getItem('tradeMastery.introComplete') || 'null');
+    } catch (e) {}
+    // a guest who finished lesson 1 on this device: bring that progress into the account (never over existing progress)
+    const continuing = !!completion && (intro === 'continue' || intro === 'confirmed' || !location.hash || location.hash === '#home');
+    let guestXP = 0;
     if (continuing) {
-      if (!S().lessons['0-1']?.done) S().lessons['0-1'] = JSON.parse(completion);
+      if (!(S().lessons['0-1'] && S().lessons['0-1'].done)) {
+        S().lessons['0-1'] = completion;
+        guestXP = 80 + ((completion.quiz && completion.quiz.r) || 0) * 10;
+      }
       TM.Store.saveNow();
       localStorage.removeItem('tradeMastery.introComplete');
-      history.replaceState(null, '', 'app.html#lesson-0-2');
-    } else if (fresh) location.hash = '#home';
+      history.replaceState(null, '', location.pathname + '#lesson-0-2');
+    } else {
+      if (intro || intent) history.replaceState(null, '', location.pathname + location.hash);
+      if (fresh || intro === 'confirmed') location.hash = '#home';
+    }
     buildShell();
     TM.Coach.init();
     TM.Live.init();
@@ -511,15 +545,55 @@
       route();
     });
     TM.bus.on('xp', updateTop);
-    if (!continuing && !S().onboarded) setTimeout(onboarding, 350);
+    if (guestXP) TM.Progress.addXP(guestXP, 'Lesson 0.1 complete');
+    if (continuing) {
+      S().onboarded = true;
+      U.toast('✓ Account ready and lesson 1 saved. On to lesson 2!', 'good', { ms: 5000 });
+    } else if (intro === 'confirmed') {
+      // email confirmed in a browser that doesn't have the guest progress (e.g. a different device)
+      S().onboarded = true;
+      U.toast("✓ Email confirmed, you're in! Finished lesson 1 in another browser? Jump straight to lesson 2.", 'good', { ms: 9000, action: { label: 'Lesson 2 →', fn: () => (location.hash = '#lesson-0-2') } });
+    } else if (!S().onboarded && TM.Auth.linkType !== 'recovery') setTimeout(onboarding, 350);
+    if (TM.Auth.linkType === 'recovery') setTimeout(newPasswordPrompt, 400);
+    else if (intent === 'pro' && !TM.Pro.has()) setTimeout(() => TM.Pro.upgrade('Get the full academy and every simulator'), 500);
     TM.Progress.checkAchievements();
+  }
+  function newPasswordPrompt() {
+    const body = U.el(`<form class="newpw"><p class="muted">You opened a password-reset link. Choose a new password for <b>${U.esc(TM.Auth.user.email)}</b>.</p>
+      <label class="fld">New password<input type="password" id="np-pw" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"></label>
+      <div class="w-fb np-fb"></div></form>`);
+    U.modal({
+      title: 'Set a new password',
+      body,
+      actions: [
+        { label: 'Later', cls: 'btn-ghost' },
+        {
+          label: 'Save password',
+          cls: 'btn-primary',
+          onClick: () => {
+            const fb = body.querySelector('.np-fb');
+            TM.Auth.updatePassword(body.querySelector('#np-pw').value).then((r) => {
+              if (r.ok) {
+                U.closeTopModal();
+                U.toast('✓ Password updated.', 'good');
+              } else {
+                fb.className = 'w-fb np-fb show fb-bad';
+                fb.textContent = r.msg;
+              }
+            });
+            return false;
+          },
+        },
+      ],
+    });
   }
   async function boot() {
     const user = await TM.Auth.init();
     document.body.classList.remove('booting');
-    if (user) start(user, false);
+    if (user) start(user, !!TM.Auth.linkType);
     else {
-      const intro = new URLSearchParams(location.search).get('intro');
+      const params = new URLSearchParams(location.search);
+      const intro = params.get('intro');
       if (intro === 'lesson' && location.hash === '#lesson-0-1') {
         TM.Store.initPreview();
         document.body.classList.add('intro-preview');
@@ -529,7 +603,14 @@
         back.href = 'index.html';
         back.textContent = '← Home';
         window.addEventListener('hashchange', () => location.reload());
-      } else TM.Login.show((u) => start(u, true), intro === 'continue' ? 'up' : undefined);
+      } else {
+        if (window.TMTrack && intro === 'continue') TMTrack.perSession('signup_view');
+        TM.Login.show((u) => start(u, true), intro === 'continue' ? params.get('tab') === 'in' ? 'in' : 'up' : intro === 'confirmed' || intro === 'reset' ? 'in' : undefined);
+        // confirmed the email in another tab of this browser? pick up that session here too
+        window.addEventListener('storage', (e) => {
+          if (e.key === 'tradeMastery.session' && e.newValue && document.getElementById('auth')) setTimeout(() => location.reload(), 1500);
+        });
+      }
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

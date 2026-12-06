@@ -79,18 +79,43 @@
     const m = (e && e.message) || '';
     if (/invalid login|invalid_grant|credentials/i.test(m)) return 'Wrong email or password.';
     if (/already registered|already exists/i.test(m)) return 'An account with this email already exists. Try signing in instead.';
-    if (/email not confirmed/i.test(m)) return 'Please confirm your email first. Check your inbox for the link.';
+    if (/email not confirmed/i.test(m)) return 'Please confirm your email first: open the link we emailed you. No email? Use "Resend confirmation email" below.';
+    if (/rate limit|security purposes/i.test(m)) return 'Too many attempts in a short time. Please wait a few minutes and try again.';
     if (/password/i.test(m) && /6|short|weak/i.test(m)) return 'Password is too short. Use at least 8 characters.';
     if (/abort|network|failed to fetch/i.test(m)) return 'Could not reach the server. Check your internet connection and try again.';
     return m || 'Something went wrong. Please try again.';
   };
 
+  // where email links (confirm sign-up, reset password) should land: back inside the app, not on the homepage
+  const appUrl = (intro) => location.origin + location.pathname + '?intro=' + intro;
+
   const Auth = (TM.Auth = {
     user: null, // { id, email, name, pro, provider }
     session: null, // supabase tokens
+    linkType: null, // 'signup' | 'recovery' | 'magiclink' when the app was opened from an email link
+    linkError: null, // friendly message when an email link was expired or invalid
     mode: () => (C().supabaseUrl && C().supabaseAnonKey ? 'supabase' : 'local'),
 
+    /* Supabase email links come back as #access_token=...&type=signup (or #error=...). Turn that into a session. */
+    _consumeLink() {
+      const h = location.hash || '';
+      if (!/access_token=|error_description=|error_code=/.test(h)) return;
+      const q = new URLSearchParams(h.slice(1));
+      history.replaceState(null, '', location.pathname + location.search);
+      if (q.get('access_token')) {
+        Auth.linkType = q.get('type') || 'signup';
+        Auth.session = { access_token: q.get('access_token'), refresh_token: q.get('refresh_token'), expires_at: Math.floor(Date.now() / 1000) + (+q.get('expires_in') || 3600) };
+        ls.set(SESSION, Auth.session);
+      } else {
+        const code = q.get('error_code') || '';
+        Auth.linkError = /expired/i.test(code + q.get('error_description'))
+          ? 'That email link has expired. Sign in below, or use "Resend confirmation email" to get a new one.'
+          : 'That email link did not work (it may have been used already). Try signing in below.';
+      }
+    },
+
     async init() {
+      if (Auth.mode() === 'supabase') Auth._consumeLink();
       const sess = ls.get(SESSION);
       if (!sess) return null;
       if (Auth.mode() === 'local') {
@@ -160,8 +185,10 @@
         return Auth.signIn(email, password, true);
       }
       try {
-        const j = await sb('/auth/v1/signup', { method: 'POST', body: { email, password, data: { name } } });
-        if (!j.access_token) return { ok: true, confirm: true, msg: 'Account created! We sent a confirmation link to ' + email + '. Click it, then sign in.' };
+        const j = await sb('/auth/v1/signup?redirect_to=' + encodeURIComponent(appUrl('confirmed')), { method: 'POST', body: { email, password, data: { name } } });
+        // Supabase returns a user without an identity (and sends no email) when the address is already registered
+        if (!j.access_token && j.identities && !j.identities.length) return { ok: false, msg: 'An account with this email already exists. Try signing in instead.' };
+        if (!j.access_token) return { ok: true, confirm: true, email, msg: 'Almost done! We sent a confirmation link to ' + email + '. Open it on this device to go straight to your next lesson. (Check spam if it is not there in a minute.)' };
         Auth._setSession(j);
         await Auth._loadProfile();
         return { ok: true, isNew: true };
@@ -194,8 +221,28 @@
       if (!validEmail(email)) return { ok: false, msg: 'Enter the email address you signed up with.' };
       if (Auth.mode() === 'local') return { ok: false, msg: 'Password reset needs the online account system (not set up yet). In demo mode, create a new account instead.' };
       try {
-        await sb('/auth/v1/recover', { method: 'POST', body: { email } });
+        await sb('/auth/v1/recover?redirect_to=' + encodeURIComponent(appUrl('reset')), { method: 'POST', body: { email } });
         return { ok: true, msg: 'If an account exists for ' + email + ', a reset link is on its way.' };
+      } catch (e) {
+        return { ok: false, msg: friendly(e) };
+      }
+    },
+    async resendConfirmation(email) {
+      email = String(email || '').trim().toLowerCase();
+      if (!validEmail(email)) return { ok: false, msg: 'Enter the email address you signed up with.' };
+      try {
+        await sb('/auth/v1/resend?redirect_to=' + encodeURIComponent(appUrl('confirmed')), { method: 'POST', body: { type: 'signup', email } });
+        return { ok: true, msg: 'Sent! Check your inbox (and spam) for a new confirmation link.' };
+      } catch (e) {
+        if (e.status === 429 || /rate limit|security purposes/i.test(e.message)) return { ok: false, msg: 'Too many emails were sent recently. Please wait a few minutes and try again.' };
+        return { ok: false, msg: friendly(e) };
+      }
+    },
+    async updatePassword(password) {
+      if (String(password).length < 8) return { ok: false, msg: 'Use a password with at least 8 characters.' };
+      try {
+        await sb('/auth/v1/user', { method: 'PUT', token: Auth.session.access_token, body: { password } });
+        return { ok: true };
       } catch (e) {
         return { ok: false, msg: friendly(e) };
       }

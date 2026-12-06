@@ -6,6 +6,8 @@ window.TM_CONFIG = {
   /* ---- Pricing shown on the landing page and upgrade screen ---- */
   price: '$20 CAD',
   priceNote: 'one-time payment · lifetime access · all future updates',
+  // Stripe adds sales tax at checkout (e.g. 13% HST in Ontario: $20 → $22.60). Say so up front so checkout holds no surprise.
+  taxNote: 'plus sales tax where it applies, shown at checkout',
 
   /* ---- Store ----
      provider: 'stripe'  → checkoutUrl is your Stripe Payment Link, e.g. 'https://buy.stripe.com/xxxxxxxx'.
@@ -38,12 +40,17 @@ window.TM_CONFIG = {
     supabaseAnonKey: 'sb_publishable_-ltkOzsgehIUd9ek8k4lEQ_QgqxNaAb', // publishable key from Supabase → Project Settings → API (safe to publish)
   },
 
+  /* ---- Funnel analytics (js/core/track.js) ----
+     First-party, cookie-free step counts saved to the Supabase table public.events (see supabase/schema.sql).
+     Keep this false until the Privacy Policy says you collect them. See docs/FUNNEL.md. */
+  analytics: { enabled: false, table: 'events' },
+
   /* ---- What is free ----
      Everything not listed here needs Pro. */
   free: {
     lessonLevels: [0, 1, 2], // Academy levels that are free
     scenarios: ['A', 'F'], // free market scenarios
     testLevels: [0, 1, 2], // free knowledge tests
-    views: ['home', 'academy', 'practice', 'portfolio', 'challenges', 'achievements', 'journal', 'tests', 'scenarios', 'lesson'],
+    views: ['home', 'academy', 'practice', 'guided', 'portfolio', 'challenges', 'achievements', 'journal', 'tests', 'scenarios', 'lesson'],
   },
 };
