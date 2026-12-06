@@ -1039,6 +1039,14 @@ html { scroll-behavior: smooth; }
 .has-guide-sheet .coach-fab { bottom: calc(42vh + 18px); }
 .has-guide-sheet #toasts { top: calc(var(--top-h) + 8px); bottom: auto; }
 
+/* tap-to-confirm page for email links */
+.verify-wrap { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: var(--bg, #0b0e13); }
+.verify-card { max-width: 420px; width: 100%; text-align: center; background: var(--panel, #121721); border: 1px solid var(--line, #232a36); border-radius: 18px; padding: 32px 24px; }
+.verify-card h1 { font-size: 1.5rem; margin: 8px 0; }
+.verify-card p { color: var(--muted, #9aa4b2); line-height: 1.6; }
+.verify-card .btn { width: 100%; margin-top: 12px; }
+.verify-ic { font-size: 2.4rem; }
+
 </style>
 </head>
 <body class="booting">
@@ -1879,10 +1887,22 @@ TM.Views = TM.Views || {};
     session: null, // supabase tokens
     linkType: null, // 'signup' | 'recovery' | 'magiclink' when the app was opened from an email link
     linkError: null, // friendly message when an email link was expired or invalid
+    pendingVerify: null, // { token_hash, type } from a tap-to-confirm email link, verified on tap
     mode: () => (C().supabaseUrl && C().supabaseAnonKey ? 'supabase' : 'local'),
 
     /* Supabase email links come back as #access_token=...&type=signup (or #error=...). Turn that into a session. */
     _consumeLink() {
+      // New-style links (?th=<token_hash>&tt=email|recovery) are only verified when the person taps a button,
+      // so inbox link scanners that open every link can't use up the one-time token first.
+      const sq = new URLSearchParams(location.search);
+      if (sq.get('th')) {
+        Auth.pendingVerify = { token_hash: sq.get('th'), type: sq.get('tt') === 'recovery' ? 'recovery' : 'email' };
+        sq.delete('th');
+        sq.delete('tt');
+        const rest = sq.toString();
+        history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+        return;
+      }
       const h = location.hash || '';
       if (!/access_token=|error_description=|error_code=/.test(h)) return;
       const q = new URLSearchParams(h.slice(1));
@@ -1896,6 +1916,29 @@ TM.Views = TM.Views || {};
         Auth.linkError = /expired/i.test(code + q.get('error_description'))
           ? 'That email link has expired. Sign in below, or use "Resend confirmation email" to get a new one.'
           : 'That email link did not work (it may have been used already). Try signing in below.';
+        if (Auth.linkError && /expired/.test(Auth.linkError))
+          Auth.linkError = 'That email link was already used or has expired. Some email apps open links automatically, so your email may already be confirmed: try signing in below. Otherwise use "Resend confirmation email".';
+      }
+    },
+
+    /* Called when the person taps "Confirm" on the page a new-style email link opens. Returns the user. */
+    async verifyPending() {
+      const pv = Auth.pendingVerify;
+      if (!pv) return null;
+      try {
+        const j = await sb('/auth/v1/verify', { method: 'POST', body: { type: pv.type, token_hash: pv.token_hash } });
+        Auth.pendingVerify = null;
+        Auth.linkType = pv.type === 'recovery' ? 'recovery' : 'signup';
+        Auth._setSession(j);
+        await Auth._loadProfile();
+        return Auth.user;
+      } catch (e) {
+        Auth.pendingVerify = null;
+        Auth.linkError =
+          pv.type === 'recovery'
+            ? 'That reset link was already used or has expired. Use "Forgot password?" below to get a new one.'
+            : 'That confirmation link was already used or has expired. If you already confirmed, just sign in below. Otherwise use "Resend confirmation email".';
+        return null;
       }
     },
 
@@ -6443,6 +6486,8 @@ TM.Glossary = [
       try {
         guestDone = JSON.parse(localStorage.getItem('tradeMastery.introComplete') || 'null');
       } catch (e) {}
+      const introQ = new URLSearchParams(location.search).get('intro');
+      const returning = introQ === 'confirmed' || !!TM.Auth.linkError || startTab === 'in';
       const root = U.el(`<div class="auth" id="auth">
         <canvas class="auth-bg" aria-hidden="true"></canvas>
         <section class="auth-brand">
@@ -6457,7 +6502,7 @@ TM.Glossary = [
         </section>
         <section class="auth-card" aria-label="Sign in">
           ${proIntent && !guestDone ? `<div class="auth-progress"><b>Getting Pro</b><span>Sign in, or create a free account first. Pro is linked to your account, so it works on all your devices. Checkout opens right after.</span></div>` : ''}
-          ${guestDone ? `<div class="auth-progress"><b>✓ Lesson 1 complete${guestDone.quiz && guestDone.quiz.t ? ` · ${guestDone.quiz.r}/${guestDone.quiz.t} quiz` : ''}</b><span>Create your free account to save it and start <b>Lesson 2: What Is a Price Chart?</b> No card needed.</span></div>` : ''}
+          ${guestDone ? `<div class="auth-progress"><b>✓ Lesson 1 complete${guestDone.quiz && guestDone.quiz.t ? ` · ${guestDone.quiz.r}/${guestDone.quiz.t} quiz` : ''}</b><span>${returning ? 'Sign in to save it' : 'Create your free account to save it'} and start <b>Lesson 2: What Is a Price Chart?</b>${returning ? '' : ' No card needed.'}</span></div>` : ''}
           <div class="auth-tabs" role="tablist"><button role="tab" data-t="in" class="on">Sign in</button><button role="tab" data-t="up">Create account</button><i class="auth-ind"></i></div>
           <form class="auth-form" data-f="in" novalidate>
             <h2>Welcome back</h2><p class="muted small">Sign in to continue where you left off.</p>
@@ -11649,10 +11694,37 @@ TM.Glossary = [
       ],
     });
   }
+  /* Tap-to-confirm page for email links. Verifying only on a tap stops inbox link scanners from using up the link. */
+  function verifyScreen() {
+    const rec = TM.Auth.pendingVerify.type === 'recovery';
+    // (the full-screen card covers the app; no logged-out class, so start() can show the app straight after)
+    const box = TM.U.el(`<div class="verify-wrap"><div class="verify-card">
+      <div class="verify-ic">${rec ? '🔑' : '✉️'}</div>
+      <h1>${rec ? 'Reset your password' : 'One tap to finish'}</h1>
+      <p>${rec ? 'Tap below to continue, then choose a new password.' : 'Tap below to confirm your email. You’ll go straight to your next lesson.'}</p>
+      <button class="btn btn-primary btn-lg" id="verify-go">${rec ? 'Continue to new password →' : 'Confirm my email →'}</button>
+      <p class="verify-msg tiny muted" role="status"></p>
+    </div></div>`);
+    document.body.appendChild(box);
+    const go = box.querySelector('#verify-go');
+    go.addEventListener('click', async () => {
+      go.disabled = true;
+      go.textContent = 'Confirming…';
+      const u = await TM.Auth.verifyPending();
+      box.remove();
+      if (u) start(u, true);
+      else {
+        const intro = new URLSearchParams(location.search).get('intro');
+        TM.Login.show((x) => start(x, true), intro === 'reset' || intro === 'confirmed' ? 'in' : undefined);
+      }
+    });
+  }
+
   async function boot() {
     const user = await TM.Auth.init();
     document.body.classList.remove('booting');
     if (user) start(user, !!TM.Auth.linkType);
+    else if (TM.Auth.pendingVerify) verifyScreen();
     else {
       const params = new URLSearchParams(location.search);
       const intro = params.get('intro');
