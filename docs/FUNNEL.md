@@ -40,7 +40,7 @@ It also records:
 - the page path;
 - an `is_test` flag.
 
-It never records emails, names, passwords, tokens, IP addresses or full URLs.
+It never records emails, names, passwords, tokens or full URLs, and it doesn't store IP addresses itself. Supabase's own infrastructure logs may see them, as with any web request.
 
 ## Marking your own visits as tests
 
@@ -57,13 +57,20 @@ can't show referrers, so this tag is the only way to tell which post sent someon
 1. Replace the "Analytics and cookies" section of `privacy.html` with:
 
    > **Analytics and cookies**
-   > We don't use cookies, advertising trackers or third-party analytics. To learn where people get
-   > stuck, the App records anonymous usage steps, for example "opened lesson 1" or "finished the
-   > first practice trade". Each step is stored with a random ID kept in your browser, your device
-   > type (phone, tablet or desktop) and the website or campaign that referred you. If you're signed
-   > in, the step is linked to your account so we can count it once. We don't record your email,
-   > name, IP address or what you type. This data is stored with Supabase and is used only to improve
-   > the App. To delete it, email support@trademastery.ca.
+   > We don't use cookies, advertising trackers or third-party analytics tools. To learn where people
+   > get stuck, the App records usage steps, such as "opened lesson 1", "created an account" or
+   > "finished the first practice trade". Each step is saved with:
+   > - the time and the page (for example `/app`), without the rest of the address;
+   > - a random ID kept in your browser's storage, and a random ID for the current visit;
+   > - your device type (phone, tablet or desktop);
+   > - the website or campaign that first sent you here (for example "reddit"), if any;
+   > - small details of the step, such as a quiz score, a practice-trade grade or which button you chose;
+   > - your account ID if you're signed in, so a step is counted once per account.
+   >
+   > We don't save your name, email, password or anything you type with these steps. Like any website,
+   > our hosting providers may log IP addresses for security (see "Service providers"). The steps are
+   > stored with Supabase, used only to improve the App, never sold or shared for advertising, and
+   > deleted after 13 months. To have yours deleted, email support@trademastery.ca.
 
    Then update "Last updated".
 2. In `js/config.js`, set `analytics: { enabled: true, table: 'events' }`.
@@ -73,6 +80,11 @@ can't show referrers, so this tag is the only way to tell which post sent someon
 
 The table, its row-level security and its grants are already live in Supabase (`supabase/schema.sql`,
 section 5), so nothing else needs setting up.
+
+## Retention (if you approve the 13-month promise)
+
+Delete old rows once a month in the SQL editor:
+`delete from public.events where at < now() - interval '13 months';`
 
 ## Reading the numbers
 
