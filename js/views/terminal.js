@@ -182,7 +182,7 @@
         ['Position value', U.money(c.notional)],
       ];
       if (isCrypto) lines.push(['Margin used', U.money(c.margin)], ['Fee (0.05%)', U.money(c.fee)]);
-      lines.push(['Risk if stopped', c.risk != null ? `<span class="${c.riskPct > 2 ? 'down' : ''}">${U.money(c.risk)} (${c.riskPct.toFixed(2)}%)</span>` : '<span class="down">undefined</span>']);
+      lines.push(['Risk if stopped', c.risk != null ? `<span class="${c.riskPct > 2 ? 'down' : ''}">${U.money(c.risk)} (${c.riskPct.toFixed(2)}%)</span>` : '<span class="down">no stop set</span>']);
       lines.push(['Reward : Risk', c.rr != null ? `<span class="${c.rr >= 2 ? 'up' : c.rr < 1 ? 'down' : ''}">${c.rr.toFixed(2)} : 1</span>` : '—']);
       if (isCrypto && c.liq) lines.push(['Liquidation', `<span class="down">${U.price(c.liq)}</span>`]);
       $('.tk-sum').innerHTML = lines.map(([k, v]) => `<div class="kv"><span>${k}</span><b class="mono">${v}</b></div>`).join('');
@@ -781,7 +781,7 @@
         },
         { t: '5 of 6 · Plan your exit', b: () => `Tap <b>2R</b> next to Take-profit. Your target is twice as far away as your stop, so one win pays for two losses.`, hl: '#tk-2r', wait: () => +tk.target > 0 },
         { t: '6 of 6 · Place the trade', b: () => `Check the trade summary: risk if stopped and reward : risk. Then press the green <b>Buy</b> button. If a ⚠ warning appears, read it; the button changes to "Place anyway".`, hl: '#tk-go', wait: () => !!open() },
-        { t: 'Now let the plan work', b: () => `Your trade is live. The hard part is <b>not touching it</b>: the stop or the target will close it automatically. Speed up the market to see the result sooner. (Moving your stop further away would lower your grade.)`, extra: true, wait: () => !!done },
+        { t: 'Now let the plan work', b: () => `Your trade is live. The hard part is <b>not touching it</b>: the stop or the target will close it automatically. Speed up the market to see the result sooner. (Moving your stop further away would lower your grade.)`, extra: true, hl: '.term-chart', wait: () => !!done },
       ];
       function draw() {
         U.$$('.guide-hl', el).forEach((x) => x.classList.remove('guide-hl'));
