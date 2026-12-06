@@ -312,13 +312,15 @@
     },
     _timer: null,
     queueSync() {
-      if (Auth.mode() !== 'supabase' || !Auth.user) return;
-      clearTimeout(Auth._timer);
+      // throttle, not debounce: the app saves every few seconds while the market ticks, so a debounce
+      // never fired. Push at most 20 s after the first unsynced change.
+      if (Auth.mode() !== 'supabase' || !Auth.user || Auth._timer) return;
       Auth._timer = setTimeout(() => Auth.pushNow(), 20000);
     },
     async pushNow() {
       if (Auth.mode() !== 'supabase' || !Auth.user || !TM.Store.s) return;
       clearTimeout(Auth._timer);
+      Auth._timer = null;
       try {
         if (Date.now() / 1000 > Auth.session.expires_at - 60) await Auth._refresh();
         await sb('/rest/v1/saves', { method: 'POST', token: Auth.session.access_token, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { user_id: Auth.user.id, data: TM.Store.s, updated_at: new Date().toISOString() } });
@@ -328,5 +330,7 @@
     },
   });
   window.addEventListener('pagehide', () => Auth.user && Auth.mode() === 'supabase' && Auth.pushNow());
+  // phones often never fire pagehide when an app is swiped away; switching away from the tab is the last reliable moment
+  document.addEventListener('visibilitychange', () => document.hidden && Auth.user && Auth.mode() === 'supabase' && Auth.pushNow());
   window.addEventListener('focus', U.debounce(() => Auth.user && Auth.refreshPro(), 1500));
 })();

@@ -1,23 +1,26 @@
 -- TRADE MASTERY: owner metrics. Paste into Supabase -> SQL Editor -> Run.
 -- Uses only data the app already stores (accounts, Pro status, synced progress). Counts only, no personal details.
+-- SALES: Stripe is the source of truth (Dashboard -> Payments). Pro below includes accounts given Pro by hand
+-- and one setup-test order, so it is NOT a sales count. Test sign-ups use a "+tmtest" email alias and are excluded.
 
 -- 1) Funnel: sign-ups -> started learning -> finished Start Here -> Pro
 select
-  (select count(*) from auth.users)                                                   as signups,
-  (select count(*) from auth.users where email_confirmed_at is not null)              as confirmed,
+  (select count(*) from auth.users where email not like '%+tmtest%')                  as signups,
+  (select count(*) from auth.users where email_confirmed_at is not null and email not like '%+tmtest%') as confirmed,
   (select count(*) from public.saves s where exists (
      select 1 from jsonb_each(s.data->'lessons') l where (l.value->>'done')::boolean)) as completed_1_lesson,
   (select count(*) from public.saves s where (
      select count(*) from jsonb_each(s.data->'lessons') l
      where l.key like '0-%' and (l.value->>'done')::boolean) >= 5)                    as finished_start_here,
   (select count(*) from public.saves s where jsonb_array_length(coalesce(s.data->'trades','[]'::jsonb)) > 0) as made_a_trade,
-  (select count(*) from public.profiles where is_pro)                                 as pro_buyers;
+  (select count(*) from public.profiles where is_pro)                                 as pro_accounts_incl_granted;
 
 -- 2) Sign-ups and Pro purchases per week
 select date_trunc('week', u.created_at)::date as week,
        count(*) as signups,
-       count(*) filter (where p.is_pro) as became_pro
+       count(*) filter (where p.is_pro) as pro_incl_granted
 from auth.users u left join public.profiles p on p.id = u.id
+where u.email not like '%+tmtest%'
 group by 1 order by 1 desc;
 
 -- 3) Who is coming back: accounts whose progress synced in the last 7 days
@@ -26,7 +29,7 @@ select count(*) as active_last_7_days from public.saves where updated_at > now()
 -- 4) DROP-OFF BY SOURCE AND DEVICE (needs analytics.enabled = true in js/config.js).
 --    Each column counts distinct visitors (or accounts) who reached that step in the last 7 days.
 --    Test traffic (?tm_test=1 browsers, localhost) is excluded. Add your own account ids to `me` to hide them too.
-with me(uid) as (values ('00000000-0000-0000-0000-000000000000'::uuid)),
+with me(uid) as (values ('00000000-0000-0000-0000-000000000000'::uuid), ('0987ba5b-49a5-4b92-8232-e193ec04b3de'::uuid) /* QA test account */),
 e as (
   select *, coalesce(src, '(direct / unknown)') as source
   from public.events
