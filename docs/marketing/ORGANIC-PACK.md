@@ -173,6 +173,11 @@ Before each post:
 
 (Answer D needs no link. Pure help builds the account's credibility.)
 
+**Free calculator link (lowest-friction link to share, no sign-up):**
+`https://trademastery.ca/trade-cost-calculator?utm_source=reddit&utm_medium=social&utm_campaign=r_SUBNAME_calc`
+Fits answers B and D: "here's a free calculator that shows how much the spread and stop slippage add to your loss
+(disclosure: I made it)". The calculator page itself links to lesson 1 with its own tag (`utm_source=calculator`).
+
 ### Link naming
 
 Replace `SUBNAME` with the subreddit, e.g. `utm_campaign=r_Daytrading_practice`. One link per thread.
