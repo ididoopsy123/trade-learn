@@ -6578,6 +6578,35 @@ TM.Glossary = [
           onDone(TM.Auth.user, !!res.isNew);
         }, 380);
       };
+      /* After sign-up, keep this tab ready: as soon as the email is confirmed (on any device, even if an
+         inbox scanner used up the link), sign in here automatically and continue. The password stays in
+         memory only. Checks when the person comes back to the tab, and every 25 s for 15 minutes. */
+      const waitForConfirm = (email, pw) => {
+        const until = Date.now() + 15 * 60 * 1000;
+        let busyTry = false;
+        let timer = null;
+        const stop = () => {
+          clearInterval(timer);
+          document.removeEventListener('visibilitychange', onVis);
+          window.removeEventListener('focus', attempt);
+        };
+        const attempt = async () => {
+          if (busyTry || document.hidden) return;
+          if (!document.body.contains(root) || Date.now() > until) return stop();
+          busyTry = true;
+          const r = await TM.Auth.signIn(email, pw);
+          busyTry = false;
+          if (r.ok && document.body.contains(root)) {
+            stop();
+            say('Email confirmed. Taking you to your next lesson…', 'good');
+            finish(r);
+          }
+        };
+        const onVis = () => !document.hidden && attempt();
+        document.addEventListener('visibilitychange', onVis);
+        window.addEventListener('focus', attempt);
+        timer = setInterval(attempt, 25000);
+      };
       $('.auth-form[data-f="in"]').onsubmit = async (e) => {
         e.preventDefault();
         const f = e.target;
@@ -6600,6 +6629,7 @@ TM.Glossary = [
           $('#in-email').value = $('#up-email').value;
           say(r.msg, 'good');
           root.classList.add('auth-sent');
+          waitForConfirm($('#up-email').value, $('#up-pw').value);
         } else if (r.ok) finish(r);
         else say(r.msg);
       };
