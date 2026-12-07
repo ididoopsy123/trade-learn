@@ -185,7 +185,7 @@
   // buying happens inside the app (signed in), so the purchase is linked to the right account
   if (C.checkoutUrl && (C.provider === 'stripe' || C.provider === 'lemonsqueezy')) { buy.textContent = 'Get Pro'; buy.href = 'app.html?intent=pro'; }
   else { buy.textContent = 'Pro — coming soon'; buy.href = 'app.html'; }
-  // funnel steps (inactive unless analytics is switched on in js/config.js)
+  // funnel steps (on when analytics is enabled in js/config.js; see privacy.html)
   if (window.TMTrack) {
     TMTrack.perSession('landing_view');
     document.querySelectorAll('[data-cta]').forEach(function (a) { a.addEventListener('click', function () { TMTrack.send('start_click', { where: a.getAttribute('data-cta') }); }); });
