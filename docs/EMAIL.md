@@ -1,5 +1,11 @@
 # Branded account emails (confirmation and password reset)
 
+**Status (Dec 7, 2026): live.** Resend verified trademastery.ca. Supabase sends from
+"Trade Mastery <hello@trademastery.ca>" through Resend SMTP, using the tap-to-confirm templates, with a limit of 30 emails an hour.
+Live phone test passed: the email landed in Gmail's inbox, it stayed unconfirmed until the button was tapped, then lesson 2 opened
+with lesson 1 complete and saved to the account. The support@ inbox (Cloudflare Email Routing on the root domain) is unchanged.
+Left for you: delete the `claude-setup-full` key (and the first sending-only key, if you made one) in Resend → API Keys. Keep `supabase-smtp`.
+
 ## Why this matters
 
 Right now Supabase's built-in mailer sends account emails:
@@ -13,25 +19,31 @@ Right now Supabase's built-in mailer sends account emails:
 The app already works around scanners: the sign-up tab signs itself in once the email is confirmed anywhere.
 A custom sender still fixes the cap, the branding and the link format.
 
-## Recommended: Resend free plan (no card)
+## Setup: Resend free plan (no card)
 
-Resend's free plan covers 3,000 emails a month, up to 100 a day. Your part takes about 10 minutes:
+Resend's free plan covers 3,000 emails a month (100 a day). Its records go on `send.trademastery.ca` and
+`resend._domainkey`, so the existing support@ mailbox (MX on the root domain) is untouched.
 
-1. Create an account at https://resend.com, using support@trademastery.ca.
-2. Go to **Domains → Add domain** and enter `trademastery.ca` (region: North America).
-   Resend shows 3–4 DNS records: an MX and a TXT record on `send.trademastery.ca`, a DKIM TXT record on
-   `resend._domainkey`, and optionally DMARC.
-3. In Cloudflare go to **trademastery.ca → DNS → Add record** and copy each one exactly. Set every record to **DNS only**
-   (grey cloud). These records live on a `send.` subdomain, so they don't touch the existing support@ mailbox.
-4. Back in Resend, click **Verify**. It usually passes within minutes.
-5. In Resend, go to **API Keys → Create** with permission **Sending access**, limited to `trademastery.ca`.
-6. In Supabase go to **Authentication → Emails → SMTP Settings → Enable custom SMTP** and enter:
-   - Host `smtp.resend.com`, port `465`, username `resend`, password = the API key from step 5
-   - Sender email `hello@trademastery.ca`, sender name `Trade Mastery`
-7. In Supabase go to **Authentication → Rate limits** and raise "emails per hour" to 30.
+**Your part (needs your login):**
 
-Then tell Claude "SMTP is on". Claude will switch both templates to the branded tap-to-confirm versions
-(already written: `tools/email-templates.json`) and run one live test.
+1. Sign up at https://resend.com with support@trademastery.ca.
+2. **API Keys → Create API key**: name `claude-setup`, permission **Full access**. Paste it into the secure
+   "Resend API key" form Claude opens (never into chat).
+3. When Claude sends the DNS records: Cloudflare → trademastery.ca → **DNS → Records → Add record**, one
+   per record, each set to **DNS only** (grey cloud). If Resend's domain page offers to configure Cloudflare
+   automatically, that does the same thing.
+
+**Claude's part** (`tools/setup_email.py`, which never prints a key):
+
+- `domain`: adds trademastery.ca to Resend and prints the exact DNS records;
+- `verify`: checks them;
+- `smtp`: creates a sending-only key limited to trademastery.ca and switches Supabase to Resend SMTP
+  (sender `hello@trademastery.ca`, name "Trade Mastery");
+- `templates`: installs the branded tap-to-confirm templates (`tools/email-templates.json`) and raises the
+  limit from 2 to 30 emails an hour;
+- then one live test on a phone.
+
+Afterwards, delete the `claude-setup` key in Resend (the sending-only `supabase-smtp` key stays).
 
 ## Keep marketing email separate
 
