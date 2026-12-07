@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Did My Stop Loss Fill at a Worse Price? Stop Slippage Explained — Trade Mastery</title>
+<meta name="description" content="Your stop was at one price but filled lower? Here's why: a stop becomes a market order, fills at the next available bid, and can gap past your level. Worked example, stop-limit trade-offs and how to size for it.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="canonical" href="https://trademastery.ca/stop-loss-slippage">
+<link rel="icon" type="image/png" href="assets/icons/favicon-48.png">
+<meta property="og:title" content="Why did my stop loss fill at a worse price?">
+<meta property="og:description" content="Stop slippage explained with a worked example, plus how to size a trade so it doesn't hurt.">
+<meta property="og:url" content="https://trademastery.ca/stop-loss-slippage">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+body{background:var(--bg)}
+.guide{max-width:760px;margin:0 auto;padding:32px 16px 72px}
+.guide h1{font-family:var(--f-display);font-size:clamp(1.6rem,4.5vw,2.2rem);line-height:1.2;margin:.4em 0 .4em}
+.guide h2{font-family:var(--f-display);font-size:1.2rem;margin:1.9em 0 .5em}
+.guide p,.guide li{color:#c3cbd7;line-height:1.75}
+.guide .lede{font-size:1.05rem}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:18px 0}
+.box table{width:100%;border-collapse:collapse;font-size:.95rem}
+.box td{padding:7px 4px;border-bottom:1px solid var(--line);color:#c3cbd7}
+.box td:last-child{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+.box tr:last-child td{border-bottom:0;font-weight:700;color:var(--text)}
+.down{color:var(--red)!important}
+.cta{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.cta p{margin:0;max-width:52ch}
+.cta a.btn{text-decoration:none;display:inline-block;padding:11px 16px}
+.note{font-size:.86rem;color:var(--muted)}
+</style>
+</head><body>
+<main class="guide">
+<p class="note"><a href="index.html">← Trade Mastery</a> · Beginner guide</p>
+<h1>Why did my stop loss fill at a worse price?</h1>
+<p class="lede">You set a stop at $212.24, the price touched it, and the sell filled at $212.22. Or in a bad case, much lower. Nothing went wrong: that's how a standard stop order works. Here's what happens and how to plan for it.</p>
+
+<h2>A stop is a trigger, not a guaranteed price</h2>
+<p>A regular stop (a "stop-market" order) waits until the price reaches your stop level. At that moment it becomes a <b>market order</b>, which sells at the best price available right then: the current <a href="bid-ask-spread.html">bid</a>.</p>
+<p>If the price is falling, the best bid may already be a little below your stop by the time your order reaches the market. The difference between your stop price and the actual fill is called <b>slippage</b>.</p>
+<div class="box">
+<table><tbody>
+<tr><td>Bought 48 shares at the ask</td><td>$213.18</td></tr>
+<tr><td>Stop price</td><td>$212.24</td></tr>
+<tr><td>Planned loss (to the stop price)</td><td class="down">−$45.12</td></tr>
+<tr><td>Actual fill: next available bid</td><td>$212.22</td></tr>
+<tr><td>Slippage: $0.02 × 48 shares</td><td class="down">−$0.96</td></tr>
+<tr><td>Actual loss</td><td class="down">−$46.08</td></tr>
+</tbody></table>
+</div>
+<p>A couple of cents is normal for a liquid stock in calm conditions. It gets bigger when:</p>
+<ul>
+  <li><b>The market moves fast</b>, for example on news. Bids disappear and the next one can be well below your stop.</li>
+  <li><b>The price gaps</b>. If a stock closes at $50 and opens at $45, a stop at $48 fills near $45, not $48, because there was never any trading at $48.</li>
+  <li><b>The stock or coin is thinly traded</b>, with few bids close to the price.</li>
+</ul>
+
+<h2>Can I avoid slippage with a stop-limit order?</h2>
+<p>A stop-limit order also triggers at your stop price, but it becomes a <b>limit</b> order instead of a market order, so it only sells at your limit price or better. That removes slippage below your limit, but it creates a different risk: <b>if the price falls straight through your limit, the order doesn't fill at all</b>, and you're still holding a position that keeps falling.</p>
+<p>For most beginners, the safer fix isn't the order type. It's position size.</p>
+
+<h2>The real fix: size the trade so slippage doesn't matter</h2>
+<ol>
+  <li>Decide the most you're willing to lose on this trade, for example 1% of your account.</li>
+  <li>Measure the distance from your entry fill to the <b>likely stop fill</b>, not just the stop price. Add a little for slippage, and include fees.</li>
+  <li>Divide: <b>max loss ÷ real loss per share = shares to buy</b>.</li>
+</ol>
+<p>Done this way, normal slippage is already inside your plan, and an unexpected extra cent or two costs exactly that per share. It doesn't turn a planned small loss into a big one. (A large gap is different, which is why keeping each trade's risk small matters.)</p>
+<p>The free <a href="trade-cost-calculator.html">trade cost calculator</a> does this for you: enter the bid, ask, stop and expected slippage and it shows the real loss if stopped and how many shares fit your risk limit.</p>
+
+<div class="cta">
+  <p><b>Practise this with simulated money.</b> In Trade Mastery's simulator, stops fill at the next available price, just like real markets, and every closed trade shows the slippage and a grade for the decision. Lesson 1 opens without an account.</p>
+  <a class="btn btn-primary" href="app.html?intro=lesson&amp;utm_source=guide&amp;utm_medium=seo&amp;utm_campaign=stop_slippage#lesson-0-1">Try lesson 1 free →</a>
+</div>
+
+<p class="note" style="margin-top:28px">Educational only, not financial advice. Order types and how they fill can differ between brokers and exchanges, so check your broker's documentation. Related: <a href="bid-ask-spread.html">What is the bid-ask spread?</a> · <a href="trade-cost-calculator.html">Trade cost calculator</a></p>
+<p class="note"><a href="index.html">Trade Mastery</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why did my stop loss fill at a worse price?","datePublished":"2026-12-07","author":{"@type":"Organization","name":"Trade Mastery"},"publisher":{"@type":"Organization","name":"Trade Mastery","url":"https://trademastery.ca/"},"mainEntityOfPage":"https://trademastery.ca/stop-loss-slippage"}</script>
+<script src="js/config.js"></script>
+<script src="js/core/track.js"></script>
+<script>window.TMTrack && TMTrack.perSession("page_view_" + location.pathname.replace(/\W+/g, "_").replace(/_html$/, "").slice(0, 28));</script>
+</body></html>

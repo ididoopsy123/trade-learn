@@ -91,6 +91,7 @@ table.out tr.big td{font-weight:700;color:var(--text);font-size:1rem}
   <li><b>Position size:</b> the most shares whose real loss if stopped stays within your max risk.</li>
 </ul>
 <p class="note">Estimates for learning only, not financial advice. Real slippage can be much larger in fast markets or when price gaps past your stop overnight. Short selling can also involve borrow fees, which aren't included.</p>
+<p class="note">Guides: <a href="bid-ask-spread.html">What is the bid-ask spread?</a> · <a href="stop-loss-slippage.html">Why did my stop loss fill at a worse price?</a></p>
 <p class="note"><a href="index.html">Trade Mastery</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
 </main>
 <script>
@@ -177,4 +178,7 @@ table.out tr.big td{font-weight:700;color:var(--text);font-size:1rem}
 })();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Trade Cost Calculator","url":"https://trademastery.ca/trade-cost-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"Trade Mastery","url":"https://trademastery.ca/"}}</script>
+<script src="js/config.js"></script>
+<script src="js/core/track.js"></script>
+<script>window.TMTrack && TMTrack.perSession("page_view_" + location.pathname.replace(/\W+/g, "_").replace(/_html$/, "").slice(0, 28));</script>
 </body></html>
