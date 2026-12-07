@@ -72,6 +72,9 @@ can't show referrers, so this tag is the only way to tell which post sent someon
    > stored with Supabase, used only to improve the App, never sold or shared for advertising, and
    > deleted after 13 months. To have yours deleted, email support@trademastery.ca.
 
+   Also add this line under "Service providers" (account emails have gone through Resend since Dec 7, 2026):
+   > - **Resend**: sends account emails (sign-up confirmation and password reset).
+
    Then update "Last updated".
 2. In `js/config.js`, set `analytics: { enabled: true, table: 'events' }`.
 3. Bump `VERSION` in `sw.js`, run `node tools/build.js`, then commit and deploy.

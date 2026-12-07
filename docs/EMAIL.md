@@ -1,5 +1,11 @@
 # Branded account emails (confirmation and password reset)
 
+**Status (Dec 7, 2026): live.** Resend verified trademastery.ca. Supabase sends from
+"Trade Mastery <hello@trademastery.ca>" through Resend SMTP, using the tap-to-confirm templates, with a limit of 30 emails an hour.
+Live phone test passed: the email landed in Gmail's inbox, it stayed unconfirmed until the button was tapped, then lesson 2 opened
+with lesson 1 complete and saved to the account. The support@ inbox (Cloudflare Email Routing on the root domain) is unchanged.
+Left for you: delete the `claude-setup-full` key (and the first sending-only key, if you made one) in Resend → API Keys. Keep `supabase-smtp`.
+
 ## Why this matters
 
 Right now Supabase's built-in mailer sends account emails:

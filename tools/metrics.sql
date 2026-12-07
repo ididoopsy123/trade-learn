@@ -29,7 +29,7 @@ select count(*) as active_last_7_days from public.saves where updated_at > now()
 -- 4) DROP-OFF BY SOURCE AND DEVICE (needs analytics.enabled = true in js/config.js).
 --    Each column counts distinct visitors (or accounts) who reached that step in the last 7 days.
 --    Test traffic (?tm_test=1 browsers, localhost) is excluded. Add your own account ids to `me` to hide them too.
-with me(uid) as (values ('00000000-0000-0000-0000-000000000000'::uuid), ('0987ba5b-49a5-4b92-8232-e193ec04b3de'::uuid) /* QA test account */),
+with me(uid) as (values ('00000000-0000-0000-0000-000000000000'::uuid), ('0987ba5b-49a5-4b92-8232-e193ec04b3de'::uuid), ('8e3e19e3-c9a4-4bfe-8313-aad73bfbfe7a'::uuid) /* QA test accounts */),
 e as (
   select *, coalesce(src, '(direct / unknown)') as source
   from public.events
