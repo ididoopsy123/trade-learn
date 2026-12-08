@@ -1,0 +1,1 @@
+psutil>=5.9  # optional: CPU and battery readings on every OS

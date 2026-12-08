@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%234fd8ff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%234fd8ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+<script>window.JARVIS_TOKEN = "{{TOKEN}}";</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>J.A.R.V.I.S.</div>
+  <div class="chips" aria-live="polite">
+    <span class="chip" id="chip-brain" title="Language model">Brain: …</span>
+    <span class="chip" id="chip-net" title="Internet">Net: …</span>
+    <span class="chip" id="chip-cost" title="Cloud spend this month">$0.00</span>
+  </div>
+  <div class="top-right">
+    <time id="clock"></time>
+    <button class="icon-btn" id="btn-memory" title="Memory" aria-label="Memory">
+      <svg viewBox="0 0 24 24"><path d="M9 3a3 3 0 0 0-3 3v.2A3 3 0 0 0 4 9a3 3 0 0 0 1 2.2A3 3 0 0 0 6 16a3 3 0 0 0 3 3V3Zm6 0a3 3 0 0 1 3 3v.2A3 3 0 0 1 20 9a3 3 0 0 1-1 2.2A3 3 0 0 1 18 16a3 3 0 0 1-3 3V3Z"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="grid">
+  <aside class="panel" id="agenda-panel" aria-label="Agenda">
+    <h2>Agenda</h2>
+    <div id="agenda"></div>
+    <details class="quick-add">
+      <summary>Add to agenda</summary>
+      <form id="add-form">
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="kind" value="reminder" checked> Reminder</label>
+          <label><input type="radio" name="kind" value="event"> Event</label>
+        </div>
+        <input name="title" placeholder="What" required maxlength="200">
+        <input name="when" type="datetime-local" required>
+        <select name="repeat" aria-label="Repeat">
+          <option value="">Once</option><option value="daily">Daily</option><option value="weekdays">Weekdays</option>
+          <option value="weekly">Weekly</option><option value="monthly">Monthly</option>
+        </select>
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+    </details>
+  </aside>
+
+  <section class="core" aria-label="Conversation">
+    <div class="orb-wrap">
+      <canvas id="orb" width="320" height="320" aria-hidden="true"></canvas>
+      <button id="orb-btn" class="orb-btn" aria-label="Talk to JARVIS"></button>
+      <div id="state-label" class="state-label">Standing by</div>
+    </div>
+    <div id="transcript" class="transcript" aria-live="polite"></div>
+    <form id="ask" class="ask" autocomplete="off">
+      <button type="button" id="btn-new" class="icon-btn small" title="New conversation" aria-label="New conversation">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <input id="input" placeholder="Say “Jarvis…” or type here" aria-label="Message" maxlength="4000">
+      <button type="button" id="btn-mic" class="icon-btn mic" title="Talk (or say Jarvis)" aria-label="Talk">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+      <button type="submit" class="icon-btn send" aria-label="Send">
+        <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div id="voice-note" class="voice-note" hidden></div>
+  </section>
+
+  <aside class="panel" id="side" aria-label="Status">
+    <h2>Notifications <button class="link" id="btn-briefing" title="Hear today's briefing">Briefing</button></h2>
+    <ul id="feed" class="feed"></ul>
+    <h2>System</h2>
+    <dl id="sys" class="sys"></dl>
+  </aside>
+</main>
+
+<div id="toasts" class="toasts" aria-live="assertive"></div>
+
+<dialog id="approval" class="modal">
+  <form method="dialog">
+    <h3>Permission needed</h3>
+    <p id="approval-text"></p>
+    <pre id="approval-args"></pre>
+    <p class="hint">Say “yes” or “no”, or choose below.</p>
+    <div class="row end">
+      <button class="btn" value="deny" id="deny">Deny</button>
+      <button class="btn primary" value="approve" id="approve">Approve</button>
+    </div>
+  </form>
+</dialog>
+
+<aside id="drawer-memory" class="drawer" aria-label="Memory" hidden>
+  <div class="drawer-head"><h2>Memory</h2><button class="icon-btn close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <p class="hint">What JARVIS knows about you. It learns from conversations; you can add or delete anything.</p>
+  <form id="mem-add" class="row"><input name="text" placeholder="Add a fact, e.g. My sister is Maya" required maxlength="300"><button class="btn primary">Add</button></form>
+  <input id="mem-search" type="search" placeholder="Search memories">
+  <ul id="mem-list" class="mem-list"></ul>
+</aside>
+
+<aside id="drawer-settings" class="drawer wide" aria-label="Settings" hidden>
+  <div class="drawer-head"><h2>Settings</h2><button class="icon-btn close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form id="settings-form">
+    <fieldset><legend>You</legend>
+      <label>Your name <input name="user_name" maxlength="60"></label>
+      <label>How JARVIS addresses you <input name="address" placeholder="e.g. sir, boss, your name" maxlength="40"></label>
+      <label>City (weather) <input name="location" placeholder="e.g. Toronto" maxlength="80"></label>
+    </fieldset>
+    <fieldset><legend>Voice</legend>
+      <label class="check"><input type="checkbox" name="speak_replies"> Speak replies aloud</label>
+      <label class="check"><input type="checkbox" name="wake_word"> Listen for “Jarvis” wake word</label>
+      <label>Voice <select name="voice_name" id="voice-select"><option value="">Automatic</option></select></label>
+      <button type="button" class="btn" id="voice-test">Test voice</button>
+    </fieldset>
+    <fieldset><legend>Brain (local, free)</legend>
+      <label>Ollama address <input name="ollama_url"></label>
+      <label>Chat model <select name="llm_model" id="model-select"><option value="">Automatic</option></select></label>
+      <label>Memory embedding model <input name="embed_model"></label>
+      <p class="hint" id="brain-hint"></p>
+    </fieldset>
+    <fieldset><legend>Schedule &amp; briefing</legend>
+      <label class="check"><input type="checkbox" name="briefing_enabled"> Daily briefing</label>
+      <label>Briefing time <input name="briefing_time" type="time"></label>
+      <label>Calendar feeds (ICS links, one per line) <textarea name="ics_urls" rows="2" placeholder="Google Calendar → Settings → Secret address in iCal format"></textarea></label>
+      <button type="button" class="btn" id="sync-now">Sync calendars now</button> <span class="hint" id="sync-status"></span>
+      <label class="check"><input type="checkbox" name="health_alerts"> Alert me about low battery, disk or memory</label>
+      <label>News feeds (RSS, one per line) <textarea name="news_feeds" rows="2"></textarea></label>
+    </fieldset>
+    <fieldset><legend>Computer control</legend>
+      <div id="perm-list" class="perm-list"></div>
+      <label>Commands that never need approval (exact text, one per line) <textarea name="allowed_commands" rows="2"></textarea></label>
+    </fieldset>
+    <fieldset><legend>Cloud fallback &amp; spending limit</legend>
+      <p class="hint">Off by default. Used only when the local brain is unreachable. JARVIS refuses cloud calls once either limit is reached.</p>
+      <label class="check"><input type="checkbox" name="cloud_enabled"> Enable cloud fallback</label>
+      <label>API base URL (OpenAI-compatible) <input name="cloud_base_url"></label>
+      <label>Model <input name="cloud_model"></label>
+      <label>API key <input name="cloud_api_key" type="password" autocomplete="off"></label>
+      <div class="row">
+        <label>CAD per 1M input tokens <input name="cloud_price_in" type="number" step="0.01" min="0"></label>
+        <label>CAD per 1M output tokens <input name="cloud_price_out" type="number" step="0.01" min="0"></label>
+      </div>
+      <div class="row">
+        <label>Monthly budget (CAD) <input name="monthly_budget_cad" type="number" step="0.5" min="0"></label>
+        <label>Max cloud requests/day <input name="cloud_daily_requests" type="number" min="0"></label>
+      </div>
+      <p class="hint" id="spend-hint"></p>
+    </fieldset>
+    <div class="row end sticky-save"><span class="hint" id="save-status"></span><button class="btn primary" type="submit">Save</button></div>
+  </form>
+</aside>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
