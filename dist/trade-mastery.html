@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trade Mastery</title>
+<title>Trade Mastery App: Trading Lessons and Practice Simulator</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="TRADE MASTERY — an interactive trading academy and market simulator. Learn stocks, crypto, charts, risk management, day trading and swing trading with simulated money.">
+<meta name="description" content="Interactive trading lessons and a practice simulator with simulated money. Learn charts, risk management, day and swing trading at your own pace.">
 <meta name="theme-color" content="#07090c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1134,6 +1134,8 @@ body:has(.lesson-nav:not([hidden])) .coach-fab { display: none; }
 </style>
 </head>
 <body class="booting">
+<h1 class="sr">Trade Mastery: trading lessons and practice simulator</h1>
+<noscript><p>Trade Mastery teaches trading from zero with short interactive lessons, then lets you practise on a simulated market with $10,000 of pretend money. A coach grades your plan separately from your profit. The app needs JavaScript to run.</p><p><a href="/">Home</a> · <a href="/trade-cost-calculator">Trade cost calculator</a> · <a href="/bid-ask-spread">Bid-ask spread guide</a> · <a href="/stop-loss-slippage">Stop slippage guide</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p></noscript>
 <div id="app">
   <aside id="side" aria-label="Main menu"></aside>
   <div id="scrim"></div>
@@ -2624,7 +2626,7 @@ TM.Views = TM.Views || {};
         ${TM.Auth && TM.Auth.mode() === 'supabase' ? `<div class="pro-acct"><span class="muted small">Pro is added to <b>${U.esc(TM.Auth.user.email)}</b> automatically after you pay.</span><button class="btn btn-sm" id="pro-refresh">I've paid: refresh my Pro status</button></div>` : ''}
         <form class="pro-key"><label class="fld">${TM.Auth && TM.Auth.mode() === 'supabase' ? 'Have a promo code?' : 'Already bought? Enter your license key or promo code'}<input id="pro-key-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label><button class="btn">Activate</button></form>
         <div class="w-fb pro-fb"></div>
-        <p class="tiny muted">${U.esc(C.activationLimitNote)} Questions? ${U.esc(C.supportEmail)} · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+        <p class="tiny muted">${U.esc(C.activationLimitNote)} Questions? ${U.esc(C.supportEmail)} · <a href="/terms" target="_blank" rel="noopener">Terms</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
       </div>`);
       const buyLink = el.querySelector('#pro-buy-link');
       if (buyLink && window.TMTrack) buyLink.addEventListener('click', () => TMTrack.perSession('checkout_click'));
@@ -6851,7 +6853,7 @@ TM.Glossary = [
       const root = U.el(`<div class="auth" id="auth">
         <canvas class="auth-bg" aria-hidden="true"></canvas>
         <section class="auth-brand">
-          <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#ff5d6c"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#ff5d6c" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#3ddc97"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#3ddc97" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#3ddc97"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#3ddc97" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
+          <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#ff5d6c"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#ff5d6c" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#3ddc97"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#3ddc97" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#3ddc97"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#3ddc97" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
           <h1>${TM.t('Learn to trade <em>before</em> you risk real money.')}</h1>
           <ul class="auth-points">
             <li><div><b>${TM.t('Start from zero')}</b><small>${TM.t('We explain what a chart even is before anything else.')}</small></div></li>
@@ -6878,7 +6880,7 @@ TM.Glossary = [
             <label class="fld">${TM.t('Password')}<span class="pw"><input type="password" id="up-pw" autocomplete="new-password" required minlength="8" placeholder="${TM.t('At least 8 characters')}"><button type="button" class="pw-eye" aria-label="Show password">${TM.t('Show')}</button></span></label>
             <div class="pw-meter"><i></i></div>
             <button class="btn btn-primary btn-lg btn-block" type="submit">${TM.t('Create account')}</button>
-            <p class="tiny muted center">By creating an account you agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+            <p class="tiny muted center">By creating an account you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
           </form>
           <form class="auth-form" data-f="forgot" novalidate hidden>
             <h2>${TM.t('Reset your password')}</h2><p class="muted small">${TM.t("Enter your email and we'll send you a reset link.")}</p>
@@ -11766,7 +11768,7 @@ TM.Glossary = [
         ${TM.Pro.has() ? '' : '<button class="side-up" id="side-up"><b>Upgrade to Pro</b><span>Unlock every simulator & lesson</span></button>'}
         <button class="btn btn-ghost btn-sm" id="open-settings">${TM.t('Settings')}</button>
         <p class="tiny muted">All prices, accounts and trades are <b>simulated</b>. No real money. Educational only — not financial advice.</p>
-        <p class="tiny"><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a>${TM.Pro.has() ? '' : ' · <a href="#" id="side-pro">Get Pro</a>'}</p>
+        <p class="tiny"><a href="/">Home</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a>${TM.Pro.has() ? '' : ' · <a href="#" id="side-pro">Get Pro</a>'}</p>
       </div>`;
     document.getElementById('open-settings').onclick = settings;
     const su = document.getElementById('side-up');
@@ -11781,7 +11783,7 @@ TM.Glossary = [
     top.innerHTML = `<button class="icon-btn burger" aria-label="Open menu">☰</button><h1 id="page-title">Dashboard</h1><div class="sim-badge" title="Prices are generated by a market simulator">● SIMULATED MARKET</div><div id="top-stats"></div><button class="icon-btn" id="top-help" aria-label="How this page works" title="How this page works">?</button><div class="acct"><button class="avatar" id="top-acct" aria-haspopup="true" aria-label="Account menu">${U.esc(((TM.Auth.user && (TM.Auth.user.name || TM.Auth.user.email)) || '?').trim()[0].toUpperCase())}${TM.Pro.has() ? '<i class="av-pro">PRO</i>' : ''}</button>
       <div class="acct-menu" hidden><div class="am-h"><div class="avatar lg">${U.esc(((TM.Auth.user && (TM.Auth.user.name || TM.Auth.user.email)) || '?').trim()[0].toUpperCase())}</div><div><b>${U.esc((TM.Auth.user && TM.Auth.user.name) || 'Trader')}</b><span class="muted small">${U.esc((TM.Auth.user && TM.Auth.user.email) || '')}</span></div></div>
       <div class="am-plan">${TM.Pro.has() ? '<span class="pill pill-ok">✓ Pro member</span>' : '<span class="pill">Free plan</span><button class="btn btn-sm btn-primary" data-am="pro">Upgrade</button>'}</div>
-      <button data-am="settings">${TM.t('Settings')}</button><button data-am="help">${TM.t('Help for this page')}</button><a href="index.html">${TM.t('Website')}</a><button data-am="out" class="am-out">${TM.t('Sign out')}</button></div></div>`;
+      <button data-am="settings">${TM.t('Settings')}</button><button data-am="help">${TM.t('Help for this page')}</button><a href="/">${TM.t('Website')}</a><button data-am="out" class="am-out">${TM.t('Sign out')}</button></div></div>`;
     U.$('.burger', top).onclick = () => document.body.classList.toggle('nav-open');
     const am = U.$('.acct-menu', top);
     U.$('#top-acct', top).onclick = (e) => {
@@ -12239,7 +12241,7 @@ TM.Glossary = [
         const view = document.getElementById('view');
         TM.Views.lesson(view, '0-1', true);
         const back = view.querySelector('.lesson-top a');
-        back.href = 'index.html';
+        back.href = '/';
         back.textContent = TM.t('← Home');
         // guests can switch language from lesson 1; the choice moves into their account settings after sign-up
         back.insertAdjacentHTML('afterend', TM.i18n.picker('guest-lang'));
