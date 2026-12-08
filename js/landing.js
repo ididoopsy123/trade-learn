@@ -50,7 +50,7 @@
   var fig = document.getElementById('story-fig'), ss = document.getElementById('story-svg');
   if (fig && ss) {
     seed = 23;
-    var SW = 600, SH = 300, AX = 62, n = 44;
+    var SW = 600, SH = 300, AX = 72, n = 44;
     var sd = series(n, [[0, 10], [15, 12], [25, 10.2], [43, 12.45]], 0.16);
     sd[0].o = 9.92; sd[0].c = 10; sd[15].c = 12; sd[25].c = 10.2; sd[26].o = 10.2;
     sd.forEach(function (k) { k.h = Math.max(k.h, k.o, k.c); k.l = Math.max(9.8, Math.min(k.l, k.o, k.c)); });
