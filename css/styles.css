@@ -1,4 +1,4 @@
-/* TRADE MASTERY — dark trading-terminal design system
+/* TRADE MASTERY — Workbook design system (see DESIGN.md)
    Layout: fixed left rail navigation + scrolling workspace; terminal pages use a 3-column grid that collapses on tablets/phones. */
 :root {
   /* Workbook: graph-paper ground, graphite ink, ballpoint-blue action, red marking pen */
@@ -157,7 +157,7 @@ img { max-width: 100%; }
 .chip:hover { border-color: var(--accent); }
 .chip-bad { color: #a82c26; border-color: rgba(194, 54, 47, 0.262); }
 .chip-ok { color: var(--green); border-color: rgba(15, 123, 79, 0.262); }
-.eyebrow { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.eyebrow { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
 .xpbar { height: 6px; background: var(--raise); border-radius: 6px; overflow: hidden; }
 .xpbar i { display: block; height: 100%; background: #d9a400; border-radius: 6px; transition: width 0.5s; }
 .xpbar-lg { height: 9px; margin: 6px 0 4px; }
