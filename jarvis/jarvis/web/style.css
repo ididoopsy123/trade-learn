@@ -125,9 +125,9 @@ input[type=checkbox], input[type=radio] { width: auto; accent-color: var(--accen
 
 /* toasts */
 .toasts { position: fixed; right: 20px; top: 64px; display: grid; gap: 10px; z-index: 30; width: min(360px, calc(100vw - 40px)); }
-.toast { background: rgba(10, 20, 30, .96); border: 1px solid var(--line-strong); border-left: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); animation: slide .25s ease-out; cursor: pointer; }
-.toast.reminder, .toast.event { border-left-color: var(--amber); }
-.toast.system { border-left-color: var(--red); }
+.toast { background: rgba(10, 20, 30, .96); border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 14px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); animation: slide .25s ease-out; cursor: pointer; }
+.toast.reminder, .toast.event { border-color: rgba(255, 181, 71, .55); background: rgba(40, 28, 10, .96); }
+.toast.system { border-color: rgba(255, 97, 112, .55); background: rgba(40, 12, 16, .96); }
 .toast b { display: block; }
 .toast p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 
