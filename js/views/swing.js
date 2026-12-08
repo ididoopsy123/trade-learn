@@ -274,23 +274,23 @@
       camp.acct.positions
         .filter((p) => p.sym === st.sym)
         .forEach((p) => {
-          L.push({ id: 'e:' + p.id, price: p.entry, color: '#4d8dff', label: p.side === 'long' ? 'LONG' : 'SHORT' });
-          if (p.stop) L.push({ id: 's:' + p.id, price: p.stop, color: '#f0465a', label: 'SL', draggable: true });
-          if (p.target) L.push({ id: 't:' + p.id, price: p.target, color: '#16c784', label: 'TP', draggable: true });
+          L.push({ id: 'e:' + p.id, price: p.entry, color: '#1f3fbf', label: p.side === 'long' ? 'LONG' : 'SHORT' });
+          if (p.stop) L.push({ id: 's:' + p.id, price: p.stop, color: '#c2362f', label: 'SL', draggable: true });
+          if (p.target) L.push({ id: 't:' + p.id, price: p.target, color: '#0f7b4f', label: 'TP', draggable: true });
         });
       const sv = +el.querySelector('#sw-stop').value,
         tv = +el.querySelector('#sw-tp').value;
-      if (sv) L.push({ id: 'ps', price: sv, color: 'rgba(240,70,90,.6)', label: 'SL?', draggable: true });
-      if (tv) L.push({ id: 'pt', price: tv, color: 'rgba(22,199,132,.6)', label: 'TP?', draggable: true });
+      if (sv) L.push({ id: 'ps', price: sv, color: 'rgba(194, 54, 47, 0.45)', label: 'SL?', draggable: true });
+      if (tv) L.push({ id: 'pt', price: tv, color: 'rgba(15, 123, 79, 0.45)', label: 'TP?', draggable: true });
       chart.setLines(L);
       const marks = [];
       camp.tradeIds.forEach((id) => {
         const t = s.trades.find((x) => x.id === id);
-        if (t && t.sym === st.sym) marks.push({ i: t.openedBar, kind: t.side === 'long' ? 'buy' : 'sell' }, { i: t.closedBar, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#16c784' : '#f0465a' });
+        if (t && t.sym === st.sym) marks.push({ i: t.openedBar, kind: t.side === 'long' ? 'buy' : 'sell' }, { i: t.closedBar, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#0f7b4f' : '#c2362f' });
       });
       camp.acct.positions.filter((p) => p.sym === st.sym).forEach((p) => marks.push({ i: p.openedBar, kind: p.side === 'long' ? 'buy' : 'sell' }));
       // event markers
-      st.candles.slice(0, idx() + 1).forEach((c, i) => c.ev && i >= HIST - 10 && marks.push({ i, kind: 'dot', color: c.ev.kind === 'earn' ? '#a78bfa' : '#f2b84b', price: c.h, text: c.ev.kind === 'earn' ? 'E' : 'N' }));
+      st.candles.slice(0, idx() + 1).forEach((c, i) => c.ev && i >= HIST - 10 && marks.push({ i, kind: 'dot', color: c.ev.kind === 'earn' ? '#6d4fc2' : '#a36b00', price: c.h, text: c.ev.kind === 'earn' ? 'E' : 'N' }));
       if (st.earnDay > idx()) {
         /* upcoming earnings indicator shown in calendar */
       }

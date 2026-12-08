@@ -143,7 +143,7 @@ TM.Views = TM.Views || {};
     }
     root.appendChild(t);
     // keep the stack short so toasts never bury the page
-    while (root.children.length > 4) root.firstElementChild.remove();
+    while (root.children.length > (innerWidth < 700 ? 1 : 2)) root.firstElementChild.remove();
     requestAnimationFrame(() => t.classList.add('show'));
     setTimeout(() => {
       t.classList.remove('show');
@@ -245,7 +245,7 @@ TM.Views = TM.Views || {};
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
     if (!values || values.length < 2) {
-      c.fillStyle = '#5d6778';
+      c.fillStyle = '#6b7483';
       c.font = '12px Inter, sans-serif';
       c.textAlign = 'center';
       c.fillText(opts.empty || 'Not enough data yet', w / 2, h / 2);
@@ -272,7 +272,7 @@ TM.Views = TM.Views || {};
     const Y = (v) => padT + (1 - (v - mn) / (mx - mn)) * (h - padT - padB);
     if (opts.axis) {
       c.strokeStyle = '#1f2632';
-      c.fillStyle = '#6b7586';
+      c.fillStyle = '#5c6675';
       c.font = '10px "JetBrains Mono", monospace';
       c.textAlign = 'right';
       for (let k = 0; k <= 4; k++) {
@@ -287,10 +287,10 @@ TM.Views = TM.Views || {};
     }
     const last = values[values.length - 1];
     const base = opts.baseline != null ? opts.baseline : values[0];
-    const col = opts.color || (last >= base ? '#16c784' : '#f0465a');
+    const col = opts.color || (last >= base ? '#0f7b4f' : '#c2362f');
     if (opts.baseline != null) {
       c.setLineDash([4, 4]);
-      c.strokeStyle = '#3a4456';
+      c.strokeStyle = '#b9c1cd';
       c.beginPath();
       c.moveTo(padL, Y(opts.baseline));
       c.lineTo(w - padR, Y(opts.baseline));
@@ -328,7 +328,7 @@ TM.Views = TM.Views || {};
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
     if (!values.length) {
-      c.fillStyle = '#5d6778';
+      c.fillStyle = '#6b7483';
       c.font = '12px Inter, sans-serif';
       c.textAlign = 'center';
       c.fillText(opts.empty || 'No trades yet', w / 2, h / 2);
@@ -345,7 +345,7 @@ TM.Views = TM.Views || {};
     values.forEach((v, i) => {
       const x = 4 + i * (bw + 2);
       const bh = (Math.abs(v) / mx) * (h / 2 - 6);
-      c.fillStyle = v >= 0 ? '#16c784' : '#f0465a';
+      c.fillStyle = v >= 0 ? '#0f7b4f' : '#c2362f';
       c.fillRect(x, v >= 0 ? mid - bh : mid, bw, Math.max(1, bh));
     });
   };

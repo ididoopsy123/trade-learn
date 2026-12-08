@@ -211,19 +211,19 @@
     function drawLines() {
       const lines = [];
       const sym = ui.sym;
-      (ui.levels[sym] || []).forEach((p, k) => lines.push({ id: 'lv' + k, price: p, color: '#f2b84b', label: 'Level', noFit: true, dash: [8, 4] }));
+      (ui.levels[sym] || []).forEach((p, k) => lines.push({ id: 'lv' + k, price: p, color: '#a36b00', label: 'Level', noFit: true, dash: [8, 4] }));
       s.account.positions
         .filter((p) => p.sym === sym)
         .forEach((p) => {
-          lines.push({ id: 'e:' + p.id, price: p.entry, color: '#4d8dff', label: (p.side === 'long' ? 'L ' : 'S ') + U.num(p.qty, qtyDec()) });
-          if (p.stop) lines.push({ id: 's:' + p.id, price: p.stop, color: '#f0465a', label: 'SL', draggable: true });
-          if (p.target) lines.push({ id: 't:' + p.id, price: p.target, color: '#16c784', label: 'TP', draggable: true });
-          if (p.liq) lines.push({ id: 'l:' + p.id, price: p.liq, color: '#ff9f43', label: 'LIQ', noFit: true });
+          lines.push({ id: 'e:' + p.id, price: p.entry, color: '#1f3fbf', label: (p.side === 'long' ? 'L ' : 'S ') + U.num(p.qty, qtyDec()) });
+          if (p.stop) lines.push({ id: 's:' + p.id, price: p.stop, color: '#c2362f', label: 'SL', draggable: true });
+          if (p.target) lines.push({ id: 't:' + p.id, price: p.target, color: '#0f7b4f', label: 'TP', draggable: true });
+          if (p.liq) lines.push({ id: 'l:' + p.id, price: p.liq, color: '#b45a0c', label: 'LIQ', noFit: true });
         });
-      s.account.orders.filter((o) => o.sym === sym).forEach((o) => lines.push({ id: 'o:' + o.id, price: o.limit, color: '#a78bfa', label: 'LIMIT', dash: [3, 3] }));
-      if (+tk.stop > 0) lines.push({ id: 'tk-s', price: +tk.stop, color: 'rgba(240,70,90,.7)', label: 'SL?', draggable: true });
-      if (+tk.target > 0) lines.push({ id: 'tk-t', price: +tk.target, color: 'rgba(22,199,132,.7)', label: 'TP?', draggable: true });
-      if (tk.type === 'limit' && +tk.limit > 0) lines.push({ id: 'tk-l', price: +tk.limit, color: 'rgba(167,139,250,.8)', label: 'Entry?', draggable: true });
+      s.account.orders.filter((o) => o.sym === sym).forEach((o) => lines.push({ id: 'o:' + o.id, price: o.limit, color: '#6d4fc2', label: 'LIMIT', dash: [3, 3] }));
+      if (+tk.stop > 0) lines.push({ id: 'tk-s', price: +tk.stop, color: 'rgba(194, 54, 47, 0.525)', label: 'SL?', draggable: true });
+      if (+tk.target > 0) lines.push({ id: 'tk-t', price: +tk.target, color: 'rgba(15, 123, 79, 0.525)', label: 'TP?', draggable: true });
+      if (tk.type === 'limit' && +tk.limit > 0) lines.push({ id: 'tk-l', price: +tk.limit, color: 'rgba(109, 79, 194, 0.64)', label: 'Entry?', draggable: true });
       chart.setLines(lines);
       const marks = [];
       s.trades
@@ -233,7 +233,7 @@
           const i = tfIndex(t.openedT);
           if (i >= 0) marks.push({ i, kind: t.side === 'long' ? 'buy' : 'sell', text: t.side === 'long' ? 'B' : 'S' });
           const j = tfIndex(t.closedT);
-          if (t.closedT && j >= 0) marks.push({ i: j, kind: 'dot', color: t.pnl >= 0 ? '#16c784' : '#f0465a', price: t.exit });
+          if (t.closedT && j >= 0) marks.push({ i: j, kind: 'dot', color: t.pnl >= 0 ? '#0f7b4f' : '#c2362f', price: t.exit });
         });
       s.account.positions.filter((p) => p.sym === sym && p.openedT).forEach((p) => {
         const i = tfIndex(p.openedT);
@@ -762,38 +762,38 @@
       const q = () => TM.Live.quote(ui.sym);
       const open = () => s.account.positions.find((p) => p.mode === mode && p.meta && p.meta.guided);
       const STEPS = [
-        { t: 'Your first practice trade', b: () => `You have <b>${U.money(equity())}</b> of simulated money. In a few short steps you'll place one trade the way careful traders do: decide where you're wrong <i>before</i> you buy, size the trade so being wrong costs about 1%, and plan your exit. Then the coach grades your <b>decisions</b>, separately from whether you made money.`, next: 'Start →' },
-        { t: '1 of 6 · Read the quote', b: () => `${def().name} is trading around <b>${U.price(TM.Live.price(ui.sym))}</b>. Buyers pay the <b>ask (${U.price(q().ask)})</b> and sellers get the <b>bid (${U.price(q().bid)})</b>. That small gap is the <b>spread</b>: a real cost, so every trade starts slightly down. Your results will include it.`, hl: '.th-info', next: 'Got it →' },
-        { t: '2 of 6 · Choose a direction', b: () => `We'll <b>buy</b> (go long): you make money if the price rises and lose if it falls. "Buy / Long" is already selected.`, hl: '#tk-side', next: 'Next →' },
-        { t: '3 of 6 · Decide where you are wrong', b: () => `Tap <b>suggest</b> next to Stop-loss. It puts your stop just below the recent low. If price falls that far, your idea was wrong, and the trade closes automatically while the loss is still small.`, hl: '#tk-atr', wait: () => +tk.stop > 0 },
+        { t: TM.t('Your first practice trade'), b: () => TM.t("You have <b>{money}</b> of practice money. In six short steps you'll decide where you're wrong <i>before</i> buying, size the trade so being wrong costs about 1%, and set a target. Then the coach marks your <b>plan</b>, separately from the profit.", { money: U.money(equity()) }), next: TM.t('Start') },
+        { t: TM.t('1 of 6 · Read the quote'), b: () => TM.t('{name} is trading around <b>{price}</b>. Buyers pay the <b>ask ({ask})</b> and sellers get the <b>bid ({bid})</b>. That small gap is the <b>spread</b>: a real cost, so every trade starts slightly down. Your results will include it.', { name: def().name, price: U.price(TM.Live.price(ui.sym)), ask: U.price(q().ask), bid: U.price(q().bid) }), hl: '.th-info', next: TM.t('Got it →') },
+        { t: TM.t('2 of 6 · Choose a direction'), b: () => TM.t('We\'ll <b>buy</b> (go long): you make money if the price rises and lose if it falls. "Buy / Long" is already selected.'), hl: '#tk-side', next: TM.t('Next →') },
+        { t: TM.t('3 of 6 · Decide where you are wrong'), b: () => TM.t('Tap <b>suggest</b> next to Stop-loss. It puts your stop just below the recent low. If price falls that far, your idea was wrong, and the trade closes automatically while the loss is still small.'), hl: '#tk-atr', wait: () => +tk.stop > 0 },
         {
-          t: '4 of 6 · Size it to risk 1%',
+          t: TM.t('4 of 6 · Size it to risk 1%'),
           b: () => {
             const sp = spec();
             const c = TM.Trading.check(s.account, sp, sp.equity).calc;
             const shares = `${U.num(sp.qty, qtyDec())} shares`;
             if (tk.capped && c.risk != null)
               return `Size is set to <b>Risk 1%</b>, but your stop is close to the price, so risking a full 1% would need more money than the account has. The app capped the size at your buying power (${shares}): if the stop is hit you lose about <b>${U.money(c.risk)} (${c.riskPct.toFixed(2)}%)</b>, plus a little spread. Risking less than planned is fine.`;
-            return `Size is set to <b>Risk 1%</b>. The app works out the size (${shares}) so that hitting your stop loses about <b>${c.risk != null ? U.money(c.risk) : U.money(equity() * 0.01)}</b>, plus a little spread. That's how careful traders survive losing streaks: ten losses in a row still leave about 90% of the account.`;
+            return TM.t("Size is set to <b>Risk 1%</b>. The app works out the size ({shares}) so that hitting your stop loses about <b>{risk}</b>, plus a little spread. That's how careful traders survive losing streaks: ten losses in a row still leave about 90% of the account.", { shares, risk: c.risk != null ? U.money(c.risk) : U.money(equity() * 0.01) });
           },
           hl: '#tk-sizef',
-          next: 'Next →',
+          next: TM.t('Next →'),
         },
-        { t: '5 of 6 · Plan your exit', b: () => `Tap <b>2R</b> next to Take-profit. Your target is twice as far away as your stop, so one win pays for two losses.`, hl: '#tk-2r', wait: () => +tk.target > 0 },
-        { t: '6 of 6 · Place the trade', b: () => `Check the trade summary: risk if stopped and reward : risk. Then press the green <b>Buy</b> button. If a ⚠ warning appears, read it; the button changes to "Place anyway".`, hl: '#tk-go', wait: () => !!open() },
-        { t: 'Now let the plan work', b: () => `Your trade is live. The hard part is <b>not touching it</b>: the stop or the target will close it automatically. Speed up the market to see the result sooner. (Moving your stop further away would lower your grade.)`, extra: true, hl: '.term-chart', wait: () => !!done },
+        { t: TM.t('5 of 6 · Plan your exit'), b: () => TM.t('Tap <b>2R</b> next to Take-profit. Your target is twice as far away as your stop, so one win pays for two losses.'), hl: '#tk-2r', wait: () => +tk.target > 0 },
+        { t: TM.t('6 of 6 · Place the trade'), b: () => TM.t('Check the trade summary: risk if stopped and reward : risk. Then press the green <b>Buy</b> button. If a ⚠ warning appears, read it; the button changes to "Place anyway".'), hl: '#tk-go', wait: () => !!open() },
+        { t: TM.t('Now let the plan work'), b: () => TM.t('Your trade is live. The hard part is <b>not touching it</b>: the stop or the target will close it automatically. Speed up the market to see the result sooner. (Moving your stop further away would lower your grade.)'), extra: true, hl: '.term-chart', wait: () => !!done },
       ];
       function draw() {
         U.$$('.guide-hl', el).forEach((x) => x.classList.remove('guide-hl'));
         if (done) {
-          box.innerHTML = `<div class="guide-h"><span class="eyebrow">Guided trade · complete</span><b>✓ Your first trade is graded: ${done.review ? done.review.grade : '—'} for decisions, ${U.smoney(done.pnl)} result</b></div>
-            <p class="muted small">Open the review any time from the History tab. Try another trade on your own: same steps, different stock.</p>
-            <div class="btn-row"><button class="btn btn-ghost btn-sm" data-g="review">See the review again</button><a class="btn btn-primary btn-sm" href="#academy">Back to lessons →</a><a class="btn btn-ghost btn-sm" href="#practice">Keep practising</a></div>`;
+          box.innerHTML = `<div class="guide-h"><b>${TM.t('Your first trade is marked: {grade} for decisions, {pnl} result', { grade: done.review ? done.review.grade : '—', pnl: U.smoney(done.pnl) })}</b></div>
+            <p class="muted small">${TM.t('Open the review any time from the History tab. Try another trade on your own: same steps, different stock.')}</p>
+            <div class="btn-row"><button class="btn btn-ghost btn-sm" data-g="review">${TM.t('See the review again')}</button><a class="btn btn-primary btn-sm" href="#academy">${TM.t('Back to lessons →')}</a><a class="btn btn-ghost btn-sm" href="#practice">${TM.t('Keep practising')}</a></div>`;
           return;
         }
         const st = STEPS[k];
-        box.innerHTML = `<div class="guide-h"><span class="eyebrow">Guided trade</span><b>${st.t}</b><a class="btn btn-ghost btn-sm guide-x" href="#academy">← Lessons</a></div><p>${st.b()}</p>
-          <div class="btn-row">${st.next ? `<button class="btn btn-primary btn-sm" data-g="next">${st.next}</button>` : ''}${st.extra ? `<button class="btn btn-sm" data-g="fast">⏩ Speed up 5×</button><button class="btn btn-ghost btn-sm" data-g="close">Close the trade now</button>` : ''}${st.wait && !st.extra ? '<span class="muted small">Waiting for you…</span>' : ''}</div>
+        box.innerHTML = `<div class="guide-h"><b>${st.t}</b><a class="btn btn-ghost btn-sm guide-x" href="#academy">${TM.t('← Lessons')}</a></div><p>${st.b()}</p>
+          <div class="btn-row">${st.next ? `<button class="btn btn-primary btn-sm" data-g="next">${st.next}</button>` : ''}${st.extra ? `<button class="btn btn-sm" data-g="fast">${TM.t('Speed up 5×')}</button><button class="btn btn-ghost btn-sm" data-g="close">${TM.t('Close the trade now')}</button>` : ''}${st.wait && !st.extra ? `<span class="muted small">${TM.t('Waiting for you…')}</span>` : ''}</div>
           <div class="guide-dots">${STEPS.map((_, i) => `<i class="${i < k ? 'd' : i === k ? 'on' : ''}"></i>`).join('')}</div>`;
         if (st.hl) {
           const target = $(st.hl);
@@ -857,7 +857,7 @@
     return TM.Terminal(host, { mode: 'practice' });
   };
   TM.Views.guided = (el) => {
-    el.insertAdjacentHTML('afterbegin', `<div class="page-head slim"><div><h2>Your first practice trade</h2><p class="muted">Simulated stocks and $10,000 of virtual money. Nothing here is real, so mistakes cost nothing.</p></div><div class="speed-ctl" id="speed"></div></div>`);
+    el.insertAdjacentHTML('afterbegin', `<div class="page-head slim"><div><h2>${TM.t('Your first practice trade')}</h2><p class="muted">${TM.t('Simulated stocks and $10,000 of virtual money. Nothing here is real, so mistakes cost nothing.')}</p></div><div class="speed-ctl" id="speed"></div></div>`);
     const host = U.el('<div></div>');
     el.appendChild(host);
     speedCtl(el.querySelector('#speed'));

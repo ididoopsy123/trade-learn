@@ -16,7 +16,7 @@
       stages: [
         {
           reveal: 40,
-          lines: [{ price: 102, color: '#f0465a', label: 'Resistance' }],
+          lines: [{ price: 102, color: '#c2362f', label: 'Resistance' }],
           q: 'Price is testing $102 resistance for the third time, with rising volume. What do you do?',
           options: [
             opt('Wait for a candle to CLOSE above $102 with strong volume', 3, 'Confirmation first. If it rejects again, you lose nothing by waiting.'),
@@ -27,7 +27,7 @@
         },
         {
           reveal: 41,
-          lines: [{ price: 102, color: '#f0465a', label: 'Breakout level' }],
+          lines: [{ price: 102, color: '#c2362f', label: 'Breakout level' }],
           q: 'A candle closed at ~$103.6 on 3× average volume. You decide to buy. Where is the most logical stop-loss?',
           options: [
             opt('Just below the breakout level, around $101.4', 3, 'If price falls back into the range, the breakout has failed. That is exactly where you are wrong.'),
@@ -59,7 +59,7 @@
       stages: [
         {
           reveal: 40,
-          lines: [{ price: 50, color: '#f0465a', label: 'Resistance' }],
+          lines: [{ price: 50, color: '#c2362f', label: 'Resistance' }],
           q: 'Price pokes above $50 on ordinary volume, leaving a long upper wick. Breakout traders are piling in on social media. Your move?',
           options: [
             opt('Wait — weak volume and a long wick are warning signs', 3, 'Good breakouts close strongly with volume. This one shows rejection.'),
@@ -69,7 +69,7 @@
         },
         {
           reveal: 43,
-          lines: [{ price: 50, color: '#f0465a', label: 'Resistance' }],
+          lines: [{ price: 50, color: '#c2362f', label: 'Resistance' }],
           q: 'Price fell back below $50 and closed inside the range. Suppose you HAD bought the breakout. What now?',
           options: [
             opt('Exit — the breakout failed and the reason for the trade is gone', 3, 'A failed breakout is a clear invalidation. Small loss, move on.'),
@@ -188,7 +188,7 @@
         },
         {
           reveal: 40,
-          lines: [{ price: 106.5, color: '#f2b84b', label: 'Last higher low' }],
+          lines: [{ price: 106.5, color: '#a36b00', label: 'Last higher low' }],
           q: 'Price is now closing below the last higher low (~$106.5). Market structure has broken. You are still long.',
           options: [
             opt('Exit or reduce — the uptrend structure is broken', 3, 'Respecting the break protects your profits.'),
@@ -219,13 +219,13 @@
       stages: [
         {
           reveal: 28,
-          lines: [{ price: 100.8, color: '#16c784', label: 'Support' }],
+          lines: [{ price: 100.8, color: '#0f7b4f', label: 'Support' }],
           q: 'You plan to buy at <b>$102.50</b> with a stop at <b>$100.00</b> (below support). How many shares keep your risk at exactly 1%?',
           input: { answer: 40, tol: 0.5, unit: ' shares', fb: '1% × $10,000 = $100. Risk per share = $2.50. $100 ÷ $2.50 = 40 shares ($4,100 position).', hint: 'Dollar risk ÷ (entry − stop).' },
         },
         {
           reveal: 28,
-          lines: [{ price: 100.8, color: '#16c784', label: 'Support' }],
+          lines: [{ price: 100.8, color: '#0f7b4f', label: 'Support' }],
           q: 'You want at least a 2:1 reward:risk. What is the minimum take-profit price?',
           input: { answer: 107.5, tol: 0.05, prefix: '$', fb: 'Risk is $2.50, so the reward must be ≥ $5.00. $102.50 + $5.00 = $107.50.', hint: 'Entry + 2 × (entry − stop).' },
         },
@@ -252,7 +252,7 @@
       stages: [
         {
           reveal: 40,
-          lines: [{ price: 98.6, color: '#16c784', label: 'Obvious support' }],
+          lines: [{ price: 98.6, color: '#0f7b4f', label: 'Obvious support' }],
           q: 'You want to buy near support. Where do you place the stop?',
           options: [
             opt('Below support with extra room, outside the obvious cluster (~$97)', 3, 'Stops right at the obvious level are the target of stop hunts.'),

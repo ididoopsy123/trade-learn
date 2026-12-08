@@ -1,6 +1,6 @@
 /* TRADE MASTERY — service worker: caches the app so it installs and runs offline.
    Bump VERSION whenever you deploy a new release so players get the update. */
-const VERSION = 'tm-v11';
+const VERSION = 'tm-v12';
 const SHELL = [
   "./",
   "app.html",
@@ -10,6 +10,7 @@ const SHELL = [
   "assets/icons/icon-512.png",
   "js/config.js",
   "js/core/track.js",
+  "js/core/i18n.js",
   "js/core/util.js",
   "js/core/store.js",
   "js/core/auth.js",
@@ -25,6 +26,7 @@ const SHELL = [
   "js/views/help.js",
   "js/views/login.js",
   "js/content/lessons.js",
+  "js/content/lessons.ar.js",
   "js/content/scenarios.js",
   "js/content/tests.js",
   "js/views/academy.js",
