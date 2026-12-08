@@ -151,7 +151,7 @@
       const key = info ? info[1] : lab;
       if (seen.has(key) || !info) return;
       seen.add(key);
-      lines.push(`<li>${swatch(l.color || '#4d8dff', true)}<div><b>${U.esc(lab.replace('?', ' (planned)'))}</b> ${info[1]}</div></li>`);
+      lines.push(`<li>${swatch(l.color || '#c6f432', true)}<div><b>${U.esc(lab.replace('?', ' (planned)'))}</b> ${info[1]}</div></li>`);
     });
     const marks = [];
     if (ch.markers.some((m) => m.kind === 'buy' || m.kind === 'up')) marks.push(`<li><i class="mk mk-up"></i><div><b>Green arrow (B)</b> Where a buy happened.</div></li>`);
@@ -160,12 +160,12 @@
     const body = U.el(`<div class="ch-help">
       <div class="chh-grid">
         <svg viewBox="0 0 320 190" class="chh-svg" aria-hidden="true">
-          <rect x="0" y="0" width="320" height="190" rx="10" fill="#0d1117"/>
-          <line x1="20" y1="150" x2="250" y2="150" stroke="#2c3644"/><line x1="250" y1="20" x2="250" y2="150" stroke="#2c3644"/>
-          ${isLine ? '<polyline points="30,120 60,110 90,115 120,90 150,95 180,70 210,60 240,45" fill="none" stroke="#7fb0ff" stroke-width="3"/>' : [[40, 100, 125, 92, 132, 1], [70, 95, 110, 88, 118, 0], [100, 80, 105, 72, 110, 1], [130, 70, 85, 62, 92, 1], [160, 72, 88, 66, 95, 0], [190, 55, 75, 48, 80, 1], [220, 42, 60, 36, 66, 1]].map(([x, top, bot, hi, lo, up]) => `<line x1="${x}" x2="${x}" y1="${hi}" y2="${lo}" stroke="${up ? C.up : C.down}" stroke-width="2"/><rect x="${x - 7}" y="${top}" width="14" height="${bot - top}" fill="${up ? C.up : C.down}" rx="1"/>`).join('')}
-          ${ch.o.volume !== false ? [40, 70, 100, 130, 160, 190, 220].map((x, i) => `<rect x="${x - 6}" y="${150 - [10, 7, 14, 9, 6, 16, 12][i]}" width="12" height="${[10, 7, 14, 9, 6, 16, 12][i]}" fill="rgba(77,141,255,.35)"/>`).join('') : ''}
-          <text x="255" y="48" fill="#8a94a6" font-size="10">price ↑</text><text x="200" y="168" fill="#8a94a6" font-size="10">time →</text>
-          <rect x="252" y="36" width="60" height="16" rx="3" fill="${C.up}" opacity=".9"/><text x="256" y="48" fill="#04150d" font-size="10" font-weight="700">latest</text>
+          <rect x="0" y="0" width="320" height="190" rx="10" fill="#0e1217"/>
+          <line x1="20" y1="150" x2="250" y2="150" stroke="#2e3640"/><line x1="250" y1="20" x2="250" y2="150" stroke="#2e3640"/>
+          ${isLine ? '<polyline points="30,120 60,110 90,115 120,90 150,95 180,70 210,60 240,45" fill="none" stroke="#d4f75e" stroke-width="3"/>' : [[40, 100, 125, 92, 132, 1], [70, 95, 110, 88, 118, 0], [100, 80, 105, 72, 110, 1], [130, 70, 85, 62, 92, 1], [160, 72, 88, 66, 95, 0], [190, 55, 75, 48, 80, 1], [220, 42, 60, 36, 66, 1]].map(([x, top, bot, hi, lo, up]) => `<line x1="${x}" x2="${x}" y1="${hi}" y2="${lo}" stroke="${up ? C.up : C.down}" stroke-width="2"/><rect x="${x - 7}" y="${top}" width="14" height="${bot - top}" fill="${up ? C.up : C.down}" rx="1"/>`).join('')}
+          ${ch.o.volume !== false ? [40, 70, 100, 130, 160, 190, 220].map((x, i) => `<rect x="${x - 6}" y="${150 - [10, 7, 14, 9, 6, 16, 12][i]}" width="12" height="${[10, 7, 14, 9, 6, 16, 12][i]}" fill="rgba(198, 244, 50, 0.262)"/>`).join('') : ''}
+          <text x="255" y="48" fill="#9aa4b1" font-size="10">price ↑</text><text x="200" y="168" fill="#9aa4b1" font-size="10">time →</text>
+          <rect x="252" y="36" width="60" height="16" rx="3" fill="${C.up}" opacity=".9"/><text x="256" y="48" fill="#0e1217" font-size="10" font-weight="700">latest</text>
         </svg>
         <ol class="chh-steps">
           <li><b>Left → right is time.</b> The oldest prices are on the left, the newest on the right. Times or dates are on the bottom edge.</li>
@@ -176,7 +176,7 @@
           <li><b>The text at the top-left</b> shows the details of the candle under your mouse or finger: O = open, H = high, L = low, C = close.</li>
         </ol>
       </div>
-      ${ov.length || ch.o.panes.length ? `<h4>Indicator lines on this chart</h4><ul class="chh-list">${ov.map((k) => `<li>${swatch(C[k] || '#94a3b8', k === 'vwap')}<div><b>${OVERLAY_INFO[k][0]}</b> ${OVERLAY_INFO[k][1]}</div></li>`).join('')}${ch.o.panes.includes('rsi') ? `<li>${swatch('#a78bfa')}<div><b>RSI panel (purple)</b> Measures how fast price has moved, from 0 to 100. Above 70 = rose very fast. Below 30 = fell very fast.</div></li>` : ''}${ch.o.panes.includes('macd') ? `<li>${swatch('#4d8dff')}<div><b>MACD panel</b> Shows whether momentum is speeding up (green bars) or slowing down (red bars).</div></li>` : ''}</ul>` : ''}
+      ${ov.length || ch.o.panes.length ? `<h4>Indicator lines on this chart</h4><ul class="chh-list">${ov.map((k) => `<li>${swatch(C[k] || '#94a3b8', k === 'vwap')}<div><b>${OVERLAY_INFO[k][0]}</b> ${OVERLAY_INFO[k][1]}</div></li>`).join('')}${ch.o.panes.includes('rsi') ? `<li>${swatch('#a78bfa')}<div><b>RSI panel (purple)</b> Measures how fast price has moved, from 0 to 100. Above 70 = rose very fast. Below 30 = fell very fast.</div></li>` : ''}${ch.o.panes.includes('macd') ? `<li>${swatch('#c6f432')}<div><b>MACD panel</b> Shows whether momentum is speeding up (green bars) or slowing down (red bars).</div></li>` : ''}</ul>` : ''}
       ${lines.length ? `<h4>Horizontal lines on this chart</h4><ul class="chh-list">${lines.join('')}</ul>` : ''}
       ${marks.length ? `<h4>Markers</h4><ul class="chh-list">${marks.join('')}</ul>` : ''}
       ${ch.o.watermark ? `<p class="small muted">The faint "${U.esc(ch.o.watermark)}" text means these prices ${/REAL/.test(ch.o.watermark) ? 'are real historical data (view only).' : 'are generated by our market simulator. They are not real market prices.'}</p>` : ''}

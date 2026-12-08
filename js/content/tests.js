@@ -41,8 +41,8 @@
       c('The swing low is $50 and ATR is $1. A sensible long stop is around…', ['$49.20–$49.50', '$50.05', '$40', '$52'], 0, 'Just beyond structure, with a fraction of ATR as buffer.', '6-3'),
     ],
     7: [
-      c('Price broke above resistance, then closed back inside on weak volume. What is it most likely to be?', ['A fake breakout', 'A confirmed breakout', 'A bull flag', 'A stop-loss'], 0, 'Weak volume + close back inside = trap.', '7-2', { data: R.fakeout(211), lines: [{ price: 50, color: '#f0465a', label: 'Resistance' }] }),
-      c('What happened at the lowest wick on this chart?', ['A stop hunt below obvious support, then a reversal', 'A normal breakdown', 'An earnings gap', 'A bull flag'], 0, 'The wick swept the lows and reversed sharply.', '7-2', { data: R.stopHunt(212), lines: [{ price: 98.6, color: '#16c784', label: 'Support' }] }),
+      c('Price broke above resistance, then closed back inside on weak volume. What is it most likely to be?', ['A fake breakout', 'A confirmed breakout', 'A bull flag', 'A stop-loss'], 0, 'Weak volume + close back inside = trap.', '7-2', { data: R.fakeout(211), lines: [{ price: 50, color: '#ff5d6c', label: 'Resistance' }] }),
+      c('What happened at the lowest wick on this chart?', ['A stop hunt below obvious support, then a reversal', 'A normal breakdown', 'An earnings gap', 'A bull flag'], 0, 'The wick swept the lows and reversed sharply.', '7-2', { data: R.stopHunt(212), lines: [{ price: 98.6, color: '#3ddc97', label: 'Support' }] }),
       c('Win rate 30%, average win $400, average loss $100. Expectancy?', ['+$50 per trade', '−$50 per trade', '+$300', '$0'], 0, '0.3×400 − 0.7×100 = 120 − 70 = +$50.', '7-4'),
       c('What does this chart show?', ['An uptrend breaking structure into a downtrend', 'A steady uptrend', 'A range', 'A bull flag'], 0, 'Lower high, then a close below the last higher low.', '7-3', { data: R.reversal(213) }),
     ],

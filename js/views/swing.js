@@ -274,19 +274,19 @@
       camp.acct.positions
         .filter((p) => p.sym === st.sym)
         .forEach((p) => {
-          L.push({ id: 'e:' + p.id, price: p.entry, color: '#4d8dff', label: p.side === 'long' ? 'LONG' : 'SHORT' });
-          if (p.stop) L.push({ id: 's:' + p.id, price: p.stop, color: '#f0465a', label: 'SL', draggable: true });
-          if (p.target) L.push({ id: 't:' + p.id, price: p.target, color: '#16c784', label: 'TP', draggable: true });
+          L.push({ id: 'e:' + p.id, price: p.entry, color: '#c6f432', label: p.side === 'long' ? 'LONG' : 'SHORT' });
+          if (p.stop) L.push({ id: 's:' + p.id, price: p.stop, color: '#ff5d6c', label: 'SL', draggable: true });
+          if (p.target) L.push({ id: 't:' + p.id, price: p.target, color: '#3ddc97', label: 'TP', draggable: true });
         });
       const sv = +el.querySelector('#sw-stop').value,
         tv = +el.querySelector('#sw-tp').value;
-      if (sv) L.push({ id: 'ps', price: sv, color: 'rgba(240,70,90,.6)', label: 'SL?', draggable: true });
-      if (tv) L.push({ id: 'pt', price: tv, color: 'rgba(22,199,132,.6)', label: 'TP?', draggable: true });
+      if (sv) L.push({ id: 'ps', price: sv, color: 'rgba(255, 93, 108, 0.45)', label: 'SL?', draggable: true });
+      if (tv) L.push({ id: 'pt', price: tv, color: 'rgba(61, 220, 151, 0.45)', label: 'TP?', draggable: true });
       chart.setLines(L);
       const marks = [];
       camp.tradeIds.forEach((id) => {
         const t = s.trades.find((x) => x.id === id);
-        if (t && t.sym === st.sym) marks.push({ i: t.openedBar, kind: t.side === 'long' ? 'buy' : 'sell' }, { i: t.closedBar, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#16c784' : '#f0465a' });
+        if (t && t.sym === st.sym) marks.push({ i: t.openedBar, kind: t.side === 'long' ? 'buy' : 'sell' }, { i: t.closedBar, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#3ddc97' : '#ff5d6c' });
       });
       camp.acct.positions.filter((p) => p.sym === st.sym).forEach((p) => marks.push({ i: p.openedBar, kind: p.side === 'long' ? 'buy' : 'sell' }));
       // event markers

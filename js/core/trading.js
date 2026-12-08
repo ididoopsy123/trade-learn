@@ -391,7 +391,16 @@
       else if (score >= 70) verdict = 'A good loss. You followed a sound process and the market simply did not cooperate. Over many trades, good process wins.';
       else verdict = 'Poor process and a loss. Focus on the red items below — they are the habits that blow up accounts.';
       const learn = items.find((i) => i.k === 'bad') || items.find((i) => i.k === 'tip') || items[0];
-      return { score, grade, items, verdict, lessons: Array.from(lessons), takeaway: learn ? learn.s : '' };
+      // plain yes/no checklist of the plan, shown next to the grade
+      const ex = t.exitReason;
+      const plan = [
+        ['Set a stop before buying', !!t.origStop],
+        ['Sized the trade to risk 2% or less', !!t.origStop && t.riskPct <= 2.05],
+        ['Set a target', t.rrPlanned != null],
+        ['Kept the stop where it was planned', !(t.stopMoves && t.stopMoves.some((m) => m.widened))],
+        ex === 'manual' || !ex ? ['Closed it by hand', R == null || R >= -1.15 ? null : false] : ['Exited where the plan said', ex !== 'liquidation'],
+      ];
+      return { score, grade, items, verdict, plan, lessons: Array.from(lessons), takeaway: learn ? learn.s : '' };
     },
     /* HTML block for the review modal */
     html(t, rv) {
@@ -438,13 +447,14 @@
           : '';
       return `<div class="review">
         <div class="rv-top">
-          <div class="rv-grade g-${rv.grade}">${rv.grade}<small>decision grade</small></div>
+          <div class="rv-grade g-${rv.grade}">${rv.grade}<small>${TM.t('decision grade')}</small></div>
           <div class="rv-sum">
             <div class="rv-line"><b>${t.side === 'long' ? 'LONG' : 'SHORT'} ${U.esc(name)}</b> · ${U.num(t.qty, t.qty < 1 ? 4 : t.qty % 1 ? 3 : 0)} @ ${U.price(t.entry)} → ${U.price(t.exit)}${t.lev > 1 ? ` · ${t.lev}×` : ''}</div>
             <div class="rv-out ${U.cls(t.pnl)}">${U.smoney(t.pnl)} ${t.r != null ? `<span class="muted">(${t.r >= 0 ? '+' : ''}${t.r.toFixed(2)}R)</span>` : ''} <span class="pill">${exitTxt}</span></div>
             <div class="rv-verdict">${rv.verdict}</div>
           </div>
         </div>
+        <ul class="plan-chk" aria-label="${TM.t('Did you follow the plan?')}">${(rv.plan || []).map(([k, v]) => `<li class="${v === true ? 'y' : v === false ? 'n' : 'm'}"><span class="pc-ic" aria-hidden="true"></span><span>${TM.t(k)}</span><span class="sr">${v === true ? TM.t('yes') : v === false ? TM.t('no') : ''}</span></li>`).join('')}</ul>
         <div class="rv-why">${why}</div>
         <ul class="rv-list">${li}</ul>
         ${costRows ? `<details class="rv-costs" open><summary>Fills & costs: how the simulator filled this trade</summary><table>${costRows.map(([k, v]) => `<tr><td>${k}</td><td class="mono">${v}</td></tr>`).join('')}</table>${planNote}</details>` : ''}

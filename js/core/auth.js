@@ -223,7 +223,7 @@
         const j = await sb('/auth/v1/signup?redirect_to=' + encodeURIComponent(appUrl('confirmed')), { method: 'POST', body: { email, password, data: { name } } });
         // Supabase returns a user without an identity (and sends no email) when the address is already registered
         if (!j.access_token && j.identities && !j.identities.length) return { ok: false, msg: 'An account with this email already exists. Try signing in instead.' };
-        if (!j.access_token) return { ok: true, confirm: true, email, msg: 'Almost done! We sent a confirmation link to ' + email + '. Open it on this device to go straight to your next lesson. (Check spam if it is not there in a minute.)' };
+        if (!j.access_token) return { ok: true, confirm: true, email, msg: TM.t('Almost done! We sent a confirmation link to {email}. Open it on this device to go straight to your next lesson. (Check spam if it is not there in a minute.)', { email }) };
         Auth._setSession(j);
         await Auth._loadProfile();
         return { ok: true, isNew: true };
@@ -257,7 +257,7 @@
       if (Auth.mode() === 'local') return { ok: false, msg: 'Password reset needs the online account system (not set up yet). In demo mode, create a new account instead.' };
       try {
         await sb('/auth/v1/recover?redirect_to=' + encodeURIComponent(appUrl('reset')), { method: 'POST', body: { email } });
-        return { ok: true, msg: 'If an account exists for ' + email + ', a reset link is on its way.' };
+        return { ok: true, msg: TM.t('If an account exists for {email}, a reset link is on its way.', { email }) };
       } catch (e) {
         return { ok: false, msg: friendly(e) };
       }

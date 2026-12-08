@@ -43,10 +43,10 @@
 
   /* -------- drills -------- */
   const LEVEL_RECIPES = [
-    () => ({ d: R.range(U.seed() % 999, 96, 102), levels: [{ price: 96, tol: 0.85, label: 'Support', color: '#16c784' }, { price: 102, tol: 0.85, label: 'Resistance', color: '#f0465a' }], prompt: 'Mark the <b>support</b> OR the <b>resistance</b> of this range.', need: 1 }),
-    () => ({ d: R.support(U.seed() % 999), levels: [{ price: 100.8, tol: 0.9, label: 'Support', color: '#16c784' }], prompt: 'Mark the <b>support</b> level that stopped three declines.', need: 1 }),
-    () => ({ d: R.resistance(U.seed() % 999), levels: [{ price: 99.4, tol: 0.9, label: 'Resistance', color: '#f0465a' }], prompt: 'Mark the <b>resistance</b> level that stopped three rallies.', need: 1 }),
-    () => ({ d: R.range(U.seed() % 999, 47, 50), levels: [{ price: 47, tol: 0.45, label: 'Support', color: '#16c784' }, { price: 50, tol: 0.45, label: 'Resistance', color: '#f0465a' }], prompt: 'Mark the <b>support</b> OR the <b>resistance</b> of this range.', need: 1 }),
+    () => ({ d: R.range(U.seed() % 999, 96, 102), levels: [{ price: 96, tol: 0.85, label: 'Support', color: '#3ddc97' }, { price: 102, tol: 0.85, label: 'Resistance', color: '#ff5d6c' }], prompt: 'Mark the <b>support</b> OR the <b>resistance</b> of this range.', need: 1 }),
+    () => ({ d: R.support(U.seed() % 999), levels: [{ price: 100.8, tol: 0.9, label: 'Support', color: '#3ddc97' }], prompt: 'Mark the <b>support</b> level that stopped three declines.', need: 1 }),
+    () => ({ d: R.resistance(U.seed() % 999), levels: [{ price: 99.4, tol: 0.9, label: 'Resistance', color: '#ff5d6c' }], prompt: 'Mark the <b>resistance</b> level that stopped three rallies.', need: 1 }),
+    () => ({ d: R.range(U.seed() % 999, 47, 50), levels: [{ price: 47, tol: 0.45, label: 'Support', color: '#3ddc97' }, { price: 50, tol: 0.45, label: 'Resistance', color: '#ff5d6c' }], prompt: 'Mark the <b>support</b> OR the <b>resistance</b> of this range.', need: 1 }),
   ];
   function drill(kind, after) {
     const body = U.el('<div class="drill"></div>');
@@ -78,7 +78,7 @@
         body.insertAdjacentHTML('afterbegin', `<p class="muted small">Fakeouts identified: <b>${S().counters.fakeoutsFound}</b> / 3 · Look at volume, the wick and the close.</p>`);
         const inner = U.el('<div></div>');
         body.appendChild(inner);
-        const C = TM.W.chartIn(inner, { candles: TM.Recipes.build(d).slice(0, cut + 1), lines: [{ price: res, color: '#f0465a', label: 'Resistance' }], rightPad: 8 });
+        const C = TM.W.chartIn(inner, { candles: TM.Recipes.build(d).slice(0, cut + 1), lines: [{ price: res, color: '#ff5d6c', label: 'Resistance' }], rightPad: 8 });
         w = { destroy: () => C.ch.destroy() };
         TM.W.choice(body, { prompt: 'Price just pushed above resistance. Real breakout or fakeout?', options: ['Real breakout — likely to continue', 'Fakeout — likely to fail'], answer: fake ? 1 : 0, explain: fake ? 'Weak volume, a long upper wick and no strong close: classic fakeout. Watch what happened next.' : 'A strong close above the level on a big volume spike: a genuine breakout. Watch what happened next.' }, (r) => {
           if (r.ok && fake) {

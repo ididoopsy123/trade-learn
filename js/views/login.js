@@ -17,40 +17,40 @@
       const root = U.el(`<div class="auth" id="auth">
         <canvas class="auth-bg" aria-hidden="true"></canvas>
         <section class="auth-brand">
-          <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#f0465a"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#f0465a" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#16c784"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#16c784" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#16c784"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#16c784" stroke-width="1.6"/></svg></span><span class="logo-t">TRADE<b>MASTERY</b></span></a>
-          <h1>Learn to trade <em>before</em> you risk real money.</h1>
+          <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#ff5d6c"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#ff5d6c" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#3ddc97"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#3ddc97" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#3ddc97"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#3ddc97" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
+          <h1>${TM.t('Learn to trade <em>before</em> you risk real money.')}</h1>
           <ul class="auth-points">
-            <li><span>👋</span><div><b>Start from zero</b><small>We explain what a chart even is before anything else.</small></div></li>
-            <li><span>🎮</span><div><b>$10,000 of practice money</b><small>Every price and trade is simulated. Mistakes cost nothing.</small></div></li>
-            <li><span>🛡️</span><div><b>Learn the habits that matter</b><small>A coach grades your discipline, not your luck.</small></div></li>
+            <li><div><b>${TM.t('Start from zero')}</b><small>${TM.t('We explain what a chart even is before anything else.')}</small></div></li>
+            <li><div><b>${TM.t('$10,000 of practice money')}</b><small>${TM.t('Every price and trade is simulated. Mistakes cost nothing.')}</small></div></li>
+            <li><div><b>${TM.t('Learn the habits that matter')}</b><small>${TM.t('A coach grades your discipline, not your luck.')}</small></div></li>
           </ul>
-          <p class="tiny muted">Educational simulator only. Not financial advice.</p>
+          <p class="tiny muted">${TM.t('Educational simulator only. Not financial advice.')}</p>
         </section>
         <section class="auth-card" aria-label="Sign in">
           ${proIntent && !guestDone ? `<div class="auth-progress"><b>Getting Pro</b><span>Sign in, or create a free account first. Pro is linked to your account, so it works on all your devices. Checkout opens right after.</span></div>` : ''}
-          ${guestDone ? `<div class="auth-progress"><b>✓ Lesson 1 complete${guestDone.quiz && guestDone.quiz.t ? ` · ${guestDone.quiz.r}/${guestDone.quiz.t} quiz` : ''}</b><span>${returning ? 'Sign in to save it' : 'Create your free account to save it'} and start <b>Lesson 2: What Is a Price Chart?</b>${returning ? '' : ' No card needed.'}</span></div>` : ''}
-          <div class="auth-tabs" role="tablist"><button role="tab" data-t="in" class="on">Sign in</button><button role="tab" data-t="up">Create account</button><i class="auth-ind"></i></div>
+          ${guestDone ? `<div class="auth-progress"><b>✓ ${TM.t('Lesson 1 complete')}${guestDone.quiz && guestDone.quiz.t ? ` · ${guestDone.quiz.r}/${guestDone.quiz.t} ${TM.t('quiz')}` : ''}</b><span>${TM.t(returning ? 'Sign in to save it' : 'Create your free account to save it')} ${TM.t('and start')} <b>${TM.t('Lesson 2: What Is a Price Chart?')}</b>${returning ? '' : ' ' + TM.t('No card needed.')}</span></div>` : ''}
+          <div class="auth-tabs" role="tablist"><button role="tab" data-t="in" class="on">${TM.t('Sign in')}</button><button role="tab" data-t="up">${TM.t('Create account')}</button><i class="auth-ind"></i></div>
           <form class="auth-form" data-f="in" novalidate>
-            <h2>Welcome back</h2><p class="muted small">Sign in to continue where you left off.</p>
-            <label class="fld">Email<input type="email" id="in-email" autocomplete="email" required placeholder="you@example.com"></label>
-            <label class="fld">Password<span class="pw"><input type="password" id="in-pw" autocomplete="current-password" required placeholder="Your password"><button type="button" class="pw-eye" aria-label="Show password">Show</button></span></label>
-            <button class="btn btn-primary btn-lg btn-block" type="submit">Sign in</button>
-            <div class="auth-links"><button type="button" class="link auth-forgot">Forgot your password?</button>${local ? '' : '<button type="button" class="link auth-resend">Resend confirmation email</button>'}</div>
+            <h2>${TM.t('Welcome back')}</h2><p class="muted small">${TM.t('Sign in to continue where you left off.')}</p>
+            <label class="fld">${TM.t('Email')}<input type="email" id="in-email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label class="fld">${TM.t('Password')}<span class="pw"><input type="password" id="in-pw" autocomplete="current-password" required placeholder="${TM.t('Your password')}"><button type="button" class="pw-eye" aria-label="Show password">${TM.t('Show')}</button></span></label>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">${TM.t('Sign in')}</button>
+            <div class="auth-links"><button type="button" class="link auth-forgot">${TM.t('Forgot your password?')}</button>${local ? '' : `<button type="button" class="link auth-resend">${TM.t('Resend confirmation email')}</button>`}</div>
           </form>
           <form class="auth-form" data-f="up" novalidate hidden>
-            <h2>Create your free account</h2><p class="muted small">Takes 20 seconds. No card needed. ${local ? '' : 'We email you a link to confirm your address.'}</p>
-            <label class="fld">Your name<input id="up-name" autocomplete="given-name" maxlength="30" required placeholder="What should we call you?"></label>
-            <label class="fld">Email<input type="email" id="up-email" autocomplete="email" required placeholder="you@example.com"></label>
-            <label class="fld">Password<span class="pw"><input type="password" id="up-pw" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters"><button type="button" class="pw-eye" aria-label="Show password">Show</button></span></label>
+            <h2>${TM.t('Create your free account')}</h2><p class="muted small">${TM.t('Takes 20 seconds. No card needed.')} ${local ? '' : TM.t('We email you a link to confirm your address.')}</p>
+            <label class="fld">${TM.t('Your name')}<input id="up-name" autocomplete="given-name" maxlength="30" required placeholder="${TM.t('What should we call you?')}"></label>
+            <label class="fld">${TM.t('Email')}<input type="email" id="up-email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label class="fld">${TM.t('Password')}<span class="pw"><input type="password" id="up-pw" autocomplete="new-password" required minlength="8" placeholder="${TM.t('At least 8 characters')}"><button type="button" class="pw-eye" aria-label="Show password">${TM.t('Show')}</button></span></label>
             <div class="pw-meter"><i></i></div>
-            <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">${TM.t('Create account')}</button>
             <p class="tiny muted center">By creating an account you agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
           </form>
           <form class="auth-form" data-f="forgot" novalidate hidden>
-            <h2>Reset your password</h2><p class="muted small">Enter your email and we'll send you a reset link.</p>
-            <label class="fld">Email<input type="email" id="fg-email" autocomplete="email" required></label>
-            <button class="btn btn-primary btn-lg btn-block" type="submit">Send reset link</button>
-            <button type="button" class="link auth-back">← Back to sign in</button>
+            <h2>${TM.t('Reset your password')}</h2><p class="muted small">${TM.t("Enter your email and we'll send you a reset link.")}</p>
+            <label class="fld">${TM.t('Email')}<input type="email" id="fg-email" autocomplete="email" required></label>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">${TM.t('Send reset link')}</button>
+            <button type="button" class="link auth-back">${TM.t('← Back to sign in')}</button>
           </form>
           <div class="auth-msg" role="alert"></div>
           ${local ? '<p class="auth-demo">🧪 <b>Demo mode:</b> accounts are saved on this device only. The site owner can connect real online accounts in the settings file.</p>' : ''}
@@ -62,7 +62,7 @@
       const msg = $('.auth-msg');
       const say = (t, kind = 'bad') => {
         msg.className = 'auth-msg show ' + kind;
-        msg.textContent = t;
+        msg.textContent = TM.t(t);
       };
       const tab = (t) => {
         U.$$('.auth-form', root).forEach((f) => (f.hidden = f.dataset.f !== t));
@@ -86,7 +86,7 @@
       U.on(root, 'click', '.pw-eye', (e, b) => {
         const i = b.previousElementSibling;
         i.type = i.type === 'password' ? 'text' : 'password';
-        b.textContent = i.type === 'password' ? 'Show' : 'Hide';
+        b.textContent = TM.t(i.type === 'password' ? 'Show' : 'Hide');
       });
       $('#up-pw').oninput = (e) => {
         const v = e.target.value;
@@ -100,7 +100,7 @@
         b.disabled = on;
         if (on) {
           b.dataset.l = b.textContent;
-          b.innerHTML = '<span class="spin"></span> ' + label;
+          b.innerHTML = '<span class="spin"></span> ' + TM.t(label);
         } else b.textContent = b.dataset.l || b.textContent;
       };
       const finish = (res) => {
@@ -214,7 +214,7 @@
         const Y = (v) => h * 0.1 + (1 - (v - mn) / (mx - mn)) * h * 0.8;
         vis.forEach((b, k) => {
           const x = k * bw - off;
-          c.strokeStyle = c.fillStyle = b.c >= b.o ? '#16c784' : '#f0465a';
+          c.strokeStyle = c.fillStyle = b.c >= b.o ? '#3ddc97' : '#ff5d6c';
           c.beginPath();
           c.moveTo(x + 5, Y(b.h));
           c.lineTo(x + 5, Y(b.l));
