@@ -147,7 +147,7 @@
         ${TM.Auth && TM.Auth.mode() === 'supabase' ? `<div class="pro-acct"><span class="muted small">Pro is added to <b>${U.esc(TM.Auth.user.email)}</b> automatically after you pay.</span><button class="btn btn-sm" id="pro-refresh">I've paid: refresh my Pro status</button></div>` : ''}
         <form class="pro-key"><label class="fld">${TM.Auth && TM.Auth.mode() === 'supabase' ? 'Have a promo code?' : 'Already bought? Enter your license key or promo code'}<input id="pro-key-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label><button class="btn">Activate</button></form>
         <div class="w-fb pro-fb"></div>
-        <p class="tiny muted">${U.esc(C.activationLimitNote)} Questions? ${U.esc(C.supportEmail)} · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+        <p class="tiny muted">${U.esc(C.activationLimitNote)} Questions? ${U.esc(C.supportEmail)} · <a href="/terms" target="_blank" rel="noopener">Terms</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
       </div>`);
       const buyLink = el.querySelector('#pro-buy-link');
       if (buyLink && window.TMTrack) buyLink.addEventListener('click', () => TMTrack.perSession('checkout_click'));

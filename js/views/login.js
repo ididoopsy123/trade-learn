@@ -17,7 +17,7 @@
       const root = U.el(`<div class="auth" id="auth">
         <canvas class="auth-bg" aria-hidden="true"></canvas>
         <section class="auth-brand">
-          <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#ff5d6c"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#ff5d6c" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#3ddc97"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#3ddc97" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#3ddc97"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#3ddc97" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
+          <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#ff5d6c"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#ff5d6c" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#3ddc97"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#3ddc97" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#3ddc97"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#3ddc97" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
           <h1>${TM.t('Learn to trade <em>before</em> you risk real money.')}</h1>
           <ul class="auth-points">
             <li><div><b>${TM.t('Start from zero')}</b><small>${TM.t('We explain what a chart even is before anything else.')}</small></div></li>
@@ -44,7 +44,7 @@
             <label class="fld">${TM.t('Password')}<span class="pw"><input type="password" id="up-pw" autocomplete="new-password" required minlength="8" placeholder="${TM.t('At least 8 characters')}"><button type="button" class="pw-eye" aria-label="Show password">${TM.t('Show')}</button></span></label>
             <div class="pw-meter"><i></i></div>
             <button class="btn btn-primary btn-lg btn-block" type="submit">${TM.t('Create account')}</button>
-            <p class="tiny muted center">By creating an account you agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+            <p class="tiny muted center">By creating an account you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
           </form>
           <form class="auth-form" data-f="forgot" novalidate hidden>
             <h2>${TM.t('Reset your password')}</h2><p class="muted small">${TM.t("Enter your email and we'll send you a reset link.")}</p>
