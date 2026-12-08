@@ -31,7 +31,7 @@
         return `<section class="level card ${unlocked ? '' : 'locked'} ${L.star ? 'star' : ''}">
           <header class="lv-head"><span class="lv-ic">${L.icon}</span><div class="lv-t"><div class="eyebrow">${L.id === 'C' ? 'Bonus track' : 'Level ' + L.id}${L.star ? ' · ⭐ Most important' : ''}</div><h3>${L.name}</h3><p class="muted small">${L.blurb}</p></div>
           <div class="lv-prog"><div class="xpbar"><i style="width:${(nd / ls.length) * 100}%"></i></div><span class="small muted">${nd}/${ls.length} lessons${L.rank !== 'Bonus' ? ' · unlocks rank ' + L.rank : ''}</span></div></header>
-          ${unlocked ? '' : `<div class="lock-msg">🔒 Complete ${L.id === 'C' ? 'Level 1' : 'Level ' + (typeof L.id === 'number' ? L.id - 1 : '')} to unlock — or enable "Unlock all levels" in Settings.</div>`}
+          ${unlocked ? '' : `<div class="lock-msg">${TM.ICON.lock} Complete ${L.id === 'C' ? 'Level 1' : 'Level ' + (typeof L.id === 'number' ? L.id - 1 : '')} to unlock — or enable "Unlock all levels" in Settings.</div>`}
           <div class="lessons">${ls
             .map((l) => {
               const st = done(l.id) ? 'done' : next && next.id === l.id ? 'next' : unlocked ? 'open' : 'locked';
@@ -60,7 +60,7 @@
       return;
     }
     if (!TM.Lessons.unlocked(lesson)) {
-      el.innerHTML = `<div class="card"><h3>🔒 Lesson locked</h3><p class="muted">Complete the previous level first, or enable "Unlock all levels" in Settings.</p><a class="btn btn-primary" href="#academy">Back to the Academy</a></div>`;
+      el.innerHTML = `<div class="card"><h3>${TM.ICON.lock} Lesson locked</h3><p class="muted">Complete the previous level first, or enable "Unlock all levels" in Settings.</p><a class="btn btn-primary" href="#academy">Back to the Academy</a></div>`;
       return;
     }
     const s = S();

@@ -77,7 +77,7 @@
     steps: [
       learn(
         'A chart is a picture of price over time',
-        `<ul class="bul"><li>Read a chart <b>left to right</b>, like a book. The left side is the past, the right side is now.</li><li><b>Higher</b> on the chart = <b>higher price</b>. Lower = cheaper.</li><li>The numbers along the <b>right edge</b> are prices. The labels along the <b>bottom</b> are times.</li><li>👆 <b>Tap anywhere on the line below</b> to read the exact price at that moment.</li></ul>`,
+        `<ul class="bul"><li>Read a chart <b>left to right</b>, like a book. The left side is the past, the right side is now.</li><li><b>Higher</b> on the chart = <b>higher price</b>. Lower = cheaper.</li><li>The numbers along the <b>right edge</b> are prices. The labels along the <b>bottom</b> are times.</li><li><b>Tap anywhere on the line below</b> to read the exact price at that moment.</li></ul>`,
         Object.assign({ w: 'chart', data: R.uptrend(84), lineInfo: true, caption: 'This line chart shows the simulated price of a stock, hour by hour.' }, lineOnly)
       ),
       learn(
@@ -108,7 +108,7 @@
     steps: [
       learn(
         'Same price, more detail',
-        `<p>A line shows only <b>one price</b> for each period. A <b>candle</b> shows <b>four</b>:</p><ul class="bul"><li><b>Open</b>: the price when the period started</li><li><b>Close</b>: the price when it ended</li><li><b>High</b>: the highest price reached</li><li><b>Low</b>: the lowest price reached</li></ul><p>👆 Use the <b>Line / Candles</b> switch below. It's the <b>same data</b>, drawn two ways. Then tap a candle to read its four prices.</p>`,
+        `<p>A line shows only <b>one price</b> for each period. A <b>candle</b> shows <b>four</b>:</p><ul class="bul"><li><b>Open</b>: the price when the period started</li><li><b>Close</b>: the price when it ended</li><li><b>High</b>: the highest price reached</li><li><b>Low</b>: the lowest price reached</li></ul><p>Use the <b>Line / Candles</b> switch below. It's the <b>same data</b>, drawn two ways. Then tap a candle to read its four prices.</p>`,
         { w: 'chart', data: R.uptrend(89), typeToggle: true, volume: false, clickInfo: true, caption: 'Each candle here covers one hour of trading.' }
       ),
       learn(

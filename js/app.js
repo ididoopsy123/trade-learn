@@ -19,6 +19,22 @@
     { id: 'tests', icon: '🧠', label: 'Knowledge Tests', n: 10, g: 'Learn' },
   ];
   TM.NAV = NAV;
+  const ICON = {
+    home: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>',
+    academy: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 6h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>',
+    practice: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>',
+    day: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    swing: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M2 18c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>',
+    crypto: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M15.5 9.5A6 6 0 1 1 9.5 15.5"/></svg>',
+    scenarios: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>',
+    portfolio: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+    challenges: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
+    achievements: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>',
+    journal: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+    tests: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>',
+  };
+  TM.ICON = ICON;
+  TM.ICON.lock = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   TM.Views = TM.Views || {};
   let current = null;
   let currentId = '';
@@ -143,7 +159,7 @@
     const eq = TM.mainEquity();
     const pnl = eq - s.account.start;
     el.innerHTML = `
-      <a class="tchip rank-chip" href="#achievements" title="${r.name} — ${nr ? nr.xp - s.xp + ' XP to ' + nr.name : 'Top rank'}"><span>${r.icon}</span><span class="rc-t"><b>${r.name}</b><span class="xpbar"><i style="width:${lp.pct.toFixed(1)}%"></i></span></span><span class="mono xp">${s.xp} XP</span></a>
+      <a class="tchip rank-chip" href="#achievements" title="${r.name} — ${nr ? nr.xp - s.xp + ' XP to ' + nr.name : 'Top rank'}"><span class="rc-t"><b>${r.name}</b><span class="xpbar"><i style="width:${lp.pct.toFixed(1)}%"></i></span></span><span class="mono xp">${s.xp} XP</span></a>
       <a class="tchip bal-chip" href="#portfolio" title="Simulated account equity"><span class="muted small">SIM equity</span><b class="mono">${U.money(eq)}</b><span class="mono small ${U.cls(pnl)}">${U.smoney(pnl, 0)}</span></a>`;
     const badge = (id, n) => {
       const b = document.querySelector(`.nav a[data-id="${id}"] .nbadge`);
@@ -162,11 +178,11 @@
     side.innerHTML = `
       <a class="logo" href="#home"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#c2362f"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#c2362f" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#0f7b4f"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#0f7b4f" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#0f7b4f"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#0f7b4f" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
       <nav class="nav">${['', 'Learn', 'Trade', 'Track']
-        .map((g) => (g ? `<div class="nav-g">${TM.t(g)}</div>` : '') + NAV.filter((n) => n.g === g).map((n) => `<a href="#${n.id}" data-id="${n.id}"><span class="nic">${n.icon}</span><span class="nl">${TM.t(n.label)}</span>${TM.Pro.canView(n.id) ? '' : '<span class="pro-tag nav-pro">PRO</span>'}<span class="nbadge" hidden>0</span></a>`).join(''))
+        .map((g) => (g ? `<div class="nav-g">${TM.t(g)}</div>` : '') + NAV.filter((n) => n.g === g).map((n) => `<a href="#${n.id}" data-id="${n.id}"><span class="nic">${ICON[n.id] || ''}</span><span class="nl">${TM.t(n.label)}</span>${TM.Pro.canView(n.id) ? '' : '<span class="pro-tag nav-pro">PRO</span>'}<span class="nbadge" hidden>0</span></a>`).join(''))
         .join('')}</nav>
       <div class="side-foot">
         ${TM.Pro.has() ? '' : '<button class="side-up" id="side-up"><b>Upgrade to Pro</b><span>Unlock every simulator & lesson</span></button>'}
-        <button class="btn btn-ghost btn-sm" id="open-settings">⚙ ${TM.t('Settings')}</button>
+        <button class="btn btn-ghost btn-sm" id="open-settings">${TM.t('Settings')}</button>
         <p class="tiny muted">All prices, accounts and trades are <b>simulated</b>. No real money. Educational only — not financial advice.</p>
         <p class="tiny"><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a>${TM.Pro.has() ? '' : ' · <a href="#" id="side-pro">Get Pro</a>'}</p>
       </div>`;
@@ -282,7 +298,7 @@
       <h4 style="margin-top:0">${TM.t('Account')}</h4>
       <div class="set-row"><span><b>${U.esc((TM.Auth.user && TM.Auth.user.email) || '')}</b><br><span class="muted small">${TM.Auth.mode() === 'supabase' ? TM.t('Online account · progress syncs across devices') : 'Demo account · saved on this device only'}</span></span><button class="btn btn-sm btn-ghost" id="set-out">${TM.t('Sign out')}</button></div>
       <label class="fld">${TM.t('Your trader name')}<input id="set-name" value="${U.esc(s.name)}" maxlength="24"></label>
-      <div class="set-row"><span>${TM.t('Language')}</span>${TM.i18n.picker('set-lang').replace(/<span>[^<]*<\/span>/, '')}</div>
+      <div class="set-row"><span>${TM.t('Language')}</span>${TM.i18n.picker('set-lang')}</div>
       ${TM.i18n.lang !== 'en' ? `<p class="muted small">${TM.t('Some screens are still in English. More of the app will be translated over time.')}</p>` : ''}
       <div class="set-row"><span>${TM.t('Sound effects')}</span><label class="sw"><input type="checkbox" id="set-sound" ${s.settings.sound ? 'checked' : ''}><i></i></label></div>
       <div class="set-row"><span>${TM.t('Coach hints during simulations')}</span><label class="sw"><input type="checkbox" id="set-hints" ${s.settings.hints ? 'checked' : ''}><i></i></label></div>
@@ -427,7 +443,7 @@
     const done = TM.Lessons.list.filter((l) => s.lessons[l.id] && s.lessons[l.id].done).length;
     const rec = TM.Coach.recommend();
     const firstTradeDue = !s.trades.some((t) => t.mode === 'practice' || t.mode === 'crypto') && !s.account.positions.length;
-    const tile = (n) => `<a class="tile" href="#${n.id}"><span class="tile-ic">${n.icon}</span><b>${n.label}${TM.Pro.canView(n.id) ? '' : ' ' + TM.Pro.tag()}</b><span class="muted small">${
+    const tile = (n) => `<a class="tile" href="#${n.id}"><span class="tile-ic">${ICON[n.id] || ''}</span><b>${n.label}${TM.Pro.canView(n.id) ? '' : ' ' + TM.Pro.tag()}</b><span class="muted small">${
       {
         academy: `${done}/${TM.Lessons.list.length} lessons complete`,
         practice: 'Paper trade 6 simulated stocks',
@@ -466,7 +482,7 @@
       </section>
       <div class="grid g3">
         <section class="card">
-          <h3>Today’s goals <span class="pill">🔥 ${d.streak || 0}-day streak</span></h3>
+          <h3>Today’s goals <span class="pill">${d.streak || 0}-day streak</span></h3>
           <ul class="goals">${d.goals
             .map((g) => {
               const G = TM.Progress.GOALS[g];

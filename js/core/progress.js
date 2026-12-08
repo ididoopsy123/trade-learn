@@ -115,7 +115,7 @@
           s.achievements[a.id] = Date.now();
           TM.Store.save();
           setTimeout(() => {
-            U.toast(`<span class="ach-toast">${a.icon}</span> <b>Achievement:</b> ${a.name}`, 'ach', { ms: 4200 });
+            U.toast(`<b>Achievement:</b> ${a.name}`, 'ach', { ms: 4200 });
             if (a.xp) P.addXP(a.xp, 'Achievement: ' + a.name, true);
           }, 300);
         }
@@ -218,7 +218,7 @@
         if (d.goals.every((g) => d.done[g])) {
           d.streak = (d.streak || 0) + 1;
           d.last = d.date;
-          setTimeout(() => P.addXP(60, `All daily goals done · ${d.streak}-day streak 🔥`), 700);
+          setTimeout(() => P.addXP(60, `All daily goals done · ${d.streak}-day streak`), 700);
         }
       }
       TM.Store.save();

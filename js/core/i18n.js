@@ -58,7 +58,7 @@
     },
     // a compact <select>, languages written in their own script
     picker(id) {
-      return `<label class="lang-pick"><span>${TM.t('Language')}</span><select ${id ? `id="${id}"` : ''} aria-label="Language">${LANGS.map((l) => `<option value="${l.code}" lang="${l.code}" ${l.code === lang ? 'selected' : ''}>${l.name}</option>`).join('')}</select></label>`;
+      return `<label class="lang-pick"><span>${TM.t('Language')}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><select ${id ? `id="${id}"` : ''} aria-label="Language">${LANGS.map((l) => `<option value="${l.code}" lang="${l.code}" ${l.code === lang ? 'selected' : ''}>${l.name}</option>`).join('')}</select></label>`;
     },
   };
   TM.i18n.apply();

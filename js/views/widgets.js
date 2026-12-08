@@ -128,7 +128,7 @@
     }
     if (!bar.children.length) bar.remove();
     if (cfg.lineInfo) {
-      const info = U.el('<div class="w-info muted">👆 Tap anywhere on the line to read the price at that moment.</div>');
+      const info = U.el('<div class="w-info muted">Tap anywhere on the line to read the price at that moment.</div>');
       C.ch.o.onCandleClick = (i, k) => {
         info.innerHTML = `At <b>${U.dow(k.t)} ${U.hm(k.t)}</b> the price was <b class="mono">$${U.price(k.c)}</b>. ${i > 0 ? (k.c >= C.d[i - 1].c ? '<span class="up">It had just gone up.</span>' : '<span class="down">It had just gone down.</span>') : ''}`;
         C.ch.setMarkers([{ i, kind: 'dot', price: k.c, color: '#a36b00', ring: true }]);
@@ -168,7 +168,7 @@
     const C = chartIn(host, cfg);
     const layer = U.el('<div class="tour-layer"></div>');
     C.box.appendChild(layer);
-    const info = U.el('<div class="tour-info"><span class="tour-n">👆</span><div>Tap circle <b>1</b> to start.</div></div>');
+    const info = U.el('<div class="tour-info"><div>Tap circle <b>1</b> to start.</div></div>');
     host.appendChild(info);
     const prog = U.el(`<div class="tour-prog small muted">0 / ${cfg.spots.length} explored</div>`);
     host.appendChild(prog);

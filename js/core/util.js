@@ -143,7 +143,7 @@ TM.Views = TM.Views || {};
     }
     root.appendChild(t);
     // keep the stack short so toasts never bury the page
-    while (root.children.length > (innerWidth < 700 ? 1 : 2)) root.firstElementChild.remove();
+    while (root.children.length > 1) root.firstElementChild.remove(); // one message at a time, newest wins
     requestAnimationFrame(() => t.classList.add('show'));
     setTimeout(() => {
       t.classList.remove('show');
