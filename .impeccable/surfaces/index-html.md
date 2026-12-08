@@ -7,14 +7,14 @@ related_targets: ["app.html"]
 
 ## Direction contract
 
-THESIS: Trade Mastery is a marked workbook for trading: every screen is a worksheet where you learn one idea, write your answer or plan, and get it marked. It refuses the dark neon trading-terminal default (black canvas, glowing candles, dense side panels).
+THESIS: Trade Mastery is a practice desk where the chart explains everything: you learn one idea on candles, place a practice trade on the same kind of chart, and get a process grade beside your result.
 
-OWN-WORLD: Cool white graph-paper ground (#f7f9fc) with faint blue ruling behind charts; ballpoint-blue ink (#1f3fbf) for the single primary action and links; graphite ink text (#18202b); red marking pen (#c2362f) for losses, wrong answers and the grade circle; green (#0f7b4f) for gains; highlighter yellow under key terms. Source Serif 4 headings, Public Sans body, IBM Plex Mono for every price and amount. White sheets with a hairline border and a soft offset shadow; 8px radius; no glow, no gradients.
+OWN-WORLD: Near-black ground (#07090c), panels #0e1217 with hairlines, off-white ink, one signal lime (#c6f432) for the single action, green #3ddc97 / red #ff5d6c only for market direction and right/wrong. Instrument Sans for reading, JetBrains Mono for every number. Flat, no glows.
 
-STORY: A first-time visitor sees one worked example (learn → try → feedback), taps Start learning free, finishes lesson 1 without an account, and saves progress after. In practice they fill in a plan (size, stop, target), commit, and see a process grade beside P&L.
+STORY: The visitor sees a live-looking practice market, reads the promise, scrolls into a pinned chart that moves through learn → try → get marked, then taps Start learning free and finishes lesson 1 without an account.
 
-FIRST VIEWPORT: Phone: headline in serif at about 2.2rem, one sentence, the blue "Start learning free" button, "Lesson 1 needs no account" beneath, all above the fold; the three-step marked example sheet starts directly below. Desktop: copy left, example sheet right.
+FIRST VIEWPORT: Full-width practice chart band, headline "Learn a move. Make it. See how you did.", one sentence, the lime "Start learning free" button and the no-account note above the fold on phone and desktop.
 
-FORM: Workbook worksheets (option B of three explored: dark chart-led, workbook, specimen banknote), seed:8bc8ecaaceafbeb4. Signature interaction: answers and plans get marked in red/green pen with a short ink-in motion (none under reduced motion).
+FORM: Dark chart-led (option A of three explored; chosen by the owner after trying the workbook). Signature interaction: the scroll-driven story chart with step tabs; sections rise in once; reduced motion shows end states.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

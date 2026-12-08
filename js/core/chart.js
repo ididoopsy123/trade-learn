@@ -4,22 +4,22 @@
   const U = TM.U;
   const Ind = TM.Ind;
   const COL = {
-    bg: '#ffffff',
-    grid: '#e9edf3',
-    axis: '#5c6675',
-    text: '#3d4756',
-    up: '#0f7b4f',
-    down: '#c2362f',
-    upVol: 'rgba(15, 123, 79, 0.21)',
-    downVol: 'rgba(194, 54, 47, 0.21)',
-    ema9: '#a36b00',
-    ema20: '#1f3fbf',
-    ema50: '#8b3fb8',
-    sma20: '#0e7f8f',
-    vwap: '#b0307a',
-    bb: 'rgba(85, 96, 112, 0.675)',
-    bbFill: 'rgba(85, 96, 112, 0.054)',
-    cross: 'rgba(24, 32, 43, 0.175)',
+    bg: '#0b0e12',
+    grid: '#161b22',
+    axis: '#8a94a6',
+    text: '#b8c1cf',
+    up: '#3ddc97',
+    down: '#ff5d6c',
+    upVol: 'rgba(61, 220, 151, 0.21)',
+    downVol: 'rgba(255, 93, 108, 0.21)',
+    ema9: '#f2b84b',
+    ema20: '#c6f432',
+    ema50: '#c084fc',
+    sma20: '#38c6d9',
+    vwap: '#ff8fd0',
+    bb: 'rgba(154, 164, 177, 0.675)',
+    bbFill: 'rgba(154, 164, 177, 0.054)',
+    cross: 'rgba(238, 241, 244, 0.175)',
   };
   TM.ChartColors = COL;
 
@@ -325,7 +325,7 @@
       // watermark
       if (this.o.watermark) {
         c.save();
-        c.fillStyle = 'rgba(24, 32, 43, 0.042)';
+        c.fillStyle = 'rgba(238, 241, 244, 0.042)';
         c.font = `700 ${Math.max(18, Math.min(44, W / 14))}px Sora, Inter, sans-serif`;
         c.textAlign = 'center';
         c.fillText((this.o.symbol ? this.o.symbol + ' · ' : '') + this.o.watermark, plotW / 2, this.mainT + this.mainH / 2);
@@ -341,10 +341,10 @@
           y2 = this.yOf(Math.min(z.p1, z.p2));
         const x1 = z.i1 != null ? this.xOf(z.i1) - this.barW / 2 : 0;
         const x2 = z.i2 != null ? this.xOf(z.i2) + this.barW / 2 : plotW;
-        c.fillStyle = z.color || 'rgba(31, 63, 191, 0.075)';
+        c.fillStyle = z.color || 'rgba(198, 244, 50, 0.075)';
         c.fillRect(x1, y1, x2 - x1, Math.max(2, y2 - y1));
         if (z.label) {
-          c.fillStyle = z.textColor || '#3a4f8f';
+          c.fillStyle = z.textColor || '#9aa4b1';
           c.font = '600 10.5px Inter, sans-serif';
           c.textAlign = 'left';
           c.textBaseline = 'top';
@@ -354,7 +354,7 @@
       // highlights
       this.hl.forEach((h) => {
         if (h.i < i0 || h.i > i1) return;
-        c.fillStyle = h.color || 'rgba(245, 197, 24, 0.176)';
+        c.fillStyle = h.color || 'rgba(242, 184, 75, 0.176)';
         const x = this.xOf(h.i);
         c.fillRect(x - this.barW / 2, this.mainT, this.barW, this.mainH);
       });
@@ -399,7 +399,7 @@
             y = this.yOf(d[i].c);
           i === i0 ? c.moveTo(x, y) : c.lineTo(x, y);
         }
-        c.strokeStyle = '#2a4fd6';
+        c.strokeStyle = '#d4f75e';
         c.lineWidth = 1.8;
         c.stroke();
       } else {
@@ -441,7 +441,7 @@
           y2 = y2 + k * (xe - x2);
           x2 = xe;
         }
-        c.strokeStyle = s.color || '#a36b00';
+        c.strokeStyle = s.color || '#f2b84b';
         c.lineWidth = s.width || 1.6;
         c.setLineDash(s.dash || []);
         c.beginPath();
@@ -486,12 +486,12 @@
           }
         } else {
           const y = this.yOf(m.price != null ? m.price : k.c);
-          c.fillStyle = m.color || '#a36b00';
+          c.fillStyle = m.color || '#f2b84b';
           c.beginPath();
           c.arc(x, y, m.r || 4.5, 0, Math.PI * 2);
           c.fill();
           if (m.ring) {
-            c.strokeStyle = m.color || '#a36b00';
+            c.strokeStyle = m.color || '#f2b84b';
             c.lineWidth = 2;
             c.beginPath();
             c.arc(x, y, (m.r || 4.5) + 5, 0, Math.PI * 2);
@@ -512,10 +512,10 @@
         const x = this.xOf(t.i),
           y = this.yOf(t.price);
         const w = c.measureText(t.text).width + 10;
-        c.fillStyle = 'rgba(244, 246, 250, 0.82)';
+        c.fillStyle = 'rgba(11, 14, 18, 0.85)';
         const bx = t.align === 'left' ? x : t.align === 'right' ? x - w : x - w / 2;
         c.fillRect(bx, y - 9, w, 18);
-        c.fillStyle = t.color || '#18202b';
+        c.fillStyle = t.color || '#eef1f4';
         c.fillText(t.text, t.align === 'left' ? x + 5 : t.align === 'right' ? x - 5 : x, y);
       });
       c.restore();
@@ -523,7 +523,7 @@
       this.lines.forEach((l) => {
         if (l.price == null || l.price < this.pMin || l.price > this.pMax) return;
         const y = Math.round(this.yOf(l.price)) + 0.5;
-        c.strokeStyle = l.color || '#1f3fbf';
+        c.strokeStyle = l.color || '#c6f432';
         c.lineWidth = l.width || 1.2;
         c.setLineDash(l.dash || (l.draggable ? [6, 4] : []));
         c.beginPath();
@@ -536,10 +536,10 @@
         const txt = (l.label ? l.label + ' ' : '') + U.price(l.price, this.dec(l.price));
         c.font = '600 10.5px "JetBrains Mono", monospace';
         const tw = c.measureText(txt).width + 10;
-        c.fillStyle = l.color || '#1f3fbf';
+        c.fillStyle = l.color || '#c6f432';
         const lx = Math.max(x1 + 2, plotW - tw - 4);
         c.fillRect(lx, y - 9, tw, 18);
-        c.fillStyle = '#ffffff';
+        c.fillStyle = '#07090c';
         c.textAlign = 'left';
         c.textBaseline = 'middle';
         c.fillText(txt, lx + 5, y);
@@ -562,7 +562,7 @@
         c.setLineDash([]);
         c.fillStyle = up ? COL.up : COL.down;
         c.fillRect(plotW, y - 9, this.axisW, 18);
-        c.fillStyle = '#ffffff';
+        c.fillStyle = '#07090c';
         c.font = '700 10.5px "JetBrains Mono", monospace';
         c.textAlign = 'left';
         c.textBaseline = 'middle';
@@ -576,7 +576,7 @@
       this._crosshair();
       if (this.o.legend) this._legend();
       if (this.mode === 'level') {
-        c.fillStyle = 'rgba(245, 197, 24, 0.99)';
+        c.fillStyle = 'rgba(242, 184, 75, 0.99)';
         c.font = '600 11px Inter, sans-serif';
         c.textAlign = 'right';
         c.textBaseline = 'top';
@@ -608,7 +608,7 @@
     _pane(pr, i0, i1) {
       const c = this.ctx,
         C = this.calcd;
-      c.fillStyle = '#ffffff';
+      c.fillStyle = COL.bg;
       c.fillRect(0, pr.top, this.W, pr.h);
       c.strokeStyle = COL.grid;
       c.beginPath();
@@ -620,10 +620,10 @@
       c.textBaseline = 'top';
       if (pr.name === 'rsi' && C.rsi) {
         const Y = (v) => pr.top + 4 + (1 - v / 100) * (pr.h - 8);
-        c.fillStyle = 'rgba(109, 79, 194, 0.056)';
+        c.fillStyle = 'rgba(167, 139, 250, 0.056)';
         c.fillRect(0, Y(70), this.plotW, Y(30) - Y(70));
         [70, 30].forEach((lv) => {
-          c.strokeStyle = lv === 70 ? 'rgba(194, 54, 47, 0.338)' : 'rgba(15, 123, 79, 0.338)';
+          c.strokeStyle = lv === 70 ? 'rgba(255, 93, 108, 0.338)' : 'rgba(61, 220, 151, 0.338)';
           c.setLineDash([4, 3]);
           c.beginPath();
           c.moveTo(0, Y(lv));
@@ -637,7 +637,7 @@
         c.beginPath();
         c.rect(0, pr.top, this.plotW, pr.h);
         c.clip();
-        c.strokeStyle = '#6d4fc2';
+        c.strokeStyle = '#a78bfa';
         c.lineWidth = 1.4;
         c.beginPath();
         let s = false;
@@ -651,7 +651,7 @@
         c.stroke();
         c.restore();
         const lv = C.rsi[Math.min(i1, this.count() - 1)];
-        c.fillStyle = '#6d4fc2';
+        c.fillStyle = '#a78bfa';
         c.fillText('RSI(14) ' + (lv != null ? lv.toFixed(1) : '–'), 6, pr.top + 4);
       }
       if (pr.name === 'macd' && C.macd) {
@@ -671,13 +671,13 @@
         for (let i = i0; i <= i1; i++) {
           const h = M.hist[i];
           if (h == null) continue;
-          c.fillStyle = h >= 0 ? 'rgba(15, 123, 79, 0.413)' : 'rgba(194, 54, 47, 0.413)';
+          c.fillStyle = h >= 0 ? 'rgba(61, 220, 151, 0.413)' : 'rgba(255, 93, 108, 0.413)';
           const y = Y(h);
           c.fillRect(this.xOf(i) - bw / 2, Math.min(y, mid), bw, Math.abs(y - mid));
         }
         [
-          [M.macd, '#1f3fbf'],
-          [M.signal, '#a36b00'],
+          [M.macd, '#c6f432'],
+          [M.signal, '#f2b84b'],
         ].forEach(([arr, col]) => {
           c.strokeStyle = col;
           c.lineWidth = 1.3;
@@ -691,16 +691,16 @@
           c.stroke();
         });
         c.restore();
-        c.fillStyle = '#1f3fbf';
+        c.fillStyle = '#c6f432';
         c.fillText('MACD(12,26,9)', 6, pr.top + 4);
-        c.fillStyle = '#a36b00';
+        c.fillStyle = '#f2b84b';
         c.fillText('signal', 96, pr.top + 4);
       }
     }
     _timeAxis(i0, i1) {
       const c = this.ctx;
       const y = this.H - this.timeH;
-      c.fillStyle = '#ffffff';
+      c.fillStyle = COL.bg;
       c.fillRect(0, y, this.W, this.timeH);
       c.fillStyle = COL.axis;
       c.font = '10px "JetBrains Mono", monospace';
@@ -738,9 +738,9 @@
         c.stroke();
         c.setLineDash([]);
         const p = this.pOf(h.y);
-        c.fillStyle = '#dde2ea';
+        c.fillStyle = '#232a33';
         c.fillRect(this.plotW, h.y - 9, this.axisW, 18);
-        c.fillStyle = '#18202b';
+        c.fillStyle = '#eef1f4';
         c.font = '10.5px "JetBrains Mono", monospace';
         c.textAlign = 'left';
         c.textBaseline = 'middle';
@@ -753,9 +753,9 @@
         const lbl = interval >= 86000 ? U.dow(k.t) + ' ' + U.md(k.t) : U.md(k.t) + ' ' + U.hm(k.t);
         c.font = '10px "JetBrains Mono", monospace';
         const tw = c.measureText(lbl).width + 12;
-        c.fillStyle = '#dde2ea';
+        c.fillStyle = '#232a33';
         c.fillRect(x - tw / 2, this.H - this.timeH, tw, this.timeH);
-        c.fillStyle = '#18202b';
+        c.fillStyle = '#eef1f4';
         c.textAlign = 'center';
         c.fillText(lbl, x, this.H - this.timeH / 2);
       }
@@ -779,7 +779,7 @@
         c.fillText(t, x, y);
         x += c.measureText(t).width + 8;
       };
-      if (this.o.symbol) seg(this.o.symbol, '#18202b');
+      if (this.o.symbol) seg(this.o.symbol, '#eef1f4');
       const col = k.c >= k.o ? COL.up : COL.down;
       if (this.W > 380) {
         seg('O ' + U.price(k.o, dp), col);

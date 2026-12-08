@@ -1,48 +1,49 @@
 <title>Trade Mastery</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="TRADE MASTERY — an interactive trading academy and market simulator. Learn stocks, crypto, charts, risk management, day trading and swing trading with simulated money.">
-<meta name="theme-color" content="#f4f6fa">
+<meta name="theme-color" content="#07090c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
-/* TRADE MASTERY — Workbook design system (see DESIGN.md)
+/* TRADE MASTERY — chart-led dark design system (see DESIGN.md)
    Layout: fixed left rail navigation + scrolling workspace; terminal pages use a 3-column grid that collapses on tablets/phones. */
 :root {
-  /* Workbook: graph-paper ground, graphite ink, ballpoint-blue action, red marking pen */
-  --bg: #f4f6fa;
-  --bg2: #eef1f6;
-  --panel: #ffffff;
-  --panel2: #f7f9fc;
-  --raise: #eef1f6;
-  --line: #dde2ea;
-  --line2: #c8cfda;
-  --text: #18202b;
-  --muted: #4f5a69;
-  --dim: #667080;
-  --green: #0f7b4f;
-  --green-d: rgba(15, 123, 79, 0.1);
-  --red: #c2362f;
-  --red-d: rgba(194, 54, 47, 0.09);
-  --accent: #1f3fbf;
-  --accent-d: rgba(31, 63, 191, 0.08);
-  --gold: #8a5a00;
-  --gold-d: rgba(245, 197, 24, 0.22);
-  --hl: #ffec8a;
-  --purple: #6d4fc2;
-  --orange: #b45a0c;
-  --rule: rgba(31, 63, 191, 0.07);
-  --paper-grid: linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 100% 16px, linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 16px 100%, #fff;
-  --shadow: 0 1px 2px rgba(20, 30, 50, 0.06), 0 6px 20px rgba(20, 30, 50, 0.06);
-  --f-display: 'Source Serif 4', Georgia, serif;
-  --f-body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Chart-led: near-black ground, one lime action colour, green/red only for gain/loss */
+  --bg: #07090c;
+  --bg2: #0a0d11;
+  --panel: #0e1217;
+  --panel2: #12171d;
+  --raise: #181e26;
+  --line: #20262e;
+  --line2: #2e3640;
+  --text: #eef1f4;
+  --muted: #9aa4b1;
+  --dim: #7b8592;
+  --green: #3ddc97;
+  --green-d: rgba(61, 220, 151, 0.12);
+  --red: #ff5d6c;
+  --red-d: rgba(255, 93, 108, 0.12);
+  --accent: #c6f432;
+  --accent-d: rgba(198, 244, 50, 0.1);
+  --on-fill: #07090c;
+  --gold: #f2b84b;
+  --gold-d: rgba(242, 184, 75, 0.16);
+  --hl: #c6f432;
+  --purple: #a78bfa;
+  --orange: #ff9f43;
+  --rule: rgba(255, 255, 255, 0.035);
+  --paper-grid: linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 24px 100%, var(--bg2);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px rgba(0, 0, 0, 0.45);
+  --f-display: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --r: 8px;
-  --r-sm: 6px;
+  --r: 10px;
+  --r-sm: 8px;
   --side-w: 236px;
   --top-h: 58px;
-  color-scheme: light;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
@@ -56,7 +57,7 @@ body {
 body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg2); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-h1, h2, h3, h4 { font-family: var(--f-display); margin: 0 0 0.4em; line-height: 1.2; text-wrap: balance; letter-spacing: -0.015em; font-weight: 600; }
+h1, h2, h3, h4 { font-family: var(--f-display); margin: 0 0 0.4em; line-height: 1.15; text-wrap: balance; letter-spacing: -0.025em; font-weight: 600; }
 h3, h4 { font-family: var(--f-body); letter-spacing: 0; }
 h2 { font-size: 1.55rem; font-weight: 700; }
 h3 { font-size: 1.05rem; font-weight: 600; }
@@ -67,11 +68,11 @@ img { max-width: 100%; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 ::selection { background: var(--hl); color: var(--text); }
 .sheet { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
-.grade-ring { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid var(--red); color: var(--red); display: grid; place-items: center; font: 700 1.35rem var(--f-display); transform: rotate(-8deg); }
+.grade-ring { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid var(--red); color: var(--red); display: grid; place-items: center; font: 700 1.35rem var(--f-display); }
 .grade-ring.g-a, .grade-ring.g-b { border-color: var(--green); color: var(--green); }
-@keyframes ink-in { from { opacity: 0; transform: rotate(-8deg) scale(1.25); filter: blur(2px); } to { opacity: 1; transform: rotate(-8deg) scale(1); filter: none; } }
+@keyframes ink-in { from { opacity: 0; transform: scale(1.2); } to { opacity: 1; transform: scale(1); } }
 .grade-ring.ink { animation: ink-in 0.45s var(--ease) both; }
-.mark { background: linear-gradient(transparent 58%, var(--hl) 58%); }
+.mark { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); }
@@ -85,7 +86,7 @@ img { max-width: 100%; }
 .up-bg { background: var(--green); }
 .down-bg { background: var(--red); }
 .xp { color: var(--gold); font-weight: 700; }
-.warn { background: var(--gold-d); border: 1px solid rgba(138, 90, 0, 0.35); padding: 8px 12px; border-radius: 6px; font-size: 0.92em; }
+.warn { background: var(--gold-d); border: 1px solid rgba(242, 184, 75, 0.35); padding: 8px 12px; border-radius: 6px; font-size: 0.92em; }
 .warn-t { color: var(--gold); }
 .link { background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0 2px; font: inherit; font-size: 0.85em; }
 
@@ -99,7 +100,7 @@ img { max-width: 100%; }
 #top {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; height: var(--top-h); display: flex; align-items: center; gap: 12px;
   padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  background: rgba(244, 246, 250, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+  background: rgba(7, 9, 12, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
 }
 #top h1 { font-size: 1.05rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .view { padding: 20px max(18px, env(safe-area-inset-right, 0px)) 120px max(18px, env(safe-area-inset-left, 0px)); max-width: 1500px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
@@ -121,7 +122,7 @@ img { max-width: 100%; }
 .side-foot { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 .side-foot p { margin: 0; }
 .burger { display: none; }
-.sim-badge { font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--gold); border: 1px solid rgba(245, 197, 24, 0.385); border-radius: 20px; padding: 3px 9px; white-space: nowrap; }
+.sim-badge { font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--gold); border: 1px solid rgba(242, 184, 75, 0.385); border-radius: 20px; padding: 3px 9px; white-space: nowrap; }
 #top-stats { margin-left: auto; display: flex; gap: 8px; align-items: center; min-width: 0; }
 .tchip { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 5px 10px; color: var(--text); text-decoration: none !important; white-space: nowrap; }
 .tchip:hover { border-color: var(--line2); }
@@ -140,15 +141,15 @@ img { max-width: 100%; }
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line2); background: var(--raise); color: var(--text);
   padding: 8px 14px; border-radius: 8px; font: 600 0.88rem var(--f-body); cursor: pointer; text-decoration: none !important; transition: background 0.15s, border-color 0.15s, transform 0.08s; white-space: nowrap;
 }
-.btn:hover:not(:disabled) { background: #eef1f6; border-color: #b9c1cd; }
+.btn:hover:not(:disabled) { background: #151a21; border-color: #3a4452; }
 .btn:active:not(:disabled) { transform: translateY(1px); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn-primary:hover:not(:disabled) { background: #2a4fd6; border-color: #2a4fd6; }
-.btn-buy { background: var(--green); border-color: var(--green); color: #ffffff; }
-.btn-buy:hover:not(:disabled) { background: #0d6b45; border-color: #0d6b45; }
-.btn-sell { background: var(--red); border-color: var(--red); color: #fff; }
-.btn-sell:hover:not(:disabled) { background: #a82c26; border-color: #a82c26; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
+.btn-primary:hover:not(:disabled) { background: #d4f75e; border-color: #d4f75e; }
+.btn-buy { background: var(--green); border-color: var(--green); color: var(--on-fill); }
+.btn-buy:hover:not(:disabled) { background: #5fe6ab; border-color: #5fe6ab; }
+.btn-sell { background: var(--red); border-color: var(--red); color: var(--on-fill); }
+.btn-sell:hover:not(:disabled) { background: #ff7a86; border-color: #ff7a86; }
 .btn-ghost { background: transparent; }
 .btn-ok { background: var(--green-d) !important; border-color: var(--green) !important; color: var(--green) !important; }
 .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
@@ -158,16 +159,16 @@ img { max-width: 100%; }
 .icon-btn { background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 8px; width: 34px; height: 34px; cursor: pointer; font-size: 1rem; flex: none; }
 .icon-btn:hover { background: var(--panel2); }
 .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 20px; background: var(--raise); color: var(--muted); border: 1px solid var(--line2); white-space: nowrap; vertical-align: middle; }
-.pill-ok { color: var(--green); border-color: rgba(15, 123, 79, 0.3); background: var(--green-d); }
-.pill-real { color: var(--accent); border-color: rgba(31, 63, 191, 0.3); background: var(--accent-d); }
+.pill-ok { color: var(--green); border-color: rgba(61, 220, 151, 0.3); background: var(--green-d); }
+.pill-real { color: var(--accent); border-color: rgba(198, 244, 50, 0.3); background: var(--accent-d); }
 .sim-tag { font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.07em; color: var(--gold); background: var(--gold-d); border-radius: 4px; padding: 1px 5px; vertical-align: middle; font-weight: 600; }
 .chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 20px; background: var(--raise); border: 1px solid var(--line2); color: var(--text); font-size: 0.8rem; text-decoration: none !important; margin: 2px; }
 .chip:hover { border-color: var(--accent); }
-.chip-bad { color: #a82c26; border-color: rgba(194, 54, 47, 0.262); }
-.chip-ok { color: var(--green); border-color: rgba(15, 123, 79, 0.262); }
+.chip-bad { color: #ff7a86; border-color: rgba(255, 93, 108, 0.262); }
+.chip-ok { color: var(--green); border-color: rgba(61, 220, 151, 0.262); }
 .eyebrow { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
 .xpbar { height: 6px; background: var(--raise); border-radius: 6px; overflow: hidden; }
-.xpbar i { display: block; height: 100%; background: #d9a400; border-radius: 6px; transition: width 0.5s; }
+.xpbar i { display: block; height: 100%; background: #f2b84b; border-radius: 6px; transition: width 0.5s; }
 .xpbar-lg { height: 9px; margin: 6px 0 4px; }
 .kv { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 0.9rem; }
 .kv:last-child { border-bottom: 0; }
@@ -182,11 +183,11 @@ textarea { resize: vertical; }
 .seg { display: inline-flex; background: var(--bg2); border: 1px solid var(--line2); border-radius: 8px; padding: 2px; gap: 2px; max-width: 100%; overflow-x: auto; }
 .seg button { background: transparent; border: 0; color: var(--muted); padding: 6px 11px; border-radius: 6px; cursor: pointer; font: 600 0.82rem var(--f-body); white-space: nowrap; flex: 1; }
 .seg button:hover { color: var(--text); }
-.seg button.on { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px rgba(20, 30, 50, 0.12); }
+.seg button.on { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
 .seg-sm button { padding: 4px 9px; font-size: 0.78rem; }
 .seg-side { display: flex; width: 100%; }
-.seg-side button.on.buy { background: var(--green); color: #ffffff; }
-.seg-side button.on.sell { background: var(--red); color: #fff; }
+.seg-side button.on.buy { background: var(--green); color: var(--on-fill); }
+.seg-side button.on.sell { background: var(--red); color: var(--on-fill); }
 .tg-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .tg { background: var(--bg2); border: 1px solid var(--line2); color: var(--muted); border-radius: 20px; padding: 4px 11px; font: 600 0.78rem var(--f-body); cursor: pointer; }
 .tg:hover { color: var(--text); }
@@ -195,13 +196,13 @@ textarea { resize: vertical; }
 .tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
 .tbl th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tbl td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.tbl tr:hover td { background: rgba(20, 30, 50, 0.015); }
+.tbl tr:hover td { background: rgba(0, 0, 0, 0.037); }
 .mini-in { width: 86px; padding: 4px 6px; font-size: 0.8rem; }
 .grade { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 6px; font: 700 0.8rem var(--f-display); background: var(--raise); }
-.g-A { background: rgba(15, 123, 79, 0.15); color: var(--green); }
-.g-B { background: rgba(31, 63, 191, 0.15); color: #2a4fd6; }
-.g-C { background: rgba(245, 197, 24, 0.198); color: var(--gold); }
-.g-D, .g-F { background: rgba(194, 54, 47, 0.135); color: #a82c26; }
+.g-A { background: rgba(61, 220, 151, 0.15); color: var(--green); }
+.g-B { background: rgba(198, 244, 50, 0.15); color: #d4f75e; }
+.g-C { background: rgba(242, 184, 75, 0.198); color: var(--gold); }
+.g-D, .g-F { background: rgba(255, 93, 108, 0.135); color: #ff7a86; }
 .empty { padding: 22px; text-align: center; color: var(--muted); }
 .bul { padding-left: 18px; margin: 0.3em 0 0.8em; }
 .bul li { margin: 4px 0; }
@@ -227,9 +228,9 @@ textarea { resize: vertical; }
 .toast-xp::before { background: var(--hl); box-shadow: 0 0 0 1px var(--gold); }
 .toast-ach::before { background: var(--purple); }
 .ach-toast { font-size: 1.2rem; }
-.modal-wrap { position: fixed; inset: 0; z-index: 200; background: rgba(20, 28, 40, 0.432); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); opacity: 0; transition: opacity 0.2s; }
+.modal-wrap { position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, 0.648); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); opacity: 0; transition: opacity 0.2s; }
 .modal-wrap.show { opacity: 1; }
-.modal { background: var(--panel); border: 1px solid var(--line2); border-radius: 14px; width: min(560px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(20, 28, 40, 0.4); transform: translateY(12px) scale(0.98); transition: transform 0.2s; }
+.modal { background: var(--panel); border: 1px solid var(--line2); border-radius: 14px; width: min(560px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); transform: translateY(12px) scale(0.98); transition: transform 0.2s; }
 .modal-wrap.show .modal { transform: none; }
 .modal-wide { width: min(880px, 100%); }
 .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); gap: 10px; }
@@ -264,7 +265,7 @@ textarea { resize: vertical; }
 .hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; background: var(--panel); padding: 22px; }
 .hero h2 { font-size: 1.6rem; }
 .hero h2 span { font-style: italic; }
-.rank-big { display: flex; gap: 14px; align-items: center; background: rgba(20, 30, 50, 0.07); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.rank-big { display: flex; gap: 14px; align-items: center; background: rgba(0, 0, 0, 0.175); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
 .rb-ic { font-size: 2.4rem; }
 .rank-big > div { flex: 1; min-width: 0; }
 .rank-big b { font: 700 1.15rem var(--f-display); }
@@ -276,7 +277,7 @@ textarea { resize: vertical; }
 .goals li > span:nth-child(2) { flex: 1; }
 .goals li.done { opacity: 0.65; }
 .goals li.done > span:nth-child(2) { text-decoration: line-through; }
-.gchk { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--line2); display: grid; place-items: center; color: #ffffff; font-weight: 800; font-size: 0.75rem; flex: none; }
+.gchk { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--line2); display: grid; place-items: center; color: var(--on-fill); font-weight: 800; font-size: 0.75rem; flex: none; }
 .goals li.done .gchk { background: var(--green); border-color: var(--green); }
 .spark { width: 100%; height: 70px; display: block; margin-top: 8px; }
 .recs { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 6px; }
@@ -289,7 +290,7 @@ textarea { resize: vertical; }
 
 /* ---------- academy ---------- */
 .levels { display: flex; flex-direction: column; gap: 14px; }
-.level.star { border-color: rgba(245, 197, 24, 0.495); box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.132) inset; }
+.level.star { border-color: rgba(242, 184, 75, 0.495); box-shadow: 0 0 0 1px rgba(242, 184, 75, 0.132) inset; }
 .level.locked .lessons { opacity: 0.45; }
 .lv-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
 .lv-ic { font-size: 1.9rem; width: 46px; height: 46px; display: grid; place-items: center; background: var(--panel2); border-radius: 12px; flex: none; }
@@ -322,7 +323,7 @@ textarea { resize: vertical; }
 .lesson-body h3 { font-family: var(--f-display); font-size: 1.4rem; }
 .learn-text { max-width: 70ch; font-size: 0.98rem; }
 .learn-visual { margin-top: 14px; }
-.lesson-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; bottom: max(12px, env(safe-area-inset-bottom, 0px)); background: rgba(244, 246, 250, 0.92); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 12px; padding: 10px; z-index: 5; }
+.lesson-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; bottom: max(12px, env(safe-area-inset-bottom, 0px)); background: rgba(7, 9, 12, 0.92); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 12px; padding: 10px; z-index: 5; }
 .fade-in { animation: fadeIn 0.3s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .ls-done { text-align: center; padding: 10px; }
@@ -350,7 +351,7 @@ textarea { resize: vertical; }
 [dir='rtl'] .w-fb.fb-ok, [dir='rtl'] .w-fb.fb-bad { padding: 2px 40px 2px 0; }
 [dir='rtl'] .fb-ok::before, [dir='rtl'] .fb-bad::before, [dir='rtl'] .fb-bad::after { left: auto; right: 0; }
 [dir='rtl'] .fb-ok::after { left: auto; right: 10px; }
-.fb-info { background: var(--accent-d); border: 1px solid rgba(31, 63, 191, 0.262); }
+.fb-info { background: var(--accent-d); border: 1px solid rgba(198, 244, 50, 0.262); }
 .w-num { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .w-num input { width: 160px; font-size: 1rem; }
 .w-unit { color: var(--muted); font-weight: 600; }
@@ -366,8 +367,8 @@ textarea { resize: vertical; }
 .opt-score { margin-left: auto; font: 700 0.8rem var(--f-mono); color: var(--gold); }
 .w-sort { display: flex; flex-direction: column; gap: 8px; }
 .sort-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; }
-.sort-row.ok { border-color: rgba(15, 123, 79, 0.375); }
-.sort-row.wrong:not(.ok) { border-color: rgba(194, 54, 47, 0.375); }
+.sort-row.ok { border-color: rgba(61, 220, 151, 0.375); }
+.sort-row.wrong:not(.ok) { border-color: rgba(255, 93, 108, 0.375); }
 .sort-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 .sort-why { grid-column: 1 / -1; font-size: 0.82rem; color: var(--muted); }
 .sort-why:empty { display: none; }
@@ -391,7 +392,7 @@ textarea { resize: vertical; }
 .ob-row.bid { background: linear-gradient(90deg, var(--green-d), transparent 40%); }
 .ob-spread { text-align: center; padding: 6px 0 0; font-family: var(--f-body); }
 .ob-ticket { display: flex; flex-direction: column; gap: 8px; }
-.ob-task { background: var(--accent-d); border: 1px solid rgba(31, 63, 191, 0.262); border-radius: 8px; padding: 9px 11px; font-size: 0.9rem; }
+.ob-task { background: var(--accent-d); border: 1px solid rgba(198, 244, 50, 0.262); border-radius: 8px; padding: 9px 11px; font-size: 0.9rem; }
 .ob-orders .pill { margin: 2px; }
 .cb { display: grid; grid-template-columns: 1fr 220px; gap: 16px; align-items: center; }
 .cb-ctrl { display: flex; flex-direction: column; gap: 8px; }
@@ -418,7 +419,7 @@ textarea { resize: vertical; }
 .lv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .lv-grid div { background: var(--panel2); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; }
 .lv-bar { position: relative; height: 30px; background: linear-gradient(90deg, var(--red-d), transparent); border-radius: 8px; border: 1px solid var(--line); overflow: hidden; }
-.lv-drop { position: absolute; right: 0; top: 0; bottom: 0; background: rgba(245, 197, 24, 0.275); border-left: 2px dashed var(--gold); }
+.lv-drop { position: absolute; right: 0; top: 0; bottom: 0; background: rgba(242, 184, 75, 0.275); border-left: 2px dashed var(--gold); }
 .lv-liqmark { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--red); transform: translateX(50%); }
 .lv-l { position: absolute; left: 6px; top: 6px; color: var(--muted); }
 .lv-e { position: absolute; right: 6px; top: 6px; color: var(--muted); }
@@ -439,8 +440,8 @@ textarea { resize: vertical; }
 .diag-box { background: var(--panel2); border: 1px solid var(--line2); border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 1.3rem; min-width: 140px; }
 .diag-box b { font-size: 0.92rem; }
 .diag-box small { font-size: 0.75rem; color: var(--muted); }
-.up-bd { border-color: rgba(15, 123, 79, 0.375); }
-.down-bd { border-color: rgba(194, 54, 47, 0.375); }
+.up-bd { border-color: rgba(61, 220, 151, 0.375); }
+.down-bd { border-color: rgba(255, 93, 108, 0.375); }
 .diag-arrow { font-size: 1.4rem; color: var(--muted); }
 .pie-mini { --p: 10; width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(var(--green) calc(var(--p) * 1%), var(--raise) 0); position: relative; display: flex; align-items: flex-end; justify-content: center; }
 .pie-mini span { position: absolute; bottom: -22px; white-space: nowrap; font-size: 0.72rem; color: var(--muted); }
@@ -464,18 +465,18 @@ textarea { resize: vertical; }
 .rrtab table { width: 100%; border-collapse: collapse; }
 .rrtab th, .rrtab td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; font-size: 0.9rem; }
 .rrtab td:first-child { font-family: var(--f-mono); font-weight: 700; }
-.formula { font: 700 1.05rem var(--f-mono); background: var(--panel2); border: 1px solid var(--accent); border-radius: 10px; padding: 14px; text-align: center; margin: 6px 0 10px; color: #1f3fbf; }
+.formula { font: 700 1.05rem var(--f-mono); background: var(--panel2); border: 1px solid var(--accent); border-radius: 10px; padding: 14px; text-align: center; margin: 6px 0 10px; color: #c6f432; }
 .cards4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .cards4 > div { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
 .cards4 p { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); }
 .daybar { display: flex; border-radius: 9px; overflow: hidden; font-size: 0.72rem; text-align: center; position: relative; border: 1px solid var(--line); }
-.daybar span { padding: 6px 2px; line-height: 1.2; color: #18202b; min-width: 0; overflow: hidden; }
+.daybar span { padding: 6px 2px; line-height: 1.2; color: #eef1f4; min-width: 0; overflow: hidden; }
 .daybar.big span { padding: 10px 4px; font-size: 0.8rem; }
-.ph-open { background: rgba(194, 54, 47, 0.188); }
-.ph-morning { background: rgba(31, 63, 191, 0.165); }
+.ph-open { background: rgba(255, 93, 108, 0.188); }
+.ph-morning { background: rgba(198, 244, 50, 0.165); }
 .ph-midday { background: rgba(120, 130, 150, 0.15); }
-.ph-afternoon { background: rgba(31, 63, 191, 0.12); }
-.ph-close { background: rgba(245, 197, 24, 0.275); }
+.ph-afternoon { background: rgba(198, 244, 50, 0.12); }
+.ph-close { background: rgba(242, 184, 75, 0.275); }
 .daybar-mark { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--text); box-shadow: none; transform: translateX(-1px); transition: left 0.3s; }
 .emo { display: flex; flex-wrap: wrap; gap: 6px; }
 .emo span { background: var(--panel2); border-radius: 20px; padding: 4px 10px; font-size: 0.8rem; }
@@ -492,7 +493,7 @@ textarea { resize: vertical; }
 .tmchart { position: relative; width: 100%; user-select: none; -webkit-user-select: none; }
 .tmchart canvas { display: block; touch-action: pan-y; }
 .chart-btns { position: absolute; left: 8px; bottom: 26px; display: flex; gap: 4px; opacity: 0.75; }
-.chart-btns button { width: 26px; height: 24px; border-radius: 6px; border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.9); color: var(--text); cursor: pointer; font-size: 0.85rem; line-height: 1; }
+.chart-btns button { width: 26px; height: 24px; border-radius: 6px; border: 1px solid var(--line2); background: rgba(14, 18, 23, 0.9); color: var(--text); cursor: pointer; font-size: 0.85rem; line-height: 1; }
 .chart-btns button:hover { border-color: var(--accent); }
 
 /* ---------- terminal ---------- */
@@ -503,7 +504,7 @@ textarea { resize: vertical; }
 .tw-list { display: flex; flex-direction: column; gap: 3px; }
 .tw-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 7px 8px; color: var(--text); cursor: pointer; text-align: left; font: inherit; width: 100%; }
 .tw-row:hover { background: var(--panel2); }
-.tw-row.on { background: var(--accent-d); border-color: rgba(31, 63, 191, 0.262); }
+.tw-row.on { background: var(--accent-d); border-color: rgba(198, 244, 50, 0.262); }
 .tw-s { display: flex; flex-direction: column; min-width: 0; }
 .tw-s small { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tw-p { display: flex; flex-direction: column; align-items: flex-end; font-size: 0.82rem; }
@@ -530,7 +531,7 @@ textarea { resize: vertical; }
 .tk-sum .kv { font-size: 0.82rem; padding: 3px 0; }
 .tk-warn { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--gold); }
 .tk-warn:empty { display: none; }
-.tk-warn .err { color: #a82c26; }
+.tk-warn .err { color: #ff7a86; }
 .cx-strip { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
 .cx-i { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; min-width: 140px; flex: 1 1 140px; }
 .cx-storm { justify-content: center; }
@@ -592,9 +593,9 @@ textarea { resize: vertical; }
 .rv-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .rv-list li { display: flex; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--panel2); font-size: 0.89rem; align-items: flex-start; }
 .rv-ic { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-weight: 800; font-size: 0.75rem; flex: none; margin-top: 1px; }
-.rv-good .rv-ic { background: var(--green); color: #ffffff; }
-.rv-bad .rv-ic { background: var(--red); color: #fff; }
-.rv-tip .rv-ic { background: var(--accent); color: #fff; }
+.rv-good .rv-ic { background: var(--green); color: var(--on-fill); }
+.rv-bad .rv-ic { background: var(--red); color: var(--on-fill); }
+.rv-tip .rv-ic { background: var(--accent); color: var(--on-fill); }
 .rv-lessons { font-size: 0.85rem; }
 .jr-inline { margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
 .jr-inline summary { cursor: pointer; font-weight: 600; }
@@ -640,27 +641,27 @@ textarea { resize: vertical; }
 .scen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .scen { color: var(--text); text-decoration: none !important; display: flex; flex-direction: column; gap: 4px; transition: border-color 0.15s, transform 0.15s; }
 .scen:hover { border-color: var(--accent); transform: translateY(-2px); }
-.scen.done { border-color: rgba(15, 123, 79, 0.225); }
+.scen.done { border-color: rgba(61, 220, 151, 0.225); }
 .scen-h { display: flex; align-items: center; gap: 8px; }
 .scen-l { font: 800 1.1rem var(--f-display); width: 34px; height: 34px; border-radius: 9px; background: var(--accent-d); color: var(--accent); display: grid; place-items: center; }
 .diff { margin-left: auto; color: var(--gold); letter-spacing: 2px; font-size: 0.8rem; }
 .scen-f { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 8px; }
 .scen-f .btn { margin-left: auto; }
 .ch { display: flex; flex-direction: column; gap: 8px; }
-.ch.ready { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.22) inset, 0 0 24px rgba(245, 197, 24, 0.088); }
+.ch.ready { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(242, 184, 75, 0.22) inset, 0 0 24px rgba(242, 184, 75, 0.088); }
 .ch.claimed { opacity: 0.75; }
 .ch-h { display: flex; gap: 10px; align-items: center; }
 .ch-h > div { flex: 1; }
 .ch-ic { font-size: 1.6rem; }
 .ch p { margin: 0; }
-.tier-bronze { color: #8a5a2b; }
-.tier-silver { color: #3d4756; }
+.tier-bronze { color: #d29a6b; }
+.tier-silver { color: #b8c1cf; }
 .tier-gold { color: var(--gold); }
-.tier-platinum { color: #0e6f6a; }
-.tier-diamond { color: #6d4fc2; }
+.tier-platinum { color: #9fe6e0; }
+.tier-diamond { color: #a78bfa; }
 .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .ach { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 3px; opacity: 0.5; }
-.ach.got { opacity: 1; border-color: rgba(109, 79, 194, 0.36); background: rgba(109, 79, 194, 0.06); }
+.ach.got { opacity: 1; border-color: rgba(167, 139, 250, 0.36); background: rgba(167, 139, 250, 0.06); }
 .ach-ic { font-size: 1.7rem; filter: grayscale(1); }
 .ach.got .ach-ic { filter: none; }
 .ladder-r { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
@@ -672,7 +673,7 @@ textarea { resize: vertical; }
 .xplog { list-style: none; padding: 0; margin: 0; }
 .xplog li { display: grid; grid-template-columns: 60px 1fr auto; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 0.86rem; }
 .test-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.test-card.passed { border-color: rgba(15, 123, 79, 0.3); }
+.test-card.passed { border-color: rgba(61, 220, 151, 0.3); }
 .test-card .lv-ic { width: 40px; height: 40px; font-size: 1.4rem; }
 .test-card .btn { margin-top: auto; }
 .qbar { height: 5px; background: var(--raise); border-radius: 5px; overflow: hidden; }
@@ -689,16 +690,16 @@ textarea { resize: vertical; }
 .sw input:checked + i::after { transform: translateX(18px); background: var(--accent); }
 .sw input:focus-visible + i { outline: 2px solid var(--accent); }
 .danger-zone { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.danger-zone > div { border: 1px solid rgba(194, 54, 47, 0.225); border-radius: 10px; padding: 10px; }
+.danger-zone > div { border: 1px solid rgba(255, 93, 108, 0.225); border-radius: 10px; padding: 10px; }
 .danger-zone p { margin: 2px 0 8px; }
 .confirm-box { background: var(--red-d); border: 1px solid var(--red); border-radius: 10px; padding: 10px; }
 
 /* ---------- coach ---------- */
 .coach-fab { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 150; display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line2); color: var(--text); border-radius: 30px; padding: 6px 14px 6px 6px; cursor: pointer; box-shadow: var(--shadow); font: 600 0.9rem var(--f-body); }
 .coach-fab:hover { filter: brightness(1.1); }
-.coach-av { width: 32px; height: 32px; border-radius: 50%; background: #ffffff; color: var(--green); display: grid; place-items: center; font: 800 1rem var(--f-display); flex: none; border: 2px solid rgba(20, 30, 50, 0.2); }
-.coach-dot { position: absolute; top: 4px; left: 30px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); border: 2px solid #1f3fbf; }
-.coach-panel { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 160; width: min(400px, calc(100vw - 32px)); height: min(560px, calc(100vh - 120px)); background: var(--panel); border: 1px solid var(--line2); border-radius: 16px; box-shadow: 0 30px 80px rgba(20, 28, 40, 0.4); display: flex; flex-direction: column; transform: translateY(16px) scale(0.97); opacity: 0; pointer-events: none; transition: transform 0.2s, opacity 0.2s; }
+.coach-av { width: 32px; height: 32px; border-radius: 50%; background: var(--panel); color: var(--green); display: grid; place-items: center; font: 800 1rem var(--f-display); flex: none; border: 2px solid rgba(0, 0, 0, 0.5); }
+.coach-dot { position: absolute; top: 4px; left: 30px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); border: 2px solid #c6f432; }
+.coach-panel { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 160; width: min(400px, calc(100vw - 32px)); height: min(560px, calc(100vh - 120px)); background: var(--panel); border: 1px solid var(--line2); border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); display: flex; flex-direction: column; transform: translateY(16px) scale(0.97); opacity: 0; pointer-events: none; transition: transform 0.2s, opacity 0.2s; }
 .coach-panel.open { transform: none; opacity: 1; pointer-events: auto; }
 .coach-panel header { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .coach-panel header > div:nth-child(2) { flex: 1; min-width: 0; }
@@ -708,7 +709,7 @@ textarea { resize: vertical; }
 .cmsg { display: flex; }
 .cmsg-me { justify-content: flex-end; }
 .cbub { max-width: 88%; padding: 9px 12px; border-radius: 12px; font-size: 0.88rem; background: var(--panel2); border: 1px solid var(--line); }
-.cmsg-me .cbub { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cmsg-me .cbub { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
 .cbub .chip { margin: 4px 2px 0 0; }
 .coach-ul { margin: 6px 0; padding-left: 18px; }
 .typing i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); margin: 0 2px; animation: blink 1s infinite; }
@@ -739,9 +740,9 @@ textarea { resize: vertical; }
 }
 @media (max-width: 900px) {
   #app { grid-template-columns: 1fr; }
-  #side { position: fixed; left: 0; top: 0; bottom: 0; width: 270px; transform: translateX(-102%); transition: transform 0.25s; box-shadow: 20px 0 60px rgba(20, 28, 40, 0.4); }
+  #side { position: fixed; left: 0; top: 0; bottom: 0; width: 270px; transform: translateX(-102%); transition: transform 0.25s; box-shadow: 20px 0 60px rgba(0, 0, 0, 0.6); }
   body.nav-open #side { transform: none; }
-  body.nav-open #scrim { display: block; position: fixed; inset: 0; background: rgba(20, 28, 40, 0.4); z-index: 45; }
+  body.nav-open #scrim { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 45; }
   .burger { display: block; }
   .sim-badge { display: none; }
   .term, .ds-grid, .sw-grid { grid-template-columns: minmax(0, 1fr); }
@@ -784,17 +785,17 @@ textarea { resize: vertical; }
 body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { animation: none !important; transition: none !important; }
 
 /* ---------- Pro / paywall ---------- */
-.pro-tag { display: inline-flex; align-items: center; font: 700 0.6rem var(--f-mono); letter-spacing: 0.08em; color: #2a1f00; background: var(--hl); border: 1px solid rgba(138, 90, 0, 0.35); border-radius: 4px; padding: 1px 5px; vertical-align: middle; flex: none; }
+.pro-tag { display: inline-flex; align-items: center; font: 700 0.6rem var(--f-mono); letter-spacing: 0.08em; color: #2a1f00; background: var(--hl); border: 1px solid rgba(242, 184, 75, 0.35); border-radius: 4px; padding: 1px 5px; vertical-align: middle; flex: none; }
 .nav-pro { opacity: 0.85; }
 .pro-wall { max-width: 640px; margin: 20px auto; width: 100%; }
 .pro-panel { display: flex; flex-direction: column; gap: 14px; }
 .pro-head { display: flex; gap: 14px; align-items: flex-start; }
 .pro-head h3 { margin: 0 0 4px; font-size: 1.2rem; }
 .pro-head p { margin: 0; }
-.pro-badge { font: 800 0.9rem var(--f-display); letter-spacing: 0.1em; color: #2a1f00; background: var(--hl); border: 1px solid rgba(138, 90, 0, 0.35); border-radius: 10px; padding: 10px 12px; flex: none; }
+.pro-badge { font: 800 0.9rem var(--f-display); letter-spacing: 0.1em; color: #2a1f00; background: var(--hl); border: 1px solid rgba(242, 184, 75, 0.35); border-radius: 10px; padding: 10px 12px; flex: none; }
 .pro-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .pro-list li { background: var(--panel2); border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; }
-.pro-buy { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--gold-d); border: 1px solid rgba(245, 197, 24, 0.385); border-radius: 12px; padding: 14px; }
+.pro-buy { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--gold-d); border: 1px solid rgba(242, 184, 75, 0.385); border-radius: 12px; padding: 14px; }
 .pro-buy > div { display: flex; flex-direction: column; }
 .pro-price { font: 800 1.8rem var(--f-display); color: var(--gold); }
 .pro-key { display: flex; gap: 8px; align-items: flex-end; }
@@ -803,9 +804,9 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 @media (max-width: 640px) { .pro-key { flex-direction: column; align-items: stretch; } }
 
 /* ---------- beginner help layer ---------- */
-.chart-help { position: absolute; top: 34px; right: 72px; display: flex; align-items: center; gap: 6px; background: rgba(31, 63, 191, 0.12); border: 1px solid rgba(31, 63, 191, 0.375); color: #1f3fbf; border-radius: 20px; padding: 3px 10px 3px 4px; font: 600 0.74rem var(--f-body); cursor: pointer; z-index: 3; transition: background 0.15s, transform 0.15s; }
-.chart-help b { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 0.72rem; }
-.chart-help:hover { background: rgba(31, 63, 191, 0.21); transform: translateY(-1px); }
+.chart-help { position: absolute; top: 34px; right: 72px; display: flex; align-items: center; gap: 6px; background: rgba(198, 244, 50, 0.12); border: 1px solid rgba(198, 244, 50, 0.375); color: #c6f432; border-radius: 20px; padding: 3px 10px 3px 4px; font: 600 0.74rem var(--f-body); cursor: pointer; z-index: 3; transition: background 0.15s, transform 0.15s; }
+.chart-help b { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: var(--on-fill); display: grid; place-items: center; font-size: 0.72rem; }
+.chart-help:hover { background: rgba(198, 244, 50, 0.21); transform: translateY(-1px); }
 @media (max-width: 520px) { .chart-help span { display: none; } .chart-help { padding: 3px; right: 60px; } }
 .ch-help h4 { margin: 18px 0 8px; }
 .chh-grid { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
@@ -822,19 +823,19 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 kbd { background: var(--raise); border: 1px solid var(--line2); border-radius: 5px; padding: 1px 6px; font: 600 0.78rem var(--f-mono); color: var(--text); }
 @media (max-width: 700px) { .chh-grid { grid-template-columns: 1fr; } }
 .tip { width: 17px; height: 17px; border-radius: 50%; border: 1px solid var(--line2); background: var(--raise); color: var(--muted); font: 700 0.66rem var(--f-body); cursor: pointer; display: inline-grid; place-items: center; vertical-align: middle; padding: 0; margin-left: 2px; transition: all 0.15s; }
-.tip:hover, .tip:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tip:hover, .tip:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
 .gl { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: help; border-bottom: 1.5px dotted var(--accent); }
-.gl:hover { color: #1f3fbf; background: var(--accent-d); }
+.gl:hover { color: #c6f432; background: var(--accent-d); }
 .gl-demo { border-bottom: 1.5px dotted var(--accent); }
-.tip-pop { position: fixed; z-index: 400; background: var(--panel2); border: 1px solid var(--line2); border-radius: 12px; padding: 12px 34px 12px 14px; box-shadow: 0 20px 50px rgba(20, 28, 40, 0.4); font-size: 0.88rem; opacity: 0; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s; }
+.tip-pop { position: fixed; z-index: 400; background: var(--panel2); border: 1px solid var(--line2); border-radius: 12px; padding: 12px 34px 12px 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); font-size: 0.88rem; opacity: 0; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s; }
 .tip-pop.show { opacity: 1; transform: none; }
-.tip-pop p { margin: 4px 0 6px; color: #3d4756; }
+.tip-pop p { margin: 4px 0 6px; color: #b8c1cf; }
 .tip-pop p:last-of-type { margin-bottom: 0; }
 .tip-x { position: absolute; top: 6px; right: 6px; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 0.85rem; }
 .fld-h { display: flex; align-items: center; gap: 4px; margin-bottom: -6px; }
 .fld > span > span { display: inline-flex; align-items: center; gap: 4px; }
 .fld label { cursor: pointer; }
-.tk-guide { background: var(--accent-d); border: 1px solid rgba(31, 63, 191, 0.262); border-radius: 9px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.45; }
+.tk-guide { background: var(--accent-d); border: 1px solid rgba(198, 244, 50, 0.262); border-radius: 9px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.45; }
 .term:not(.beginner) .beg-only { display: none; }
 .term.beginner .adv { display: none !important; }
 .mode-sw { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 3px 4px 3px 10px; cursor: pointer; }
@@ -846,19 +847,19 @@ kbd { background: var(--raise); border: 1px solid var(--line2); border-radius: 5
 .intro-card.bye { opacity: 0; transform: translateY(-6px); }
 .intro-ic { display: none; }
 .intro-b { flex: 1; min-width: 0; }
-.intro-b ol { margin: 6px 0 0; padding-left: 20px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 3px; color: #3d4756; }
+.intro-b ol { margin: 6px 0 0; padding-left: 20px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 3px; color: #b8c1cf; }
 .help-ol { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 @media (max-width: 640px) { .intro-card { flex-wrap: wrap; } .intro-card .intro-ok { width: 100%; } }
 /* tour */
 .w-chart { position: relative; }
 .tour-layer { position: absolute; inset: 0; pointer-events: none; }
-.tour-dot { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: var(--accent); color: #fff; font: 800 0.8rem var(--f-display); cursor: pointer; pointer-events: auto; box-shadow: 0 0 0 0 rgba(31, 63, 191, 0.45); animation: ping 1.8s infinite; z-index: 4; }
+.tour-dot { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: var(--accent); color: var(--on-fill); font: 800 0.8rem var(--f-display); cursor: pointer; pointer-events: auto; box-shadow: 0 0 0 0 rgba(198, 244, 50, 0.45); animation: ping 1.8s infinite; z-index: 4; }
 .tour-dot.seen { background: var(--green); animation: none; }
-.tour-dot.on { transform: translate(-50%, -50%) scale(1.18); box-shadow: 0 0 0 5px rgba(20, 30, 50, 0.15); }
-@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(31, 63, 191, 0.413); } 70% { box-shadow: 0 0 0 12px rgba(31, 63, 191, 0.0); } 100% { box-shadow: 0 0 0 0 rgba(31, 63, 191, 0.0); } }
+.tour-dot.on { transform: translate(-50%, -50%) scale(1.18); box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.375); }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(198, 244, 50, 0.413); } 70% { box-shadow: 0 0 0 12px rgba(198, 244, 50, 0.0); } 100% { box-shadow: 0 0 0 0 rgba(198, 244, 50, 0.0); } }
 .tour-info { display: flex; gap: 12px; align-items: flex-start; background: var(--panel2); border: 1px solid var(--line2); border-radius: 10px; padding: 12px 14px; margin-top: 10px; min-height: 64px; }
 .tour-info.pulse { animation: fadeIn 0.3s ease; }
-.tour-n { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font: 800 0.85rem var(--f-display); flex: none; }
+.tour-n { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-fill); display: grid; place-items: center; font: 800 0.85rem var(--f-display); flex: none; }
 .tour-prog { margin-top: 6px; }
 /* first trade trainer */
 .mt { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
@@ -901,7 +902,7 @@ body.booting #app, body.booting #coach, body.logged-out #app, body.logged-out #c
 .auth-points li > span { font-size: 1.3rem; width: 42px; height: 42px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); display: grid; place-items: center; flex: none; }
 .auth-points b { display: block; font-size: 1rem; }
 .auth-points small { color: var(--muted); font-size: 0.88rem; }
-.auth-card { position: relative; align-self: center; justify-self: start; width: min(440px, calc(100vw - 32px)); margin: 40px 56px 40px 24px; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(16px); border: 1px solid var(--line2); border-radius: 20px; padding: 26px; box-shadow: 0 40px 100px rgba(20, 28, 40, 0.4); animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.auth-card { position: relative; align-self: center; justify-self: start; width: min(440px, calc(100vw - 32px)); margin: 40px 56px 40px 24px; background: rgba(14, 18, 23, 0.92); backdrop-filter: blur(16px); border: 1px solid var(--line2); border-radius: 20px; padding: 26px; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6); animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .auth-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--bg2); border: 1px solid var(--line2); border-radius: 12px; padding: 4px; margin-bottom: 20px; }
 .auth-tabs button { position: relative; z-index: 1; background: none; border: 0; color: var(--muted); font: 600 0.92rem var(--f-body); padding: 9px; cursor: pointer; transition: color 0.2s; }
@@ -912,7 +913,7 @@ body.booting #app, body.booting #coach, body.logged-out #app, body.logged-out #c
 .auth-form { display: flex; flex-direction: column; gap: 14px; animation: fadeIn 0.3s ease; }
 .auth-form h2 { margin: 0; font-size: 1.4rem; }
 .auth-form > p { margin: -8px 0 4px; }
-.auth-form .fld { font-size: 0.84rem; color: #3d4756; }
+.auth-form .fld { font-size: 0.84rem; color: #b8c1cf; }
 .auth-form input { padding: 11px 12px; font-size: 0.95rem; border-radius: 10px; }
 .pw { position: relative; display: block; }
 .pw input { padding-right: 64px; }
@@ -924,10 +925,10 @@ body.booting #app, body.booting #coach, body.logged-out #app, body.logged-out #c
 .auth-forgot, .auth-back { align-self: center; font-size: 0.85rem; }
 .auth-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; animation: fadeIn 0.25s; }
 .auth-msg.show { display: block; }
-.auth-msg.bad { background: var(--red-d); border: 1px solid rgba(194, 54, 47, 0.3); }
-.auth-msg.good { background: var(--green-d); border: 1px solid rgba(15, 123, 79, 0.3); }
-.auth-demo { margin: 16px 0 0; font-size: 0.78rem; color: var(--muted); background: var(--gold-d); border: 1px solid rgba(245, 197, 24, 0.33); border-radius: 10px; padding: 8px 10px; }
-.spin { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(20, 30, 50, 0.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: -2px; }
+.auth-msg.bad { background: var(--red-d); border: 1px solid rgba(255, 93, 108, 0.3); }
+.auth-msg.good { background: var(--green-d); border: 1px solid rgba(61, 220, 151, 0.3); }
+.auth-demo { margin: 16px 0 0; font-size: 0.78rem; color: var(--muted); background: var(--gold-d); border: 1px solid rgba(242, 184, 75, 0.33); border-radius: 10px; padding: 8px 10px; }
+.spin { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(0, 0, 0, 0.875); border-top-color: var(--on-fill); border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: -2px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 900px) {
   .auth { grid-template-columns: 1fr; align-content: start; }
@@ -938,11 +939,11 @@ body.booting #app, body.booting #coach, body.logged-out #app, body.logged-out #c
 }
 /* account menu */
 .acct { position: relative; }
-.avatar { position: relative; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font: 700 0.95rem var(--f-display); cursor: pointer; display: grid; place-items: center; flex: none; transition: transform 0.15s, box-shadow 0.15s; }
+.avatar { position: relative; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-fill); font: 700 0.95rem var(--f-display); cursor: pointer; display: grid; place-items: center; flex: none; transition: transform 0.15s, box-shadow 0.15s; }
 .avatar:hover { transform: scale(1.05); box-shadow: 0 0 0 3px var(--accent-d); }
 .avatar.lg { width: 44px; height: 44px; font-size: 1.1rem; cursor: default; }
 .av-pro { position: absolute; bottom: -4px; right: -8px; font: 700 0.5rem var(--f-mono); background: var(--hl); color: #2a1f00; border-radius: 4px; padding: 1px 3px; font-style: normal; }
-.acct-menu { position: absolute; right: 0; top: calc(100% + 10px); width: 270px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 24px 60px rgba(20, 28, 40, 0.4); padding: 8px; display: flex; flex-direction: column; z-index: 60; animation: drop 0.18s ease; }
+.acct-menu { position: absolute; right: 0; top: calc(100% + 10px); width: 270px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); padding: 8px; display: flex; flex-direction: column; z-index: 60; animation: drop 0.18s ease; }
 @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .am-h { display: flex; gap: 12px; align-items: center; padding: 8px; }
 .am-h > div:last-child { display: flex; flex-direction: column; min-width: 0; }
@@ -950,12 +951,12 @@ body.booting #app, body.booting #coach, body.logged-out #app, body.logged-out #c
 .am-plan { display: flex; justify-content: space-between; align-items: center; padding: 8px; margin: 2px 0 6px; border-radius: 10px; background: var(--bg2); }
 .acct-menu > button, .acct-menu > a { background: none; border: 0; text-align: left; color: var(--text); padding: 9px 10px; border-radius: 8px; font: 500 0.9rem var(--f-body); cursor: pointer; text-decoration: none !important; }
 .acct-menu > button:hover, .acct-menu > a:hover { background: var(--raise); }
-.am-out { color: #a82c26 !important; border-top: 1px solid var(--line) !important; border-radius: 0 0 8px 8px !important; margin-top: 4px; }
+.am-out { color: #ff7a86 !important; border-top: 1px solid var(--line) !important; border-radius: 0 0 8px 8px !important; margin-top: 4px; }
 .pro-acct { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--panel2); border-radius: 10px; padding: 10px 12px; }
 /* welcome */
 .onb-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0 10px; }
 .onb-steps div { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
-.onb-steps span { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font: 800 0.8rem var(--f-display); margin-bottom: 4px; }
+.onb-steps span { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-fill); display: grid; place-items: center; font: 800 0.8rem var(--f-display); margin-bottom: 4px; }
 .onb-steps small { color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 640px) { .onb-steps { grid-template-columns: 1fr; } }
 
@@ -963,7 +964,7 @@ body.booting #app, body.booting #coach, body.logged-out #app, body.logged-out #c
 .nav-g { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); font-weight: 700; padding: 14px 10px 4px; }
 .nav a { transition: background 0.15s, color 0.15s, padding 0.15s; }
 .nav a:hover { padding-left: 13px; }
-.side-up { display: flex; flex-direction: column; text-align: left; gap: 2px; background: var(--gold-d); border: 1px solid rgba(245, 197, 24, 0.44); border-radius: 12px; padding: 10px 12px; color: var(--text); cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
+.side-up { display: flex; flex-direction: column; text-align: left; gap: 2px; background: var(--gold-d); border: 1px solid rgba(242, 184, 75, 0.44); border-radius: 12px; padding: 10px 12px; color: var(--text); cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
 .side-up:hover { transform: translateY(-1px); border-color: var(--gold); }
 .side-up b { color: var(--gold); font-size: 0.9rem; }
 .side-up span { font-size: 0.75rem; color: var(--muted); }
@@ -971,21 +972,18 @@ body.app-ready .view { animation: viewIn 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) bo
 @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .card { transition: border-color 0.2s, box-shadow 0.2s; }
 .btn { transition: background 0.15s, border-color 0.15s, transform 0.08s, box-shadow 0.15s; }
-.btn-primary:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(31, 63, 191, 0.262); }
-.btn-buy:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(15, 123, 79, 0.225); }
-.btn-sell:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(194, 54, 47, 0.225); }
 .opt { transition: border-color 0.15s, background 0.15s, transform 0.12s; }
 .opt:hover:not(:disabled) { transform: translateX(3px); }
 .modal-wrap { backdrop-filter: blur(4px); }
 .tile { transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
-.tile:hover { box-shadow: 0 14px 36px rgba(20, 30, 50, 0.122); }
+.tile:hover { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.305); }
 html { scroll-behavior: smooth; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #eef1f6; border-radius: 10px; border: 2px solid var(--bg); }
-::-webkit-scrollbar-thumb:hover { background: #c8cfda; }
+::-webkit-scrollbar-thumb { background: #151a21; border-radius: 10px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: #2e3640; }
 /* dashboard path */
 .path-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-top: 14px; }
-.ps { flex: 1 0 96px; display: flex; flex-direction: column; gap: 5px; padding: 9px 10px; border-radius: 10px; background: rgba(20, 30, 50, 0.077); border: 1px solid var(--line); color: var(--text); text-decoration: none !important; font-size: 0.78rem; transition: border-color 0.15s, transform 0.15s; }
+.ps { flex: 1 0 96px; display: flex; flex-direction: column; gap: 5px; padding: 9px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.193); border: 1px solid var(--line); color: var(--text); text-decoration: none !important; font-size: 0.78rem; transition: border-color 0.15s, transform 0.15s; }
 .ps:hover { border-color: var(--accent); transform: translateY(-2px); }
 .ps b { font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ps .xpbar { height: 4px; }
@@ -998,10 +996,10 @@ html { scroll-behavior: smooth; }
 .tw-px { display: block; border-radius: 4px; padding: 0 3px; margin-right: -3px; }
 .tick-up { animation: tickUp 0.7s ease; }
 .tick-down { animation: tickDown 0.7s ease; }
-@keyframes tickUp { 0% { background: rgba(15, 123, 79, 0.262); } 100% { background: transparent; } }
-@keyframes tickDown { 0% { background: rgba(194, 54, 47, 0.262); } 100% { background: transparent; } }
+@keyframes tickUp { 0% { background: rgba(61, 220, 151, 0.262); } 100% { background: transparent; } }
+@keyframes tickDown { 0% { background: rgba(255, 93, 108, 0.262); } 100% { background: transparent; } }
 .lesson, .scen, .test-card, .ch, .ach, .stat { transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
-.lesson:hover:not([aria-disabled]) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(20, 30, 50, 0.105); }
+.lesson:hover:not([aria-disabled]) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.263); }
 .stp i { transition: background 0.3s; }
 .xpbar i { transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .toast { pointer-events: auto; background: var(--panel); border: 1px solid var(--line2); border-radius: var(--r); padding: 9px 12px; max-width: min(360px, calc(100vw - 32px)); box-shadow: var(--shadow); display: flex; gap: 10px; align-items: center; transform: translateY(-8px); opacity: 0; transition: transform 0.3s var(--ease), opacity 0.3s var(--ease); font-size: 0.88rem; }
@@ -1017,14 +1015,14 @@ html { scroll-behavior: smooth; }
 }
 
 /* ---------- first-customer journey (guest lesson → sign-up → guided trade → review) ---------- */
-.auth-progress { display: flex; flex-direction: column; gap: 3px; background: var(--green-d); border: 1px solid rgba(15, 123, 79, 0.262); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.86rem; }
+.auth-progress { display: flex; flex-direction: column; gap: 3px; background: var(--green-d); border: 1px solid rgba(61, 220, 151, 0.262); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.86rem; }
 .auth-progress b:first-child { color: var(--green); }
 .auth-links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 .guest-done p { max-width: 560px; margin-left: auto; margin-right: auto; }
 .next-up { display: flex; flex-direction: column; gap: 4px; text-align: left; max-width: 520px; margin: 14px auto; padding: 12px 14px; border: 1px solid var(--line2); border-radius: 10px; background: var(--panel2); }
 .next-up b { font: 600 1.05rem var(--f-display); }
-.guided-cta { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 16px auto; max-width: 560px; padding: 14px; border-radius: 12px; border: 1px solid rgba(15, 123, 79, 0.262); background: var(--green-d); }
-.guide { border: 1px solid rgba(31, 63, 191, 0.338); background: var(--panel); margin-bottom: 12px; }
+.guided-cta { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 16px auto; max-width: 560px; padding: 14px; border-radius: 12px; border: 1px solid rgba(61, 220, 151, 0.262); background: var(--green-d); }
+.guide { border: 1px solid rgba(198, 244, 50, 0.338); background: var(--panel); margin-bottom: 12px; }
 .guide-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .guide-h b { font: 600 1.05rem var(--f-display); flex: 1; min-width: 200px; }
 .guide p { margin: 8px 0 10px; max-width: 760px; }
@@ -1033,7 +1031,7 @@ html { scroll-behavior: smooth; }
 .guide-dots i.d { background: var(--green); }
 .guide-dots i.on { background: var(--accent); }
 .guide-hl { scroll-margin-top: 76px; outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; box-shadow: 0 0 0 6px var(--accent-d); animation: guidePulse 1.6s ease-in-out infinite; }
-@keyframes guidePulse { 50% { box-shadow: 0 0 0 10px rgba(31, 63, 191, 0.038); } }
+@keyframes guidePulse { 50% { box-shadow: 0 0 0 10px rgba(198, 244, 50, 0.038); } }
 .reduce-motion .guide-hl { animation: none; }
 .first-trade-note { margin: 8px 0 0; }
 .rv-why { margin: 12px 0 4px; padding: 10px 12px; border-radius: 10px; background: var(--panel2); font-size: 0.9rem; }
@@ -1043,7 +1041,7 @@ html { scroll-behavior: smooth; }
 .rv-costs td { padding: 5px 4px; border-top: 1px solid var(--line); vertical-align: top; }
 .rv-costs td:first-child { color: var(--muted); width: 38%; font-family: var(--f-body); }
 .rv-costs td.mono { font-family: var(--f-body); }
-.rv-offer { margin-top: 14px; padding: 14px; border-radius: 12px; border: 1px solid rgba(245, 197, 24, 0.44); background: var(--gold-d); }
+.rv-offer { margin-top: 14px; padding: 14px; border-radius: 12px; border: 1px solid rgba(242, 184, 75, 0.44); background: var(--gold-d); }
 .rv-offer p { margin: 6px 0; }
 .rv-offer ul { margin: 6px 0 10px; padding-left: 18px; font-size: 0.88rem; }
 .rv-offer li { margin: 3px 0; }
@@ -1055,7 +1053,7 @@ html { scroll-behavior: smooth; }
 }
 .lesson-nav[hidden] { display: none !important; }
 /* phones: keep the guide's instructions on screen while the page scrolls to the highlighted control */
-.guide-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 40vh; overflow: auto; margin: 0; border-radius: 14px 14px 0 0; padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 24px rgba(20, 30, 50, 0.14); background: var(--panel); }
+.guide-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 40vh; overflow: auto; margin: 0; border-radius: 14px 14px 0 0; padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.35); background: var(--panel); }
 .guide-sheet p { font-size: 0.92rem; margin: 6px 0 8px; }
 .guide-sheet .guide-dots { display: none; }
 .has-guide-sheet .view { padding-bottom: 46vh; }
@@ -1063,10 +1061,10 @@ html { scroll-behavior: smooth; }
 .has-guide-sheet #toasts { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(var(--top-h) + 10px + env(safe-area-inset-top, 0px)); z-index: 300; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none; }
 
 /* tap-to-confirm page for email links */
-.verify-wrap { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: var(--bg, #ffffff); }
-.verify-card { max-width: 420px; width: 100%; text-align: center; background: var(--panel, #ffffff); border: 1px solid var(--line, #dde2ea); border-radius: 18px; padding: 32px 24px; }
+.verify-wrap { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: var(--bg, #0e1217); }
+.verify-card { max-width: 420px; width: 100%; text-align: center; background: var(--panel, #0e1217); border: 1px solid var(--line, #232a33); border-radius: 18px; padding: 32px 24px; }
 .verify-card h1 { font-size: 1.5rem; margin: 8px 0; }
-.verify-card p { color: var(--muted, #556070); line-height: 1.6; }
+.verify-card p { color: var(--muted, #9aa4b1); line-height: 1.6; }
 .verify-card .btn { width: 100%; margin-top: 12px; }
 .verify-ic { font-size: 2.4rem; }
 
@@ -1101,7 +1099,7 @@ html { scroll-behavior: smooth; }
 .intro-preview .lesson-top { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .intro-preview .lesson-top .lt-t { flex-basis: 100%; order: -1; }
 .intro-preview .lesson-top .lang-pick { margin-inline-start: auto; }
-:root[lang='ar'] { --f-body: 'IBM Plex Sans Arabic', 'Public Sans', system-ui, sans-serif; --f-display: 'IBM Plex Sans Arabic', 'Source Serif 4', serif; }
+:root[lang='ar'] { --f-body: 'IBM Plex Sans Arabic', 'Instrument Sans', system-ui, sans-serif; --f-display: 'IBM Plex Sans Arabic', 'Instrument Sans', sans-serif; }
 :root[lang='ar'] h1, :root[lang='ar'] h2, :root[lang='ar'] h3 { letter-spacing: 0; }
 /* numbers, prices and answers stay left-to-right inside Arabic text */
 [dir='rtl'] .mono, [dir='rtl'] input[type='number'], [dir='rtl'] .w-num, [dir='rtl'] .rv-out, [dir='rtl'] .amt { direction: ltr; unicode-bidi: isolate; }
@@ -1140,7 +1138,7 @@ body:has(.lesson-nav:not([hidden])) .coach-fab { display: none; }
 <div id="coach"></div>
 <div id="modal-root"></div>
 <div id="toasts" aria-live="polite"></div>
-<noscript><p style="padding:24px;color:#18202b;background:#f4f6fa">Trade Mastery needs JavaScript to run.</p></noscript>
+<noscript><p style="padding:24px;color:#eef1f4;background:#07090c">Trade Mastery needs JavaScript to run.</p></noscript>
 <script>
 /* ---- js/config.js ---- */
 /* TRADE MASTERY — product & store configuration.
@@ -1860,7 +1858,7 @@ TM.Views = TM.Views || {};
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
     if (!values || values.length < 2) {
-      c.fillStyle = '#6b7483';
+      c.fillStyle = '#7b8592';
       c.font = '12px Inter, sans-serif';
       c.textAlign = 'center';
       c.fillText(opts.empty || 'Not enough data yet', w / 2, h / 2);
@@ -1887,7 +1885,7 @@ TM.Views = TM.Views || {};
     const Y = (v) => padT + (1 - (v - mn) / (mx - mn)) * (h - padT - padB);
     if (opts.axis) {
       c.strokeStyle = '#1f2632';
-      c.fillStyle = '#5c6675';
+      c.fillStyle = '#8a94a6';
       c.font = '10px "JetBrains Mono", monospace';
       c.textAlign = 'right';
       for (let k = 0; k <= 4; k++) {
@@ -1902,10 +1900,10 @@ TM.Views = TM.Views || {};
     }
     const last = values[values.length - 1];
     const base = opts.baseline != null ? opts.baseline : values[0];
-    const col = opts.color || (last >= base ? '#0f7b4f' : '#c2362f');
+    const col = opts.color || (last >= base ? '#3ddc97' : '#ff5d6c');
     if (opts.baseline != null) {
       c.setLineDash([4, 4]);
-      c.strokeStyle = '#b9c1cd';
+      c.strokeStyle = '#3a4452';
       c.beginPath();
       c.moveTo(padL, Y(opts.baseline));
       c.lineTo(w - padR, Y(opts.baseline));
@@ -1943,7 +1941,7 @@ TM.Views = TM.Views || {};
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
     if (!values.length) {
-      c.fillStyle = '#6b7483';
+      c.fillStyle = '#7b8592';
       c.font = '12px Inter, sans-serif';
       c.textAlign = 'center';
       c.fillText(opts.empty || 'No trades yet', w / 2, h / 2);
@@ -1960,7 +1958,7 @@ TM.Views = TM.Views || {};
     values.forEach((v, i) => {
       const x = 4 + i * (bw + 2);
       const bh = (Math.abs(v) / mx) * (h / 2 - 6);
-      c.fillStyle = v >= 0 ? '#0f7b4f' : '#c2362f';
+      c.fillStyle = v >= 0 ? '#3ddc97' : '#ff5d6c';
       c.fillRect(x, v >= 0 ? mid - bh : mid, bw, Math.max(1, bh));
     });
   };
@@ -3249,22 +3247,22 @@ TM.Views = TM.Views || {};
   const U = TM.U;
   const Ind = TM.Ind;
   const COL = {
-    bg: '#ffffff',
-    grid: '#e9edf3',
-    axis: '#5c6675',
-    text: '#3d4756',
-    up: '#0f7b4f',
-    down: '#c2362f',
-    upVol: 'rgba(15, 123, 79, 0.21)',
-    downVol: 'rgba(194, 54, 47, 0.21)',
-    ema9: '#a36b00',
-    ema20: '#1f3fbf',
-    ema50: '#8b3fb8',
-    sma20: '#0e7f8f',
-    vwap: '#b0307a',
-    bb: 'rgba(85, 96, 112, 0.675)',
-    bbFill: 'rgba(85, 96, 112, 0.054)',
-    cross: 'rgba(24, 32, 43, 0.175)',
+    bg: '#0b0e12',
+    grid: '#161b22',
+    axis: '#8a94a6',
+    text: '#b8c1cf',
+    up: '#3ddc97',
+    down: '#ff5d6c',
+    upVol: 'rgba(61, 220, 151, 0.21)',
+    downVol: 'rgba(255, 93, 108, 0.21)',
+    ema9: '#f2b84b',
+    ema20: '#c6f432',
+    ema50: '#c084fc',
+    sma20: '#38c6d9',
+    vwap: '#ff8fd0',
+    bb: 'rgba(154, 164, 177, 0.675)',
+    bbFill: 'rgba(154, 164, 177, 0.054)',
+    cross: 'rgba(238, 241, 244, 0.175)',
   };
   TM.ChartColors = COL;
 
@@ -3570,7 +3568,7 @@ TM.Views = TM.Views || {};
       // watermark
       if (this.o.watermark) {
         c.save();
-        c.fillStyle = 'rgba(24, 32, 43, 0.042)';
+        c.fillStyle = 'rgba(238, 241, 244, 0.042)';
         c.font = `700 ${Math.max(18, Math.min(44, W / 14))}px Sora, Inter, sans-serif`;
         c.textAlign = 'center';
         c.fillText((this.o.symbol ? this.o.symbol + ' · ' : '') + this.o.watermark, plotW / 2, this.mainT + this.mainH / 2);
@@ -3586,10 +3584,10 @@ TM.Views = TM.Views || {};
           y2 = this.yOf(Math.min(z.p1, z.p2));
         const x1 = z.i1 != null ? this.xOf(z.i1) - this.barW / 2 : 0;
         const x2 = z.i2 != null ? this.xOf(z.i2) + this.barW / 2 : plotW;
-        c.fillStyle = z.color || 'rgba(31, 63, 191, 0.075)';
+        c.fillStyle = z.color || 'rgba(198, 244, 50, 0.075)';
         c.fillRect(x1, y1, x2 - x1, Math.max(2, y2 - y1));
         if (z.label) {
-          c.fillStyle = z.textColor || '#3a4f8f';
+          c.fillStyle = z.textColor || '#9aa4b1';
           c.font = '600 10.5px Inter, sans-serif';
           c.textAlign = 'left';
           c.textBaseline = 'top';
@@ -3599,7 +3597,7 @@ TM.Views = TM.Views || {};
       // highlights
       this.hl.forEach((h) => {
         if (h.i < i0 || h.i > i1) return;
-        c.fillStyle = h.color || 'rgba(245, 197, 24, 0.176)';
+        c.fillStyle = h.color || 'rgba(242, 184, 75, 0.176)';
         const x = this.xOf(h.i);
         c.fillRect(x - this.barW / 2, this.mainT, this.barW, this.mainH);
       });
@@ -3644,7 +3642,7 @@ TM.Views = TM.Views || {};
             y = this.yOf(d[i].c);
           i === i0 ? c.moveTo(x, y) : c.lineTo(x, y);
         }
-        c.strokeStyle = '#2a4fd6';
+        c.strokeStyle = '#d4f75e';
         c.lineWidth = 1.8;
         c.stroke();
       } else {
@@ -3686,7 +3684,7 @@ TM.Views = TM.Views || {};
           y2 = y2 + k * (xe - x2);
           x2 = xe;
         }
-        c.strokeStyle = s.color || '#a36b00';
+        c.strokeStyle = s.color || '#f2b84b';
         c.lineWidth = s.width || 1.6;
         c.setLineDash(s.dash || []);
         c.beginPath();
@@ -3731,12 +3729,12 @@ TM.Views = TM.Views || {};
           }
         } else {
           const y = this.yOf(m.price != null ? m.price : k.c);
-          c.fillStyle = m.color || '#a36b00';
+          c.fillStyle = m.color || '#f2b84b';
           c.beginPath();
           c.arc(x, y, m.r || 4.5, 0, Math.PI * 2);
           c.fill();
           if (m.ring) {
-            c.strokeStyle = m.color || '#a36b00';
+            c.strokeStyle = m.color || '#f2b84b';
             c.lineWidth = 2;
             c.beginPath();
             c.arc(x, y, (m.r || 4.5) + 5, 0, Math.PI * 2);
@@ -3757,10 +3755,10 @@ TM.Views = TM.Views || {};
         const x = this.xOf(t.i),
           y = this.yOf(t.price);
         const w = c.measureText(t.text).width + 10;
-        c.fillStyle = 'rgba(244, 246, 250, 0.82)';
+        c.fillStyle = 'rgba(11, 14, 18, 0.85)';
         const bx = t.align === 'left' ? x : t.align === 'right' ? x - w : x - w / 2;
         c.fillRect(bx, y - 9, w, 18);
-        c.fillStyle = t.color || '#18202b';
+        c.fillStyle = t.color || '#eef1f4';
         c.fillText(t.text, t.align === 'left' ? x + 5 : t.align === 'right' ? x - 5 : x, y);
       });
       c.restore();
@@ -3768,7 +3766,7 @@ TM.Views = TM.Views || {};
       this.lines.forEach((l) => {
         if (l.price == null || l.price < this.pMin || l.price > this.pMax) return;
         const y = Math.round(this.yOf(l.price)) + 0.5;
-        c.strokeStyle = l.color || '#1f3fbf';
+        c.strokeStyle = l.color || '#c6f432';
         c.lineWidth = l.width || 1.2;
         c.setLineDash(l.dash || (l.draggable ? [6, 4] : []));
         c.beginPath();
@@ -3781,10 +3779,10 @@ TM.Views = TM.Views || {};
         const txt = (l.label ? l.label + ' ' : '') + U.price(l.price, this.dec(l.price));
         c.font = '600 10.5px "JetBrains Mono", monospace';
         const tw = c.measureText(txt).width + 10;
-        c.fillStyle = l.color || '#1f3fbf';
+        c.fillStyle = l.color || '#c6f432';
         const lx = Math.max(x1 + 2, plotW - tw - 4);
         c.fillRect(lx, y - 9, tw, 18);
-        c.fillStyle = '#ffffff';
+        c.fillStyle = '#07090c';
         c.textAlign = 'left';
         c.textBaseline = 'middle';
         c.fillText(txt, lx + 5, y);
@@ -3807,7 +3805,7 @@ TM.Views = TM.Views || {};
         c.setLineDash([]);
         c.fillStyle = up ? COL.up : COL.down;
         c.fillRect(plotW, y - 9, this.axisW, 18);
-        c.fillStyle = '#ffffff';
+        c.fillStyle = '#07090c';
         c.font = '700 10.5px "JetBrains Mono", monospace';
         c.textAlign = 'left';
         c.textBaseline = 'middle';
@@ -3821,7 +3819,7 @@ TM.Views = TM.Views || {};
       this._crosshair();
       if (this.o.legend) this._legend();
       if (this.mode === 'level') {
-        c.fillStyle = 'rgba(245, 197, 24, 0.99)';
+        c.fillStyle = 'rgba(242, 184, 75, 0.99)';
         c.font = '600 11px Inter, sans-serif';
         c.textAlign = 'right';
         c.textBaseline = 'top';
@@ -3853,7 +3851,7 @@ TM.Views = TM.Views || {};
     _pane(pr, i0, i1) {
       const c = this.ctx,
         C = this.calcd;
-      c.fillStyle = '#ffffff';
+      c.fillStyle = COL.bg;
       c.fillRect(0, pr.top, this.W, pr.h);
       c.strokeStyle = COL.grid;
       c.beginPath();
@@ -3865,10 +3863,10 @@ TM.Views = TM.Views || {};
       c.textBaseline = 'top';
       if (pr.name === 'rsi' && C.rsi) {
         const Y = (v) => pr.top + 4 + (1 - v / 100) * (pr.h - 8);
-        c.fillStyle = 'rgba(109, 79, 194, 0.056)';
+        c.fillStyle = 'rgba(167, 139, 250, 0.056)';
         c.fillRect(0, Y(70), this.plotW, Y(30) - Y(70));
         [70, 30].forEach((lv) => {
-          c.strokeStyle = lv === 70 ? 'rgba(194, 54, 47, 0.338)' : 'rgba(15, 123, 79, 0.338)';
+          c.strokeStyle = lv === 70 ? 'rgba(255, 93, 108, 0.338)' : 'rgba(61, 220, 151, 0.338)';
           c.setLineDash([4, 3]);
           c.beginPath();
           c.moveTo(0, Y(lv));
@@ -3882,7 +3880,7 @@ TM.Views = TM.Views || {};
         c.beginPath();
         c.rect(0, pr.top, this.plotW, pr.h);
         c.clip();
-        c.strokeStyle = '#6d4fc2';
+        c.strokeStyle = '#a78bfa';
         c.lineWidth = 1.4;
         c.beginPath();
         let s = false;
@@ -3896,7 +3894,7 @@ TM.Views = TM.Views || {};
         c.stroke();
         c.restore();
         const lv = C.rsi[Math.min(i1, this.count() - 1)];
-        c.fillStyle = '#6d4fc2';
+        c.fillStyle = '#a78bfa';
         c.fillText('RSI(14) ' + (lv != null ? lv.toFixed(1) : '–'), 6, pr.top + 4);
       }
       if (pr.name === 'macd' && C.macd) {
@@ -3916,13 +3914,13 @@ TM.Views = TM.Views || {};
         for (let i = i0; i <= i1; i++) {
           const h = M.hist[i];
           if (h == null) continue;
-          c.fillStyle = h >= 0 ? 'rgba(15, 123, 79, 0.413)' : 'rgba(194, 54, 47, 0.413)';
+          c.fillStyle = h >= 0 ? 'rgba(61, 220, 151, 0.413)' : 'rgba(255, 93, 108, 0.413)';
           const y = Y(h);
           c.fillRect(this.xOf(i) - bw / 2, Math.min(y, mid), bw, Math.abs(y - mid));
         }
         [
-          [M.macd, '#1f3fbf'],
-          [M.signal, '#a36b00'],
+          [M.macd, '#c6f432'],
+          [M.signal, '#f2b84b'],
         ].forEach(([arr, col]) => {
           c.strokeStyle = col;
           c.lineWidth = 1.3;
@@ -3936,16 +3934,16 @@ TM.Views = TM.Views || {};
           c.stroke();
         });
         c.restore();
-        c.fillStyle = '#1f3fbf';
+        c.fillStyle = '#c6f432';
         c.fillText('MACD(12,26,9)', 6, pr.top + 4);
-        c.fillStyle = '#a36b00';
+        c.fillStyle = '#f2b84b';
         c.fillText('signal', 96, pr.top + 4);
       }
     }
     _timeAxis(i0, i1) {
       const c = this.ctx;
       const y = this.H - this.timeH;
-      c.fillStyle = '#ffffff';
+      c.fillStyle = COL.bg;
       c.fillRect(0, y, this.W, this.timeH);
       c.fillStyle = COL.axis;
       c.font = '10px "JetBrains Mono", monospace';
@@ -3983,9 +3981,9 @@ TM.Views = TM.Views || {};
         c.stroke();
         c.setLineDash([]);
         const p = this.pOf(h.y);
-        c.fillStyle = '#dde2ea';
+        c.fillStyle = '#232a33';
         c.fillRect(this.plotW, h.y - 9, this.axisW, 18);
-        c.fillStyle = '#18202b';
+        c.fillStyle = '#eef1f4';
         c.font = '10.5px "JetBrains Mono", monospace';
         c.textAlign = 'left';
         c.textBaseline = 'middle';
@@ -3998,9 +3996,9 @@ TM.Views = TM.Views || {};
         const lbl = interval >= 86000 ? U.dow(k.t) + ' ' + U.md(k.t) : U.md(k.t) + ' ' + U.hm(k.t);
         c.font = '10px "JetBrains Mono", monospace';
         const tw = c.measureText(lbl).width + 12;
-        c.fillStyle = '#dde2ea';
+        c.fillStyle = '#232a33';
         c.fillRect(x - tw / 2, this.H - this.timeH, tw, this.timeH);
-        c.fillStyle = '#18202b';
+        c.fillStyle = '#eef1f4';
         c.textAlign = 'center';
         c.fillText(lbl, x, this.H - this.timeH / 2);
       }
@@ -4024,7 +4022,7 @@ TM.Views = TM.Views || {};
         c.fillText(t, x, y);
         x += c.measureText(t).width + 8;
       };
-      if (this.o.symbol) seg(this.o.symbol, '#18202b');
+      if (this.o.symbol) seg(this.o.symbol, '#eef1f4');
       const col = k.c >= k.o ? COL.up : COL.down;
       if (this.W > 380) {
         seg('O ' + U.price(k.o, dp), col);
@@ -5642,7 +5640,7 @@ TM.Glossary = [
       const info = U.el('<div class="w-info muted">Tap anywhere on the line to read the price at that moment.</div>');
       C.ch.o.onCandleClick = (i, k) => {
         info.innerHTML = `At <b>${U.dow(k.t)} ${U.hm(k.t)}</b> the price was <b class="mono">$${U.price(k.c)}</b>. ${i > 0 ? (k.c >= C.d[i - 1].c ? '<span class="up">It had just gone up.</span>' : '<span class="down">It had just gone down.</span>') : ''}`;
-        C.ch.setMarkers([{ i, kind: 'dot', price: k.c, color: '#a36b00', ring: true }]);
+        C.ch.setMarkers([{ i, kind: 'dot', price: k.c, color: '#f2b84b', ring: true }]);
       };
       setTimeout(() => host.appendChild(info));
     }
@@ -5664,7 +5662,7 @@ TM.Glossary = [
         const avgV = C.d.slice(Math.max(0, i - 20), i).reduce((s, x) => s + x.v, 0) / Math.max(1, Math.min(20, i));
         const vr = avgV ? k.v / avgV : 1;
         info.innerHTML = `<b class="${up ? 'up' : 'down'}">${up ? 'Green' : 'Red'} candle</b> · O ${U.price(k.o)} · H ${U.price(k.h)} · L ${U.price(k.l)} · C ${U.price(k.c)} · Vol ${vr.toFixed(1)}× avg<br>${story}${vr > 1.8 ? ' <b>Volume was unusually high</b> — this move had conviction.' : ''}`;
-        C.ch.setHighlights([{ i, color: 'rgba(31, 63, 191, 0.135)' }]);
+        C.ch.setHighlights([{ i, color: 'rgba(198, 244, 50, 0.135)' }]);
         cfg.onInspect && cfg.onInspect(i);
       };
     }
@@ -5788,7 +5786,7 @@ TM.Glossary = [
       $('mt-re').textContent = U.smoney(realised);
       $('mt-re').className = 'mono ' + U.cls(realised);
       $('mt-eq').textContent = U.money(cash + val);
-      U.lineChart($('mt-cv'), hist, { baseline: pos ? pos.e : undefined, color: pos ? undefined : '#2a4fd6' });
+      U.lineChart($('mt-cv'), hist, { baseline: pos ? pos.e : undefined, color: pos ? undefined : '#d4f75e' });
     };
     const iv = setInterval(() => {
       p = Math.max(30, p * (1 + 0.0007 + U.gauss(r) * 0.006));
@@ -6101,7 +6099,7 @@ TM.Glossary = [
       ['Open', 'High', 'Low', 'Close'].forEach((n) => ($('cb-' + n + 'v').textContent = k[n[0].toLowerCase()].toFixed(1)));
       const Y = (p) => 240 - ((p - 88) / 24) * 220;
       const up = k.c >= k.o;
-      const col = up ? '#0f7b4f' : '#c2362f';
+      const col = up ? '#3ddc97' : '#ff5d6c';
       const top = Y(Math.max(k.o, k.c)),
         bot = Y(Math.min(k.o, k.c));
       host.querySelector('.cb-svg').innerHTML = `
@@ -6113,7 +6111,7 @@ TM.Glossary = [
           ['Open', k.o],
           ['Close', k.c],
         ]
-          .map(([n, p]) => `<text x="125" y="${Y(p) + 4}" fill="#aab4c3" font-size="12" font-family="JetBrains Mono, monospace">${n} ${p.toFixed(1)}</text><line x1="108" x2="120" y1="${Y(p)}" y2="${Y(p)}" stroke="#b9c1cd"/>`)
+          .map(([n, p]) => `<text x="125" y="${Y(p) + 4}" fill="#6b7684" font-size="12" font-family="JetBrains Mono, monospace">${n} ${p.toFixed(1)}</text><line x1="108" x2="120" y1="${Y(p)}" y2="${Y(p)}" stroke="#3a4452"/>`)
           .join('')}`;
     };
     U.$$('input', host).forEach((i) => (i.oninput = draw));
@@ -6142,20 +6140,20 @@ TM.Glossary = [
       const hit = targets.some((t) => Math.abs(t - i) <= tol);
       if (hit) {
         solved = true;
-        C.ch.setMarkers([{ i, kind: 'dot', ring: true, color: '#0f7b4f' }]);
-        C.ch.setHighlights([{ i, color: 'rgba(15, 123, 79, 0.135)' }]);
+        C.ch.setMarkers([{ i, kind: 'dot', ring: true, color: '#3ddc97' }]);
+        C.ch.setHighlights([{ i, color: 'rgba(61, 220, 151, 0.135)' }]);
         f.set('ok', '✓ ' + cfg.explain);
         U.sound('click');
         done({ ok: true, firstTry: tries === 0 });
       } else {
         tries++;
-        C.ch.setMarkers([{ i, kind: 'dot', color: '#c2362f' }]);
+        C.ch.setMarkers([{ i, kind: 'dot', color: '#ff5d6c' }]);
         U.sound('error');
         const why = cfg.wrong ? cfg.wrong(i, C.d, targets) : '';
         if (tries >= 3) {
           solved = true;
-          C.ch.setHighlights(targets.map((t) => ({ i: t, color: 'rgba(245, 197, 24, 0.275)' })));
-          C.ch.setMarkers(targets.map((t) => ({ i: t, kind: 'dot', ring: true, color: '#a36b00' })));
+          C.ch.setHighlights(targets.map((t) => ({ i: t, color: 'rgba(242, 184, 75, 0.275)' })));
+          C.ch.setMarkers(targets.map((t) => ({ i: t, kind: 'dot', ring: true, color: '#f2b84b' })));
           f.set('info', `Here it is (highlighted). ${cfg.explain}`);
           done({ ok: true, revealed: true });
         } else f.set('bad', `Not that one. ${why || ''} ${tries === 2 && cfg.hint ? '<br>💡 ' + cfg.hint : ''}`);
@@ -6183,7 +6181,7 @@ TM.Glossary = [
       if (hitIdx >= 0 && !found.has(hitIdx)) {
         found.add(hitIdx);
         const L = levels[hitIdx];
-        drawn.push({ price: L.price, color: L.color || '#a36b00', label: L.label || 'Level', width: 2 });
+        drawn.push({ price: L.price, color: L.color || '#f2b84b', label: L.label || 'Level', width: 2 });
         C.ch.setLines(drawn.slice());
         U.sound('click');
         if (found.size >= need) {
@@ -6194,12 +6192,12 @@ TM.Glossary = [
         } else f.set('ok', `✓ Found one (${found.size}/${need}). Find the other level.`);
       } else {
         tries++;
-        C.ch.setLines(drawn.concat([{ price: p, color: '#c2362f', label: '✕', dash: [3, 3] }]));
+        C.ch.setLines(drawn.concat([{ price: p, color: '#ff5d6c', label: '✕', dash: [3, 3] }]));
         U.sound('error');
         if (tries >= 4) {
           solved = true;
           C.ch.mode = 'normal';
-          C.ch.setLines(levels.map((L) => ({ price: L.price, color: '#a36b00', label: L.label || 'Level', width: 2 })));
+          C.ch.setLines(levels.map((L) => ({ price: L.price, color: '#f2b84b', label: L.label || 'Level', width: 2 })));
           f.set('info', 'Here are the levels. ' + cfg.explain);
           done({ ok: true, revealed: true });
         } else {
@@ -6268,9 +6266,9 @@ TM.Glossary = [
     const $ = (id) => host.querySelector('#' + id);
     const sync = () => {
       C.ch.setLines([
-        { id: 'e', price: entry, color: '#1f3fbf', label: 'Entry' },
-        { id: 's', price: stop, color: '#c2362f', label: 'Stop', draggable: true },
-        { id: 't', price: target, color: '#0f7b4f', label: 'Target', draggable: true },
+        { id: 'e', price: entry, color: '#c6f432', label: 'Entry' },
+        { id: 's', price: stop, color: '#ff5d6c', label: 'Stop', draggable: true },
+        { id: 't', price: target, color: '#3ddc97', label: 'Target', draggable: true },
       ]);
       const rr = TM.Trading.rr(side, entry, stop, target);
       $('st-rr').textContent = rr == null ? '—' : rr.toFixed(2) + ' : 1';
@@ -6313,7 +6311,7 @@ TM.Glossary = [
     const wrap = U.el('<div class="al"><div class="al-sliders"></div><div class="al-side"><div class="al-pie"></div><div class="al-stress small"></div><button class="btn btn-primary" id="al-go">Check portfolio</button></div></div>');
     host.appendChild(wrap);
     const f = fb(host);
-    const cols = ['#1f3fbf', '#0f7b4f', '#a36b00', '#6d4fc2', '#0e7f8f', '#b0307a'];
+    const cols = ['#c6f432', '#3ddc97', '#f2b84b', '#a78bfa', '#38c6d9', '#ff8fd0'];
     const vals = cfg.assets.map((a) => a.init || 0);
     const sl = wrap.querySelector('.al-sliders');
     cfg.assets.forEach((a, i) => {
@@ -6749,7 +6747,7 @@ TM.Glossary = [
       const key = info ? info[1] : lab;
       if (seen.has(key) || !info) return;
       seen.add(key);
-      lines.push(`<li>${swatch(l.color || '#1f3fbf', true)}<div><b>${U.esc(lab.replace('?', ' (planned)'))}</b> ${info[1]}</div></li>`);
+      lines.push(`<li>${swatch(l.color || '#c6f432', true)}<div><b>${U.esc(lab.replace('?', ' (planned)'))}</b> ${info[1]}</div></li>`);
     });
     const marks = [];
     if (ch.markers.some((m) => m.kind === 'buy' || m.kind === 'up')) marks.push(`<li><i class="mk mk-up"></i><div><b>Green arrow (B)</b> Where a buy happened.</div></li>`);
@@ -6758,12 +6756,12 @@ TM.Glossary = [
     const body = U.el(`<div class="ch-help">
       <div class="chh-grid">
         <svg viewBox="0 0 320 190" class="chh-svg" aria-hidden="true">
-          <rect x="0" y="0" width="320" height="190" rx="10" fill="#ffffff"/>
-          <line x1="20" y1="150" x2="250" y2="150" stroke="#c8cfda"/><line x1="250" y1="20" x2="250" y2="150" stroke="#c8cfda"/>
-          ${isLine ? '<polyline points="30,120 60,110 90,115 120,90 150,95 180,70 210,60 240,45" fill="none" stroke="#2a4fd6" stroke-width="3"/>' : [[40, 100, 125, 92, 132, 1], [70, 95, 110, 88, 118, 0], [100, 80, 105, 72, 110, 1], [130, 70, 85, 62, 92, 1], [160, 72, 88, 66, 95, 0], [190, 55, 75, 48, 80, 1], [220, 42, 60, 36, 66, 1]].map(([x, top, bot, hi, lo, up]) => `<line x1="${x}" x2="${x}" y1="${hi}" y2="${lo}" stroke="${up ? C.up : C.down}" stroke-width="2"/><rect x="${x - 7}" y="${top}" width="14" height="${bot - top}" fill="${up ? C.up : C.down}" rx="1"/>`).join('')}
-          ${ch.o.volume !== false ? [40, 70, 100, 130, 160, 190, 220].map((x, i) => `<rect x="${x - 6}" y="${150 - [10, 7, 14, 9, 6, 16, 12][i]}" width="12" height="${[10, 7, 14, 9, 6, 16, 12][i]}" fill="rgba(31, 63, 191, 0.262)"/>`).join('') : ''}
-          <text x="255" y="48" fill="#556070" font-size="10">price ↑</text><text x="200" y="168" fill="#556070" font-size="10">time →</text>
-          <rect x="252" y="36" width="60" height="16" rx="3" fill="${C.up}" opacity=".9"/><text x="256" y="48" fill="#ffffff" font-size="10" font-weight="700">latest</text>
+          <rect x="0" y="0" width="320" height="190" rx="10" fill="#0e1217"/>
+          <line x1="20" y1="150" x2="250" y2="150" stroke="#2e3640"/><line x1="250" y1="20" x2="250" y2="150" stroke="#2e3640"/>
+          ${isLine ? '<polyline points="30,120 60,110 90,115 120,90 150,95 180,70 210,60 240,45" fill="none" stroke="#d4f75e" stroke-width="3"/>' : [[40, 100, 125, 92, 132, 1], [70, 95, 110, 88, 118, 0], [100, 80, 105, 72, 110, 1], [130, 70, 85, 62, 92, 1], [160, 72, 88, 66, 95, 0], [190, 55, 75, 48, 80, 1], [220, 42, 60, 36, 66, 1]].map(([x, top, bot, hi, lo, up]) => `<line x1="${x}" x2="${x}" y1="${hi}" y2="${lo}" stroke="${up ? C.up : C.down}" stroke-width="2"/><rect x="${x - 7}" y="${top}" width="14" height="${bot - top}" fill="${up ? C.up : C.down}" rx="1"/>`).join('')}
+          ${ch.o.volume !== false ? [40, 70, 100, 130, 160, 190, 220].map((x, i) => `<rect x="${x - 6}" y="${150 - [10, 7, 14, 9, 6, 16, 12][i]}" width="12" height="${[10, 7, 14, 9, 6, 16, 12][i]}" fill="rgba(198, 244, 50, 0.262)"/>`).join('') : ''}
+          <text x="255" y="48" fill="#9aa4b1" font-size="10">price ↑</text><text x="200" y="168" fill="#9aa4b1" font-size="10">time →</text>
+          <rect x="252" y="36" width="60" height="16" rx="3" fill="${C.up}" opacity=".9"/><text x="256" y="48" fill="#0e1217" font-size="10" font-weight="700">latest</text>
         </svg>
         <ol class="chh-steps">
           <li><b>Left → right is time.</b> The oldest prices are on the left, the newest on the right. Times or dates are on the bottom edge.</li>
@@ -6774,7 +6772,7 @@ TM.Glossary = [
           <li><b>The text at the top-left</b> shows the details of the candle under your mouse or finger: O = open, H = high, L = low, C = close.</li>
         </ol>
       </div>
-      ${ov.length || ch.o.panes.length ? `<h4>Indicator lines on this chart</h4><ul class="chh-list">${ov.map((k) => `<li>${swatch(C[k] || '#94a3b8', k === 'vwap')}<div><b>${OVERLAY_INFO[k][0]}</b> ${OVERLAY_INFO[k][1]}</div></li>`).join('')}${ch.o.panes.includes('rsi') ? `<li>${swatch('#6d4fc2')}<div><b>RSI panel (purple)</b> Measures how fast price has moved, from 0 to 100. Above 70 = rose very fast. Below 30 = fell very fast.</div></li>` : ''}${ch.o.panes.includes('macd') ? `<li>${swatch('#1f3fbf')}<div><b>MACD panel</b> Shows whether momentum is speeding up (green bars) or slowing down (red bars).</div></li>` : ''}</ul>` : ''}
+      ${ov.length || ch.o.panes.length ? `<h4>Indicator lines on this chart</h4><ul class="chh-list">${ov.map((k) => `<li>${swatch(C[k] || '#94a3b8', k === 'vwap')}<div><b>${OVERLAY_INFO[k][0]}</b> ${OVERLAY_INFO[k][1]}</div></li>`).join('')}${ch.o.panes.includes('rsi') ? `<li>${swatch('#a78bfa')}<div><b>RSI panel (purple)</b> Measures how fast price has moved, from 0 to 100. Above 70 = rose very fast. Below 30 = fell very fast.</div></li>` : ''}${ch.o.panes.includes('macd') ? `<li>${swatch('#c6f432')}<div><b>MACD panel</b> Shows whether momentum is speeding up (green bars) or slowing down (red bars).</div></li>` : ''}</ul>` : ''}
       ${lines.length ? `<h4>Horizontal lines on this chart</h4><ul class="chh-list">${lines.join('')}</ul>` : ''}
       ${marks.length ? `<h4>Markers</h4><ul class="chh-list">${marks.join('')}</ul>` : ''}
       ${ch.o.watermark ? `<p class="small muted">The faint "${U.esc(ch.o.watermark)}" text means these prices ${/REAL/.test(ch.o.watermark) ? 'are real historical data (view only).' : 'are generated by our market simulator. They are not real market prices.'}</p>` : ''}
@@ -6846,7 +6844,7 @@ TM.Glossary = [
       const root = U.el(`<div class="auth" id="auth">
         <canvas class="auth-bg" aria-hidden="true"></canvas>
         <section class="auth-brand">
-          <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#c2362f"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#c2362f" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#0f7b4f"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#0f7b4f" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#0f7b4f"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#0f7b4f" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
+          <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#ff5d6c"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#ff5d6c" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#3ddc97"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#3ddc97" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#3ddc97"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#3ddc97" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
           <h1>${TM.t('Learn to trade <em>before</em> you risk real money.')}</h1>
           <ul class="auth-points">
             <li><div><b>${TM.t('Start from zero')}</b><small>${TM.t('We explain what a chart even is before anything else.')}</small></div></li>
@@ -7043,7 +7041,7 @@ TM.Glossary = [
         const Y = (v) => h * 0.1 + (1 - (v - mn) / (mx - mn)) * h * 0.8;
         vis.forEach((b, k) => {
           const x = k * bw - off;
-          c.strokeStyle = c.fillStyle = b.c >= b.o ? '#0f7b4f' : '#c2362f';
+          c.strokeStyle = c.fillStyle = b.c >= b.o ? '#3ddc97' : '#ff5d6c';
           c.beginPath();
           c.moveTo(x + 5, Y(b.h));
           c.lineTo(x + 5, Y(b.l));
@@ -7128,8 +7126,8 @@ TM.Glossary = [
           intro: 'You bought 10 shares of a simulated company at <b>$100</b>. The blue line marks your buy price.',
           data: R.uptrend(83),
           stages: [
-            { reveal: 20, lines: [{ price: 100, color: '#1f3fbf', label: 'You bought' }], q: 'The price line is now <b>above</b> the blue line where you bought. Right now you are…', options: [opt('In profit: the price is higher than what you paid', 3, "Yes! Above your buy price means you're up. But it isn't locked in until you sell."), opt('In a loss', 0, 'A loss would mean the price is BELOW your buy price.'), opt('Exactly even', 1, 'Even would mean the price is right on your buy line.')] },
-            { reveal: 40, lines: [{ price: 100, color: '#1f3fbf', label: 'You bought' }], q: 'The price went even higher. If you sell now, your profit becomes…', options: [opt('Locked in. Selling makes it real', 3, 'Selling turns a "paper" profit into a real (realised) one.'), opt('Still just on paper', 1, 'Only while you keep holding. Selling locks it in.'), opt('Gone', 0, 'Selling locks the profit in. It does not remove it.')] },
+            { reveal: 20, lines: [{ price: 100, color: '#c6f432', label: 'You bought' }], q: 'The price line is now <b>above</b> the blue line where you bought. Right now you are…', options: [opt('In profit: the price is higher than what you paid', 3, "Yes! Above your buy price means you're up. But it isn't locked in until you sell."), opt('In a loss', 0, 'A loss would mean the price is BELOW your buy price.'), opt('Exactly even', 1, 'Even would mean the price is right on your buy line.')] },
+            { reveal: 40, lines: [{ price: 100, color: '#c6f432', label: 'You bought' }], q: 'The price went even higher. If you sell now, your profit becomes…', options: [opt('Locked in. Selling makes it real', 3, 'Selling turns a "paper" profit into a real (realised) one.'), opt('Still just on paper', 1, 'Only while you keep holding. Selling locks it in.'), opt('Gone', 0, 'Selling locks the profit in. It does not remove it.')] },
           ],
           outro: 'Buy low, sell higher. Simple to say, hard to do well. The rest of the academy shows you how.',
         })
@@ -7182,7 +7180,7 @@ TM.Glossary = [
       learn(
         'Green candles and red candles',
         `<ul class="bul"><li><b class="up">Green candle</b>: the price <b>finished higher</b> than it started. Buyers won that period.</li><li><b class="down">Red candle</b>: the price <b>finished lower</b> than it started. Sellers won.</li><li>The thick part is the <b>body</b>, from the open to the close.</li><li>The thin lines are <b>wicks</b>. They show how high and how low the price went before it settled.</li></ul>`,
-        { w: 'html', html: `<svg viewBox="0 0 420 210" class="anat"><line x1="110" x2="110" y1="20" y2="190" stroke="#0f7b4f" stroke-width="3"/><rect x="88" y="60" width="44" height="80" fill="#0f7b4f" rx="2"/><text x="20" y="24" fill="#aab4c3" font-size="12">High →</text><text x="12" y="64" fill="#aab4c3" font-size="12">Close →</text><text x="16" y="144" fill="#aab4c3" font-size="12">Open →</text><text x="26" y="192" fill="#aab4c3" font-size="12">Low →</text><text x="78" y="205" fill="#0f7b4f" font-size="12" font-weight="700">GREEN</text><line x1="310" x2="310" y1="30" y2="180" stroke="#c2362f" stroke-width="3"/><rect x="288" y="55" width="44" height="80" fill="#c2362f" rx="2"/><text x="342" y="34" fill="#aab4c3" font-size="12">← High</text><text x="342" y="60" fill="#aab4c3" font-size="12">← Open</text><text x="342" y="140" fill="#aab4c3" font-size="12">← Close</text><text x="342" y="182" fill="#aab4c3" font-size="12">← Low</text><text x="286" y="205" fill="#c2362f" font-size="12" font-weight="700">RED</text><text x="150" y="105" fill="#6b7483" font-size="11">← body →</text></svg>` }
+        { w: 'html', html: `<svg viewBox="0 0 420 210" class="anat"><line x1="110" x2="110" y1="20" y2="190" stroke="#3ddc97" stroke-width="3"/><rect x="88" y="60" width="44" height="80" fill="#3ddc97" rx="2"/><text x="20" y="24" fill="#6b7684" font-size="12">High →</text><text x="12" y="64" fill="#6b7684" font-size="12">Close →</text><text x="16" y="144" fill="#6b7684" font-size="12">Open →</text><text x="26" y="192" fill="#6b7684" font-size="12">Low →</text><text x="78" y="205" fill="#3ddc97" font-size="12" font-weight="700">GREEN</text><line x1="310" x2="310" y1="30" y2="180" stroke="#ff5d6c" stroke-width="3"/><rect x="288" y="55" width="44" height="80" fill="#ff5d6c" rx="2"/><text x="342" y="34" fill="#6b7684" font-size="12">← High</text><text x="342" y="60" fill="#6b7684" font-size="12">← Open</text><text x="342" y="140" fill="#6b7684" font-size="12">← Close</text><text x="342" y="182" fill="#6b7684" font-size="12">← Low</text><text x="286" y="205" fill="#ff5d6c" font-size="12" font-weight="700">RED</text><text x="150" y="105" fill="#7b8592" font-size="11">← body →</text></svg>` }
       ),
       ex('sort', {
         prompt: 'Would each of these make a <b>green</b> or a <b>red</b> candle?',
@@ -7260,8 +7258,8 @@ TM.Glossary = [
           intro: 'You bought 10 simulated shares at <b>$100</b> (blue line). The price is moving.',
           data: R.reversal(95),
           stages: [
-            { reveal: 21, lines: [{ price: 100, color: '#1f3fbf', label: 'You bought' }], q: "The price is near its high and you have an unrealised profit. If the price falls back to $100 before you sell, your profit becomes…", options: [opt('Zero. Unrealised profit can disappear', 3, "Exactly. Until you sell, it's only on paper."), opt('Still yours forever', 0, 'Unrealised profit changes with the price.'), opt('Doubled', 0, 'Falling prices shrink a profit, they never double it.')] },
-            { reveal: 46, lines: [{ price: 100, color: '#1f3fbf', label: 'You bought' }], q: 'The price has fallen back toward your buy price. What does this teach you?', options: [opt('Plan your exit before you buy. The coming levels show exactly how', 3, 'That is what take-profit and stop-loss orders are for. You will learn them in Level 4.'), opt('Never sell anything', 0, 'Holding forever is not a plan.'), opt('Trading is pure luck', 1, 'Short-term moves are noisy, but planning and managing risk are learnable skills.')] },
+            { reveal: 21, lines: [{ price: 100, color: '#c6f432', label: 'You bought' }], q: "The price is near its high and you have an unrealised profit. If the price falls back to $100 before you sell, your profit becomes…", options: [opt('Zero. Unrealised profit can disappear', 3, "Exactly. Until you sell, it's only on paper."), opt('Still yours forever', 0, 'Unrealised profit changes with the price.'), opt('Doubled', 0, 'Falling prices shrink a profit, they never double it.')] },
+            { reveal: 46, lines: [{ price: 100, color: '#c6f432', label: 'You bought' }], q: 'The price has fallen back toward your buy price. What does this teach you?', options: [opt('Plan your exit before you buy. The coming levels show exactly how', 3, 'That is what take-profit and stop-loss orders are for. You will learn them in Level 4.'), opt('Never sell anything', 0, 'Holding forever is not a plan.'), opt('Trading is pure luck', 1, 'Short-term moves are noisy, but planning and managing risk are learnable skills.')] },
           ],
           outro: '🎉 You have finished the basics! Next: Level 1, Market Basics, then your first real practice trade in the Practice Trading terminal.',
         })
@@ -7416,7 +7414,7 @@ TM.Glossary = [
       learn(
         'Anatomy of a candle',
         `<p>Each candle summarises one period with four prices: <b>Open, High, Low, Close (OHLC)</b>.</p><ul class="bul"><li><b class="up">Green</b>: close above open — buyers won the period.</li><li><b class="down">Red</b>: close below open — sellers won.</li><li><b>Wicks</b> show how far price went before being pushed back.</li></ul>`,
-        { w: 'html', html: `<svg viewBox="0 0 360 200" class="anat"><line x1="90" x2="90" y1="20" y2="180" stroke="#0f7b4f" stroke-width="3"/><rect x="70" y="60" width="40" height="80" fill="#0f7b4f" rx="2"/><text x="125" y="24" fill="#aab4c3" font-size="12">High (top of wick)</text><text x="125" y="64" fill="#aab4c3" font-size="12">Close (top of green body)</text><text x="125" y="144" fill="#aab4c3" font-size="12">Open (bottom of green body)</text><text x="125" y="182" fill="#aab4c3" font-size="12">Low (bottom of wick)</text><line x1="250" x2="250" y1="40" y2="170" stroke="#c2362f" stroke-width="3"/><rect x="230" y="55" width="40" height="70" fill="#c2362f" rx="2"/><text x="285" y="60" fill="#aab4c3" font-size="11">Open</text><text x="285" y="128" fill="#aab4c3" font-size="11">Close</text></svg>` }
+        { w: 'html', html: `<svg viewBox="0 0 360 200" class="anat"><line x1="90" x2="90" y1="20" y2="180" stroke="#3ddc97" stroke-width="3"/><rect x="70" y="60" width="40" height="80" fill="#3ddc97" rx="2"/><text x="125" y="24" fill="#6b7684" font-size="12">High (top of wick)</text><text x="125" y="64" fill="#6b7684" font-size="12">Close (top of green body)</text><text x="125" y="144" fill="#6b7684" font-size="12">Open (bottom of green body)</text><text x="125" y="182" fill="#6b7684" font-size="12">Low (bottom of wick)</text><line x1="250" x2="250" y1="40" y2="170" stroke="#ff5d6c" stroke-width="3"/><rect x="230" y="55" width="40" height="70" fill="#ff5d6c" rx="2"/><text x="285" y="60" fill="#6b7684" font-size="11">Open</text><text x="285" y="128" fill="#6b7684" font-size="11">Close</text></svg>` }
       ),
       learn('Inspect real candles', '<p>Tap candles on this chart. The coach explains the story each one tells — who won, and how convincingly.</p>', { w: 'chart', data: R.uptrend(11), clickInfo: true }),
       ex('candle', {
@@ -7474,14 +7472,14 @@ TM.Glossary = [
       learn(
         'Floors and ceilings',
         `<ul class="bul"><li><b class="up">Support</b>: a price where buying has repeatedly stopped declines — a <b>floor</b>.</li><li><b class="down">Resistance</b>: a price where selling has repeatedly stopped rallies — a <b>ceiling</b>.</li><li>They are <b>zones</b>, not exact lines. The more times a level is tested, the more it matters.</li><li>When resistance breaks, it often becomes new support ("role reversal").</li></ul>`,
-        { w: 'chart', data: R.range(13, 96, 102), zones: [{ p1: 101.5, p2: 102.4, color: 'rgba(194, 54, 47, 0.098)', label: 'Resistance zone' }, { p1: 95.6, p2: 96.5, color: 'rgba(15, 123, 79, 0.098)', label: 'Support zone' }] }
+        { w: 'chart', data: R.range(13, 96, 102), zones: [{ p1: 101.5, p2: 102.4, color: 'rgba(255, 93, 108, 0.098)', label: 'Resistance zone' }, { p1: 95.6, p2: 96.5, color: 'rgba(61, 220, 151, 0.098)', label: 'Support zone' }] }
       ),
-      ex('level', { data: R.range(35, 96, 102), prompt: 'Click on the chart to mark <b>both</b> the support and the resistance level of this range.', need: 2, levels: () => [{ price: 96, tol: 0.85, label: 'Support', color: '#0f7b4f' }, { price: 102, tol: 0.85, label: 'Resistance', color: '#c2362f' }], explain: 'Price bounced between ~$96 and ~$102 again and again. Range traders buy near support and sell near resistance.', hint: 'The floor is around the lowest dips; the ceiling around the highest peaks.' }),
+      ex('level', { data: R.range(35, 96, 102), prompt: 'Click on the chart to mark <b>both</b> the support and the resistance level of this range.', need: 2, levels: () => [{ price: 96, tol: 0.85, label: 'Support', color: '#3ddc97' }, { price: 102, tol: 0.85, label: 'Resistance', color: '#ff5d6c' }], explain: 'Price bounced between ~$96 and ~$102 again and again. Range traders buy near support and sell near resistance.', hint: 'The floor is around the lowest dips; the ceiling around the highest peaks.' }),
       quiz(q('Price has bounced off $48 three times. What is $48?', ['Support', 'Resistance', 'The spread', 'Market cap'], 0, 'Repeated bounces from below form support.'), q('Resistance at $60 finally breaks with high volume. What might $60 become?', ['New support', 'Stronger resistance', 'Irrelevant', 'The ask price'], 0, 'Broken resistance often flips into support.')),
       scen({
         intro: 'You trade ranges. Price is approaching the top of a well-defined $96–$102 range again.',
         data: R.range(36, 96, 102),
-        stages: [{ reveal: 50, lines: [{ price: 102, color: '#c2362f', label: 'Res' }, { price: 96, color: '#0f7b4f', label: 'Sup' }], q: 'Price is near $101.8, just under resistance. You are a range trader. Best plan?', options: [opt('Buy here — it might break out', 1, 'Buying at the ceiling gives poor reward:risk if the range holds.'), opt('Wait: either short a rejection with a stop above $102.5, or buy a confirmed breakout', 3, 'Let price show you which way it is going at the level.'), opt('Buy at $101.8 with no stop', 0, 'No stop and a bad location — two mistakes.')] }],
+        stages: [{ reveal: 50, lines: [{ price: 102, color: '#ff5d6c', label: 'Res' }, { price: 96, color: '#3ddc97', label: 'Sup' }], q: 'Price is near $101.8, just under resistance. You are a range trader. Best plan?', options: [opt('Buy here — it might break out', 1, 'Buying at the ceiling gives poor reward:risk if the range holds.'), opt('Wait: either short a rejection with a stop above $102.5, or buy a confirmed breakout', 3, 'Let price show you which way it is going at the level.'), opt('Buy at $101.8 with no stop', 0, 'No stop and a bad location — two mistakes.')] }],
         outro: 'In ranges, location is everything. The middle of a range is a coin flip; the edges give you a clear stop.',
       }),
     ],
@@ -7541,7 +7539,7 @@ TM.Glossary = [
     steps: [
       learn(
         'Smoothing out the noise',
-        `<p>A <b>moving average</b> is the average closing price of the last N candles, drawn as a line.</p><ul class="bul"><li><b style="color:#a36b00">EMA 9</b> — fast, shows short-term momentum.</li><li><b style="color:#1f3fbf">EMA 20</b> — the short-term trend; pullbacks often pause here.</li><li><b style="color:#8b3fb8">EMA 50</b> — the medium trend.</li><li>Price above rising EMAs = uptrend. Stacked 9 > 20 > 50 = strong uptrend.</li></ul><p class="warn">⚠️ Misleading signals: in sideways markets, price crosses averages constantly. Averages <b>lag</b> — they confirm, they do not predict.</p>`,
+        `<p>A <b>moving average</b> is the average closing price of the last N candles, drawn as a line.</p><ul class="bul"><li><b style="color:#f2b84b">EMA 9</b> — fast, shows short-term momentum.</li><li><b style="color:#c6f432">EMA 20</b> — the short-term trend; pullbacks often pause here.</li><li><b style="color:#c084fc">EMA 50</b> — the medium trend.</li><li>Price above rising EMAs = uptrend. Stacked 9 > 20 > 50 = strong uptrend.</li></ul><p class="warn">⚠️ Misleading signals: in sideways markets, price crosses averages constantly. Averages <b>lag</b> — they confirm, they do not predict.</p>`,
         { w: 'chart', data: R.ema(27), overlays: { ema9: true, ema20: true, ema50: true }, toggles: ['ema9', 'ema20', 'ema50'], caption: 'Toggle the averages. See how they tangle in the range, then fan out in the trend.' }
       ),
       ex('clickCandle', {
@@ -7636,10 +7634,10 @@ TM.Glossary = [
     title: 'Trendlines, Breakouts, Pullbacks & Reversals',
     topics: ['Trendlines', 'Breakouts', 'Pullbacks', 'Reversals'],
     steps: [
-      learn('Four price behaviours', `<div class="cards4"><div><b>📏 Trendline</b><p>Connect two or more swing lows (uptrend). A break warns the trend is weakening.</p></div><div><b>🚀 Breakout</b><p>Price closes through a key level, ideally with high volume.</p></div><div><b>↩️ Pullback</b><p>A temporary move against the trend — a better entry than chasing.</p></div><div><b>🔄 Reversal</b><p>The trend changes direction, confirmed by a break of structure.</p></div></div>`, { w: 'chart', data: R.breakout(16), lines: [{ price: 102, color: '#c2362f', label: 'Resistance' }], caption: 'Breakout at ~bar 41, then a pullback to retest $102 from above (old resistance → new support), then continuation.' }),
+      learn('Four price behaviours', `<div class="cards4"><div><b>📏 Trendline</b><p>Connect two or more swing lows (uptrend). A break warns the trend is weakening.</p></div><div><b>🚀 Breakout</b><p>Price closes through a key level, ideally with high volume.</p></div><div><b>↩️ Pullback</b><p>A temporary move against the trend — a better entry than chasing.</p></div><div><b>🔄 Reversal</b><p>The trend changes direction, confirmed by a break of structure.</p></div></div>`, { w: 'chart', data: R.breakout(16), lines: [{ price: 102, color: '#ff5d6c', label: 'Resistance' }], caption: 'Breakout at ~bar 41, then a pullback to retest $102 from above (old resistance → new support), then continuation.' }),
       ex('clickCandle', {
         data: R.breakout(45),
-        lines: [{ price: 102, color: '#c2362f', label: 'Resistance' }],
+        lines: [{ price: 102, color: '#ff5d6c', label: 'Resistance' }],
         prompt: 'Click the <b>breakout candle</b> — the first candle that CLOSES clearly above the $102 resistance.',
         target: (d) => {
           for (let i = 30; i < d.length; i++) if (d[i].c > 102.4) return [i];
@@ -7650,7 +7648,7 @@ TM.Glossary = [
         explain: 'A close above resistance on a volume spike. Many traders wait for the close rather than reacting to a wick — wicks are easily reversed.',
       }),
       quiz(q('Why do many traders prefer buying a pullback rather than the breakout candle itself?', ['Better price and a tighter, logical stop', 'Pullbacks never fail', 'It is more exciting', 'Breakouts are illegal'], 0, 'A retest gives a clear level to place the stop beyond.'), q('An uptrend’s trendline breaks, but price has not made a lower low yet. What is it?', ['An early warning — not yet a confirmed reversal', 'A confirmed crash', 'A buy signal', 'Meaningless'], 0, 'Trendline breaks warn; structure breaks confirm.')),
-      scen({ intro: 'Breakout and retest.', data: R.breakout(46), stages: [{ reveal: 51, lines: [{ price: 102, color: '#c2362f', label: 'Old resistance' }], q: 'After breaking out, price pulled back toward $102. Your plan?', options: [opt('Buy if $102 holds as support, stop below ~$101', 3, 'Classic breakout-retest entry: old resistance becomes new support.'), opt('Panic — the breakout failed', 1, 'A pullback that holds the level is normal, not a failure.'), opt('Buy with a stop at $96 (bottom of range)', 1, 'Too wide: your position must be tiny, and the logic of the trade is at $102.')] }], outro: 'The retest held and price continued higher. Old resistance became support.' }),
+      scen({ intro: 'Breakout and retest.', data: R.breakout(46), stages: [{ reveal: 51, lines: [{ price: 102, color: '#ff5d6c', label: 'Old resistance' }], q: 'After breaking out, price pulled back toward $102. Your plan?', options: [opt('Buy if $102 holds as support, stop below ~$101', 3, 'Classic breakout-retest entry: old resistance becomes new support.'), opt('Panic — the breakout failed', 1, 'A pullback that holds the level is normal, not a failure.'), opt('Buy with a stop at $96 (bottom of range)', 1, 'Too wide: your position must be tiny, and the logic of the trade is at $102.')] }], outro: 'The retest held and price continued higher. Old resistance became support.' }),
     ],
   });
 
@@ -7660,11 +7658,11 @@ TM.Glossary = [
     title: 'Chart Patterns',
     topics: ['Chart patterns'],
     steps: [
-      learn('Patterns = crowd behaviour', `<div class="cards4"><div><b>Double top</b><p>Two failed attempts at the same high. Bearish when the "neckline" breaks.</p></div><div><b>Double bottom</b><p>Two holds at the same low. Bullish when the neckline breaks.</p></div><div><b>Head & shoulders</b><p>Left shoulder, higher head, lower right shoulder. Bearish below the neckline.</p></div><div><b>Bull flag</b><p>Strong rally, small orderly pullback, continuation.</p></div></div><p class="warn">⚠️ Patterns are probabilities, not promises. Wait for the confirmation (neckline/flag break) and always use a stop.</p>`, { w: 'chart', data: R.headShoulders(22), lines: [{ price: 100.1, color: '#a36b00', label: 'Neckline' }] }),
+      learn('Patterns = crowd behaviour', `<div class="cards4"><div><b>Double top</b><p>Two failed attempts at the same high. Bearish when the "neckline" breaks.</p></div><div><b>Double bottom</b><p>Two holds at the same low. Bullish when the neckline breaks.</p></div><div><b>Head & shoulders</b><p>Left shoulder, higher head, lower right shoulder. Bearish below the neckline.</p></div><div><b>Bull flag</b><p>Strong rally, small orderly pullback, continuation.</p></div></div><p class="warn">⚠️ Patterns are probabilities, not promises. Wait for the confirmation (neckline/flag break) and always use a stop.</p>`, { w: 'chart', data: R.headShoulders(22), lines: [{ price: 100.1, color: '#f2b84b', label: 'Neckline' }] }),
       ex('chartChoice', { data: R.doubleTop(47), prompt: 'Which pattern is this?', options: ['Double top', 'Bull flag', 'Double bottom', 'Ascending triangle'], answer: 0, explain: 'Two peaks at nearly the same price, then a break below the low between them (the neckline). Buyers failed twice.', hint: 'Count the peaks and compare their heights.' }),
       ex('chartChoice', { data: R.bullFlag(48), prompt: 'And this one?', options: ['Head & shoulders', 'Bull flag', 'Double top', 'Falling knife'], answer: 1, explain: 'A sharp rally (the pole), a shallow, low-volume drift down (the flag), then a breakout continuation.' }),
       quiz(q('When is a double top confirmed?', ['When price breaks below the neckline (the low between the peaks)', 'When the second peak forms', 'When RSI is 50', 'Immediately after the first peak'], 0, 'Until the neckline breaks, it is just two highs.'), q('A bull flag pullback should ideally have…', ['Lower volume than the rally', 'Higher volume than the rally', 'No candles', 'Huge red candles'], 0, 'Quiet pullbacks show sellers are not aggressive.')),
-      scen({ intro: 'A head & shoulders is forming.', data: R.headShoulders(49), stages: [{ reveal: 33, lines: [{ price: 100.1, color: '#a36b00', label: 'Neckline' }], q: 'The right shoulder is forming. Price has NOT broken the neckline. What now?', options: [opt('Wait for a close below the neckline before acting', 3, 'Patterns are only confirmed by the break.'), opt('Short aggressively now', 1, 'Without confirmation, many patterns morph into something else.'), opt('Buy, because patterns never work', 1, 'Patterns are probabilities, not certainties either way.')] }], outro: 'The neckline broke and price followed through lower. Confirmation first, action second.' }),
+      scen({ intro: 'A head & shoulders is forming.', data: R.headShoulders(49), stages: [{ reveal: 33, lines: [{ price: 100.1, color: '#f2b84b', label: 'Neckline' }], q: 'The right shoulder is forming. Price has NOT broken the neckline. What now?', options: [opt('Wait for a close below the neckline before acting', 3, 'Patterns are only confirmed by the break.'), opt('Short aggressively now', 1, 'Without confirmation, many patterns morph into something else.'), opt('Buy, because patterns never work', 1, 'Patterns are probabilities, not certainties either way.')] }], outro: 'The neckline broke and price followed through lower. Confirmation first, action second.' }),
     ],
   });
 
@@ -7691,7 +7689,7 @@ TM.Glossary = [
           if (!(rr >= 2)) return `Reward:risk is ${rr ? rr.toFixed(2) : '—'}:1. Move the target higher so it is at least 2× the stop distance.`;
           return true;
         },
-        lines: [{ price: 102, color: '#a36b00', label: 'Support' }],
+        lines: [{ price: 102, color: '#f2b84b', label: 'Support' }],
         explain: 'Stop below the level that defines the trade, target at least twice as far. That is a professional trade plan.',
       }),
       quiz(q('Entry $50, stop $48, target $56. What is the R:R?', ['3 : 1', '2 : 1', '1 : 3', '6 : 1'], 0, 'Risk $2, reward $6 → 3:1.'), q('Where should a stop-loss for a long trade usually go?', ['Just below a logical support level', 'Exactly at the entry', 'Wherever feels comfortable', 'Above the entry'], 0, 'The stop goes where the trade idea is invalidated.'), q('With a 2:1 R:R, what win rate do you need to break even?', ['About 33%', '50%', '67%', '90%'], 0, '1 win (+2) covers 2 losses (−2).')),
@@ -7709,7 +7707,7 @@ TM.Glossary = [
       ex('numeric', { given: 'Account: <b>$10,000</b> · Risk: <b>1%</b> · Entry: <b>$50.00</b> · Stop: <b>$48.00</b>', prompt: 'How many shares should you buy?', unit: 'shares', answer: 50, tol: 0, hint: '1% of $10,000 = $100. Risk per share = $50 − $48 = $2. Divide.', explain: '$100 ÷ $2 = 50 shares (a $2,500 position). If the stop hits, you lose exactly $100 — 1% of your account.' }),
       ex('numeric', { given: 'Same $10,000 account and 1% risk. New trade: entry <b>$50.00</b>, but the logical stop is wider at <b>$45.00</b>.', prompt: 'How many shares now?', unit: 'shares', answer: 20, tol: 0, hint: '$100 risk ÷ $5 per share.', explain: 'Only 20 shares. The wider stop means a smaller position, but the dollar risk is identical: $100.' }),
       quiz(q('Your account is $5,000. You risk 2% per trade. How much can you lose on one trade?', ['$100', '$1,000', '$50', '$250'], 0, '2% × $5,000 = $100.'), q('Your stop must be wider than usual because the market is volatile. What should you do?', ['Buy fewer shares so dollar risk stays the same', 'Buy more shares', 'Remove the stop', 'Use more leverage'], 0, 'Size adjusts to the stop, never the other way around.')),
-      scen({ intro: 'This is <b>Scenario F — Risk management</b> in miniature. Account $10,000, rule: 1% risk.', data: R.support(52), stages: [{ reveal: 30, lines: [{ price: 100.8, color: '#a36b00', label: 'Support' }], q: 'Entry $102, stop $100 (below support). How many shares keeps risk at 1%?', input: { answer: 50, tol: 0.5, unit: ' shares', fb: '$100 ÷ ($102 − $100) = 50 shares. Size is a calculation, not a feeling.', hint: '$10,000 × 1% = $100. Divide by the stop distance.' } }], outro: 'Whatever the outcome, you knew your worst case before entering. That is the definition of controlled risk.' }),
+      scen({ intro: 'This is <b>Scenario F — Risk management</b> in miniature. Account $10,000, rule: 1% risk.', data: R.support(52), stages: [{ reveal: 30, lines: [{ price: 100.8, color: '#f2b84b', label: 'Support' }], q: 'Entry $102, stop $100 (below support). How many shares keeps risk at 1%?', input: { answer: 50, tol: 0.5, unit: ' shares', fb: '$100 ÷ ($102 − $100) = 50 shares. Size is a calculation, not a feeling.', hint: '$10,000 × 1% = $100. Divide by the stop distance.' } }], outro: 'Whatever the outcome, you knew your worst case before entering. That is the definition of controlled risk.' }),
     ],
   });
 
@@ -7797,10 +7795,10 @@ TM.Glossary = [
     title: 'Opening Volatility & Breakouts',
     topics: ['Opening market volatility', 'Breakout trading'],
     steps: [
-      learn('The first 30 minutes', `<ul class="bul"><li>The open has the <b>most volume and volatility</b> of the day: overnight news gets priced in fast.</li><li>The <b>opening range</b> = high and low of the first 15–30 minutes.</li><li><b>Opening Range Breakout (ORB)</b>: buy a break above the range high (or short below the low) with volume; stop back inside the range.</li><li>Many beginners avoid the first 5 minutes entirely — spreads are wide and moves are erratic.</li></ul>`, { w: 'chart', data: R.daySession(30, 'trend'), slice: [0, 90], overlays: { vwap: true }, zones: [{ p1: 49.6, p2: 50.8, color: 'rgba(31, 63, 191, 0.075)', label: 'Opening range (first 15 min)', i1: 0, i2: 14 }] }),
-      ex('level', { data: R.daySession(30, 'trend'), slice: [0, 40], prompt: 'Mark the <b>opening range HIGH</b> — the top of the first 15 minutes of trading.', levels: (d) => [{ price: Math.max(...d.slice(0, 15).map((c) => c.h)), tol: 0.18, label: 'OR High', color: '#1f3fbf' }], explain: 'That level is the line in the sand: a break above it with volume is the ORB long trigger, with a stop back inside the range.', hint: 'Look only at the first 15 candles on the left. Click at the height of the highest wick.' }),
+      learn('The first 30 minutes', `<ul class="bul"><li>The open has the <b>most volume and volatility</b> of the day: overnight news gets priced in fast.</li><li>The <b>opening range</b> = high and low of the first 15–30 minutes.</li><li><b>Opening Range Breakout (ORB)</b>: buy a break above the range high (or short below the low) with volume; stop back inside the range.</li><li>Many beginners avoid the first 5 minutes entirely — spreads are wide and moves are erratic.</li></ul>`, { w: 'chart', data: R.daySession(30, 'trend'), slice: [0, 90], overlays: { vwap: true }, zones: [{ p1: 49.6, p2: 50.8, color: 'rgba(198, 244, 50, 0.075)', label: 'Opening range (first 15 min)', i1: 0, i2: 14 }] }),
+      ex('level', { data: R.daySession(30, 'trend'), slice: [0, 40], prompt: 'Mark the <b>opening range HIGH</b> — the top of the first 15 minutes of trading.', levels: (d) => [{ price: Math.max(...d.slice(0, 15).map((c) => c.h)), tol: 0.18, label: 'OR High', color: '#c6f432' }], explain: 'That level is the line in the sand: a break above it with volume is the ORB long trigger, with a stop back inside the range.', hint: 'Look only at the first 15 candles on the left. Click at the height of the highest wick.' }),
       quiz(q('Why is the first 5 minutes risky for beginners?', ['Volatility and spreads are extreme; moves are erratic', 'The market is closed', 'Volume is zero', 'Prices cannot change'], 0, 'Let the opening range form first.'), q('In an opening range breakout long, where does the stop typically go?', ['Back inside the range (e.g. mid-range or range low)', 'Far above the entry', 'There is no stop', 'At yesterday’s high'], 0, 'If price falls back into the range, the breakout failed.')),
-      scen({ intro: 'A stock gapped up 2% on good news. The opening range is set.', data: R.daySession(57, 'trend'), overlays: { vwap: true }, fitBars: 80, stages: [{ reveal: 16, lines: [{ price: 50.8, color: '#1f3fbf', label: 'OR high' }], q: 'The range high is ~$50.80. Price is pressing against it with rising volume. Plan?', options: [opt('Buy a confirmed break above the OR high, stop back inside the range', 3, 'A defined trigger and a defined exit.'), opt('Buy now inside the range, no stop', 0, 'No trigger, no exit plan.'), opt('Short the range high because it is "too high"', 1, 'Fighting a gap-up with volume needs a strong reason.')] }], outro: 'Price broke the opening range and trended above VWAP for much of the day.' }),
+      scen({ intro: 'A stock gapped up 2% on good news. The opening range is set.', data: R.daySession(57, 'trend'), overlays: { vwap: true }, fitBars: 80, stages: [{ reveal: 16, lines: [{ price: 50.8, color: '#c6f432', label: 'OR high' }], q: 'The range high is ~$50.80. Price is pressing against it with rising volume. Plan?', options: [opt('Buy a confirmed break above the OR high, stop back inside the range', 3, 'A defined trigger and a defined exit.'), opt('Buy now inside the range, no stop', 0, 'No trigger, no exit plan.'), opt('Short the range high because it is "too high"', 1, 'Fighting a gap-up with volume needs a strong reason.')] }], outro: 'Price broke the opening range and trended above VWAP for much of the day.' }),
     ],
   });
 
@@ -7945,10 +7943,10 @@ TM.Glossary = [
     title: 'Fake Breakouts & Stop Hunts',
     topics: ['Fake breakouts', 'Stop hunts'],
     steps: [
-      learn('Traps', `<ul class="bul"><li><b>Fake breakout</b>: price breaks a level, attracts buyers, then reverses back inside. Breakout buyers are trapped and their stops fuel the drop.</li><li><b>Warning signs</b>: weak volume, long upper wick, close back inside the range, breakout in the midday lull.</li><li><b>Stop hunt</b>: a fast spike through an obvious level (where stops cluster), then a sharp reversal.</li><li>Defence: wait for a <b>close</b> beyond the level, demand volume, and place stops a bit beyond the obvious spot.</li></ul>`, { w: 'chart', data: R.fakeout(17), lines: [{ price: 50, color: '#c2362f', label: 'Resistance' }] }),
-      ex('clickCandle', { data: R.stopHunt(26), prompt: 'Click the <b>stop-hunt candle</b> — the spike below support that immediately reversed.', target: (d) => [argmax(d, (c) => -c.l)], tol: 0, lines: [{ price: 98.6, color: '#0f7b4f', label: 'Support' }], hint: 'Look for the candle with an unusually long lower wick that pokes below the green line.', explain: 'The wick swept the stops below the obvious double bottom, then buyers took over. Traders with stops right at support were shaken out just before the rally.' }),
+      learn('Traps', `<ul class="bul"><li><b>Fake breakout</b>: price breaks a level, attracts buyers, then reverses back inside. Breakout buyers are trapped and their stops fuel the drop.</li><li><b>Warning signs</b>: weak volume, long upper wick, close back inside the range, breakout in the midday lull.</li><li><b>Stop hunt</b>: a fast spike through an obvious level (where stops cluster), then a sharp reversal.</li><li>Defence: wait for a <b>close</b> beyond the level, demand volume, and place stops a bit beyond the obvious spot.</li></ul>`, { w: 'chart', data: R.fakeout(17), lines: [{ price: 50, color: '#ff5d6c', label: 'Resistance' }] }),
+      ex('clickCandle', { data: R.stopHunt(26), prompt: 'Click the <b>stop-hunt candle</b> — the spike below support that immediately reversed.', target: (d) => [argmax(d, (c) => -c.l)], tol: 0, lines: [{ price: 98.6, color: '#3ddc97', label: 'Support' }], hint: 'Look for the candle with an unusually long lower wick that pokes below the green line.', explain: 'The wick swept the stops below the obvious double bottom, then buyers took over. Traders with stops right at support were shaken out just before the rally.' }),
       quiz(q('Which is a warning sign of a fake breakout?', ['Weak volume and a close back inside the range', 'A strong close above with 3× volume', 'A retest that holds', 'Rising EMAs'], 0, 'Watch volume and the close.'), q('Where is a smarter place for a stop than "exactly at support"?', ['Slightly beyond support, outside the obvious cluster', 'Exactly at support', 'Above the entry', 'No stop'], 0, 'Give it room beyond the herd.')),
-      scen({ intro: 'This is <b>Scenario B — Fake breakout</b> in miniature.', data: R.fakeout(70), stages: [{ reveal: 41, lines: [{ price: 50, color: '#c2362f', label: 'Resistance' }], q: 'Price broke $50, but volume is ordinary and the candle has a long upper wick. Your move?', options: [opt('Wait for confirmation (a strong close + volume) — or a failure', 3, 'Patience avoids the trap.'), opt('Buy big — breakouts always work', 0, 'This is how trapped buyers are created.'), opt('Buy with a stop far below the range', 1, 'Huge risk on a low-quality signal.')] }], outro: 'It was a fake breakout. Price fell back into the range and kept falling as trapped buyers sold.' }),
+      scen({ intro: 'This is <b>Scenario B — Fake breakout</b> in miniature.', data: R.fakeout(70), stages: [{ reveal: 41, lines: [{ price: 50, color: '#ff5d6c', label: 'Resistance' }], q: 'Price broke $50, but volume is ordinary and the candle has a long upper wick. Your move?', options: [opt('Wait for confirmation (a strong close + volume) — or a failure', 3, 'Patience avoids the trap.'), opt('Buy big — breakouts always work', 0, 'This is how trapped buyers are created.'), opt('Buy with a stop far below the range', 1, 'Huge risk on a low-quality signal.')] }], outro: 'It was a fake breakout. Price fell back into the range and kept falling as trapped buyers sold.' }),
     ],
   });
 
@@ -7958,7 +7956,7 @@ TM.Glossary = [
     title: 'Market Structure & Volatility',
     topics: ['Market structure', 'Risk management during volatility'],
     steps: [
-      learn('Structure tells you the trend', `<ul class="bul"><li><b>Market structure</b> = the sequence of swing highs and lows.</li><li><b>Break of structure (BOS)</b>: in an uptrend, a close below the last higher low. That is often the first real sign of a reversal.</li><li>Sequence of a reversal: lower high (warning) → break of the last higher low (confirmation) → retest from below (entry for shorts).</li><li><b>Volatility</b>: when markets get wild, cut position size and widen stops so your dollar risk stays the same.</li></ul>`, { w: 'chart', data: R.reversal(19), lines: [{ price: 106.5, color: '#a36b00', label: 'Last higher low' }] }),
+      learn('Structure tells you the trend', `<ul class="bul"><li><b>Market structure</b> = the sequence of swing highs and lows.</li><li><b>Break of structure (BOS)</b>: in an uptrend, a close below the last higher low. That is often the first real sign of a reversal.</li><li>Sequence of a reversal: lower high (warning) → break of the last higher low (confirmation) → retest from below (entry for shorts).</li><li><b>Volatility</b>: when markets get wild, cut position size and widen stops so your dollar risk stays the same.</li></ul>`, { w: 'chart', data: R.reversal(19), lines: [{ price: 106.5, color: '#f2b84b', label: 'Last higher low' }] }),
       ex('clickCandle', {
         data: R.reversal(71),
         prompt: 'Click the candle that <b>breaks structure</b>: the first close BELOW the last higher low (the dip that formed around the middle of the chart).',
@@ -8148,7 +8146,7 @@ TM.Glossary = [
       stages: [
         {
           reveal: 40,
-          lines: [{ price: 102, color: '#c2362f', label: 'Resistance' }],
+          lines: [{ price: 102, color: '#ff5d6c', label: 'Resistance' }],
           q: 'Price is testing $102 resistance for the third time, with rising volume. What do you do?',
           options: [
             opt('Wait for a candle to CLOSE above $102 with strong volume', 3, 'Confirmation first. If it rejects again, you lose nothing by waiting.'),
@@ -8159,7 +8157,7 @@ TM.Glossary = [
         },
         {
           reveal: 41,
-          lines: [{ price: 102, color: '#c2362f', label: 'Breakout level' }],
+          lines: [{ price: 102, color: '#ff5d6c', label: 'Breakout level' }],
           q: 'A candle closed at ~$103.6 on 3× average volume. You decide to buy. Where is the most logical stop-loss?',
           options: [
             opt('Just below the breakout level, around $101.4', 3, 'If price falls back into the range, the breakout has failed. That is exactly where you are wrong.'),
@@ -8191,7 +8189,7 @@ TM.Glossary = [
       stages: [
         {
           reveal: 40,
-          lines: [{ price: 50, color: '#c2362f', label: 'Resistance' }],
+          lines: [{ price: 50, color: '#ff5d6c', label: 'Resistance' }],
           q: 'Price pokes above $50 on ordinary volume, leaving a long upper wick. Breakout traders are piling in on social media. Your move?',
           options: [
             opt('Wait — weak volume and a long wick are warning signs', 3, 'Good breakouts close strongly with volume. This one shows rejection.'),
@@ -8201,7 +8199,7 @@ TM.Glossary = [
         },
         {
           reveal: 43,
-          lines: [{ price: 50, color: '#c2362f', label: 'Resistance' }],
+          lines: [{ price: 50, color: '#ff5d6c', label: 'Resistance' }],
           q: 'Price fell back below $50 and closed inside the range. Suppose you HAD bought the breakout. What now?',
           options: [
             opt('Exit — the breakout failed and the reason for the trade is gone', 3, 'A failed breakout is a clear invalidation. Small loss, move on.'),
@@ -8320,7 +8318,7 @@ TM.Glossary = [
         },
         {
           reveal: 40,
-          lines: [{ price: 106.5, color: '#a36b00', label: 'Last higher low' }],
+          lines: [{ price: 106.5, color: '#f2b84b', label: 'Last higher low' }],
           q: 'Price is now closing below the last higher low (~$106.5). Market structure has broken. You are still long.',
           options: [
             opt('Exit or reduce — the uptrend structure is broken', 3, 'Respecting the break protects your profits.'),
@@ -8351,13 +8349,13 @@ TM.Glossary = [
       stages: [
         {
           reveal: 28,
-          lines: [{ price: 100.8, color: '#0f7b4f', label: 'Support' }],
+          lines: [{ price: 100.8, color: '#3ddc97', label: 'Support' }],
           q: 'You plan to buy at <b>$102.50</b> with a stop at <b>$100.00</b> (below support). How many shares keep your risk at exactly 1%?',
           input: { answer: 40, tol: 0.5, unit: ' shares', fb: '1% × $10,000 = $100. Risk per share = $2.50. $100 ÷ $2.50 = 40 shares ($4,100 position).', hint: 'Dollar risk ÷ (entry − stop).' },
         },
         {
           reveal: 28,
-          lines: [{ price: 100.8, color: '#0f7b4f', label: 'Support' }],
+          lines: [{ price: 100.8, color: '#3ddc97', label: 'Support' }],
           q: 'You want at least a 2:1 reward:risk. What is the minimum take-profit price?',
           input: { answer: 107.5, tol: 0.05, prefix: '$', fb: 'Risk is $2.50, so the reward must be ≥ $5.00. $102.50 + $5.00 = $107.50.', hint: 'Entry + 2 × (entry − stop).' },
         },
@@ -8384,7 +8382,7 @@ TM.Glossary = [
       stages: [
         {
           reveal: 40,
-          lines: [{ price: 98.6, color: '#0f7b4f', label: 'Obvious support' }],
+          lines: [{ price: 98.6, color: '#3ddc97', label: 'Obvious support' }],
           q: 'You want to buy near support. Where do you place the stop?',
           options: [
             opt('Below support with extra room, outside the obvious cluster (~$97)', 3, 'Stops right at the obvious level are the target of stop hunts.'),
@@ -8513,7 +8511,7 @@ TM.Glossary = [
     2: [
       c('What is the trend on this chart?', ['Uptrend — higher highs and higher lows', 'Downtrend', 'Sideways range', 'No data'], 0, 'Each pullback held above the previous one.', '2-4', { data: R.uptrend(202) }),
       c('What is this market doing?', ['Ranging between support and resistance', 'Trending strongly up', 'Trending strongly down', 'Gapping'], 0, 'Price keeps bouncing between a floor and a ceiling.', '2-3', { data: R.range(203, 96, 102) }),
-      c('The yellow line has stopped three declines. What is it?', ['Support', 'Resistance', 'A trendline break', 'VWAP'], 0, 'Repeated floors = support.', '2-3', { data: R.support(204), lines: [{ price: 100.8, color: '#a36b00', label: 'Level' }] }),
+      c('The yellow line has stopped three declines. What is it?', ['Support', 'Resistance', 'A trendline break', 'VWAP'], 0, 'Repeated floors = support.', '2-3', { data: R.support(204), lines: [{ price: 100.8, color: '#f2b84b', label: 'Level' }] }),
       c('Which timeframe best suits someone holding for 2 weeks?', ['Daily', '1-minute', '5-second', 'Tick'], 0, 'Match timeframe to holding period.', '2-2'),
     ],
     3: [
@@ -8540,8 +8538,8 @@ TM.Glossary = [
       c('The swing low is $50 and ATR is $1. A sensible long stop is around…', ['$49.20–$49.50', '$50.05', '$40', '$52'], 0, 'Just beyond structure, with a fraction of ATR as buffer.', '6-3'),
     ],
     7: [
-      c('Price broke above resistance, then closed back inside on weak volume. What is it most likely to be?', ['A fake breakout', 'A confirmed breakout', 'A bull flag', 'A stop-loss'], 0, 'Weak volume + close back inside = trap.', '7-2', { data: R.fakeout(211), lines: [{ price: 50, color: '#c2362f', label: 'Resistance' }] }),
-      c('What happened at the lowest wick on this chart?', ['A stop hunt below obvious support, then a reversal', 'A normal breakdown', 'An earnings gap', 'A bull flag'], 0, 'The wick swept the lows and reversed sharply.', '7-2', { data: R.stopHunt(212), lines: [{ price: 98.6, color: '#0f7b4f', label: 'Support' }] }),
+      c('Price broke above resistance, then closed back inside on weak volume. What is it most likely to be?', ['A fake breakout', 'A confirmed breakout', 'A bull flag', 'A stop-loss'], 0, 'Weak volume + close back inside = trap.', '7-2', { data: R.fakeout(211), lines: [{ price: 50, color: '#ff5d6c', label: 'Resistance' }] }),
+      c('What happened at the lowest wick on this chart?', ['A stop hunt below obvious support, then a reversal', 'A normal breakdown', 'An earnings gap', 'A bull flag'], 0, 'The wick swept the lows and reversed sharply.', '7-2', { data: R.stopHunt(212), lines: [{ price: 98.6, color: '#3ddc97', label: 'Support' }] }),
       c('Win rate 30%, average win $400, average loss $100. Expectancy?', ['+$50 per trade', '−$50 per trade', '+$300', '$0'], 0, '0.3×400 − 0.7×100 = 120 − 70 = +$50.', '7-4'),
       c('What does this chart show?', ['An uptrend breaking structure into a downtrend', 'A steady uptrend', 'A range', 'A bull flag'], 0, 'Lower high, then a close below the last higher low.', '7-3', { data: R.reversal(213) }),
     ],
@@ -9019,19 +9017,19 @@ TM.Glossary = [
     function drawLines() {
       const lines = [];
       const sym = ui.sym;
-      (ui.levels[sym] || []).forEach((p, k) => lines.push({ id: 'lv' + k, price: p, color: '#a36b00', label: 'Level', noFit: true, dash: [8, 4] }));
+      (ui.levels[sym] || []).forEach((p, k) => lines.push({ id: 'lv' + k, price: p, color: '#f2b84b', label: 'Level', noFit: true, dash: [8, 4] }));
       s.account.positions
         .filter((p) => p.sym === sym)
         .forEach((p) => {
-          lines.push({ id: 'e:' + p.id, price: p.entry, color: '#1f3fbf', label: (p.side === 'long' ? 'L ' : 'S ') + U.num(p.qty, qtyDec()) });
-          if (p.stop) lines.push({ id: 's:' + p.id, price: p.stop, color: '#c2362f', label: 'SL', draggable: true });
-          if (p.target) lines.push({ id: 't:' + p.id, price: p.target, color: '#0f7b4f', label: 'TP', draggable: true });
-          if (p.liq) lines.push({ id: 'l:' + p.id, price: p.liq, color: '#b45a0c', label: 'LIQ', noFit: true });
+          lines.push({ id: 'e:' + p.id, price: p.entry, color: '#c6f432', label: (p.side === 'long' ? 'L ' : 'S ') + U.num(p.qty, qtyDec()) });
+          if (p.stop) lines.push({ id: 's:' + p.id, price: p.stop, color: '#ff5d6c', label: 'SL', draggable: true });
+          if (p.target) lines.push({ id: 't:' + p.id, price: p.target, color: '#3ddc97', label: 'TP', draggable: true });
+          if (p.liq) lines.push({ id: 'l:' + p.id, price: p.liq, color: '#ff9f43', label: 'LIQ', noFit: true });
         });
-      s.account.orders.filter((o) => o.sym === sym).forEach((o) => lines.push({ id: 'o:' + o.id, price: o.limit, color: '#6d4fc2', label: 'LIMIT', dash: [3, 3] }));
-      if (+tk.stop > 0) lines.push({ id: 'tk-s', price: +tk.stop, color: 'rgba(194, 54, 47, 0.525)', label: 'SL?', draggable: true });
-      if (+tk.target > 0) lines.push({ id: 'tk-t', price: +tk.target, color: 'rgba(15, 123, 79, 0.525)', label: 'TP?', draggable: true });
-      if (tk.type === 'limit' && +tk.limit > 0) lines.push({ id: 'tk-l', price: +tk.limit, color: 'rgba(109, 79, 194, 0.64)', label: 'Entry?', draggable: true });
+      s.account.orders.filter((o) => o.sym === sym).forEach((o) => lines.push({ id: 'o:' + o.id, price: o.limit, color: '#a78bfa', label: 'LIMIT', dash: [3, 3] }));
+      if (+tk.stop > 0) lines.push({ id: 'tk-s', price: +tk.stop, color: 'rgba(255, 93, 108, 0.525)', label: 'SL?', draggable: true });
+      if (+tk.target > 0) lines.push({ id: 'tk-t', price: +tk.target, color: 'rgba(61, 220, 151, 0.525)', label: 'TP?', draggable: true });
+      if (tk.type === 'limit' && +tk.limit > 0) lines.push({ id: 'tk-l', price: +tk.limit, color: 'rgba(167, 139, 250, 0.64)', label: 'Entry?', draggable: true });
       chart.setLines(lines);
       const marks = [];
       s.trades
@@ -9041,7 +9039,7 @@ TM.Glossary = [
           const i = tfIndex(t.openedT);
           if (i >= 0) marks.push({ i, kind: t.side === 'long' ? 'buy' : 'sell', text: t.side === 'long' ? 'B' : 'S' });
           const j = tfIndex(t.closedT);
-          if (t.closedT && j >= 0) marks.push({ i: j, kind: 'dot', color: t.pnl >= 0 ? '#0f7b4f' : '#c2362f', price: t.exit });
+          if (t.closedT && j >= 0) marks.push({ i: j, kind: 'dot', color: t.pnl >= 0 ? '#3ddc97' : '#ff5d6c', price: t.exit });
         });
       s.account.positions.filter((p) => p.sym === sym && p.openedT).forEach((p) => {
         const i = tfIndex(p.openedT);
@@ -10087,19 +10085,19 @@ TM.Glossary = [
       const L = [];
       const o = minute() >= 15 ? orRange() : null;
       if (o) {
-        L.push({ price: o.h, color: 'rgba(31, 63, 191, 0.45)', label: 'OR H', dash: [2, 4], noFit: true }, { price: o.l, color: 'rgba(31, 63, 191, 0.45)', label: 'OR L', dash: [2, 4], noFit: true });
+        L.push({ price: o.h, color: 'rgba(198, 244, 50, 0.45)', label: 'OR H', dash: [2, 4], noFit: true }, { price: o.l, color: 'rgba(198, 244, 50, 0.45)', label: 'OR L', dash: [2, 4], noFit: true });
       }
       L.push({ price: data.prevClose, color: 'rgba(160,170,190,.5)', label: 'Prev close', dash: [2, 6], noFit: true });
       sess.acct.positions.forEach((p) => {
-        L.push({ id: 'e', price: p.entry, color: '#1f3fbf', label: p.side === 'long' ? 'LONG' : 'SHORT' });
-        if (p.stop) L.push({ id: 's', price: p.stop, color: '#c2362f', label: 'SL', draggable: true });
-        if (p.target) L.push({ id: 't', price: p.target, color: '#0f7b4f', label: 'TP', draggable: true });
+        L.push({ id: 'e', price: p.entry, color: '#c6f432', label: p.side === 'long' ? 'LONG' : 'SHORT' });
+        if (p.stop) L.push({ id: 's', price: p.stop, color: '#ff5d6c', label: 'SL', draggable: true });
+        if (p.target) L.push({ id: 't', price: p.target, color: '#3ddc97', label: 'TP', draggable: true });
       });
       if (!sess.acct.positions.length) {
         const st = +el.querySelector('#ds-stop').value,
           tp = +el.querySelector('#ds-tp').value;
-        if (st) L.push({ id: 'ps', price: st, color: 'rgba(194, 54, 47, 0.45)', label: 'SL?', draggable: true });
-        if (tp) L.push({ id: 'pt', price: tp, color: 'rgba(15, 123, 79, 0.45)', label: 'TP?', draggable: true });
+        if (st) L.push({ id: 'ps', price: st, color: 'rgba(255, 93, 108, 0.45)', label: 'SL?', draggable: true });
+        if (tp) L.push({ id: 'pt', price: tp, color: 'rgba(61, 220, 151, 0.45)', label: 'TP?', draggable: true });
       }
       chart.setLines(L);
       const marks = [];
@@ -10107,7 +10105,7 @@ TM.Glossary = [
         const t = s.trades.find((x) => x.id === id);
         if (!t) return;
         marks.push({ i: t.openedBar, kind: t.side === 'long' ? 'buy' : 'sell', text: t.side === 'long' ? 'B' : 'S' });
-        marks.push({ i: t.closedBar, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#0f7b4f' : '#c2362f' });
+        marks.push({ i: t.closedBar, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#3ddc97' : '#ff5d6c' });
       });
       sess.acct.positions.forEach((p) => marks.push({ i: p.openedBar, kind: p.side === 'long' ? 'buy' : 'sell', text: p.side === 'long' ? 'B' : 'S' }));
       chart.setMarkers(marks);
@@ -10336,7 +10334,7 @@ TM.Glossary = [
       ch.setMarkers(
         trades.flatMap((t) => [
           { i: t.openedBar - PRIOR + 30, kind: t.side === 'long' ? 'buy' : 'sell' },
-          { i: t.closedBar - PRIOR + 30, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#0f7b4f' : '#c2362f' },
+          { i: t.closedBar - PRIOR + 30, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#3ddc97' : '#ff5d6c' },
         ])
       );
       const oc = md.close;
@@ -10665,23 +10663,23 @@ TM.Glossary = [
       camp.acct.positions
         .filter((p) => p.sym === st.sym)
         .forEach((p) => {
-          L.push({ id: 'e:' + p.id, price: p.entry, color: '#1f3fbf', label: p.side === 'long' ? 'LONG' : 'SHORT' });
-          if (p.stop) L.push({ id: 's:' + p.id, price: p.stop, color: '#c2362f', label: 'SL', draggable: true });
-          if (p.target) L.push({ id: 't:' + p.id, price: p.target, color: '#0f7b4f', label: 'TP', draggable: true });
+          L.push({ id: 'e:' + p.id, price: p.entry, color: '#c6f432', label: p.side === 'long' ? 'LONG' : 'SHORT' });
+          if (p.stop) L.push({ id: 's:' + p.id, price: p.stop, color: '#ff5d6c', label: 'SL', draggable: true });
+          if (p.target) L.push({ id: 't:' + p.id, price: p.target, color: '#3ddc97', label: 'TP', draggable: true });
         });
       const sv = +el.querySelector('#sw-stop').value,
         tv = +el.querySelector('#sw-tp').value;
-      if (sv) L.push({ id: 'ps', price: sv, color: 'rgba(194, 54, 47, 0.45)', label: 'SL?', draggable: true });
-      if (tv) L.push({ id: 'pt', price: tv, color: 'rgba(15, 123, 79, 0.45)', label: 'TP?', draggable: true });
+      if (sv) L.push({ id: 'ps', price: sv, color: 'rgba(255, 93, 108, 0.45)', label: 'SL?', draggable: true });
+      if (tv) L.push({ id: 'pt', price: tv, color: 'rgba(61, 220, 151, 0.45)', label: 'TP?', draggable: true });
       chart.setLines(L);
       const marks = [];
       camp.tradeIds.forEach((id) => {
         const t = s.trades.find((x) => x.id === id);
-        if (t && t.sym === st.sym) marks.push({ i: t.openedBar, kind: t.side === 'long' ? 'buy' : 'sell' }, { i: t.closedBar, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#0f7b4f' : '#c2362f' });
+        if (t && t.sym === st.sym) marks.push({ i: t.openedBar, kind: t.side === 'long' ? 'buy' : 'sell' }, { i: t.closedBar, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#3ddc97' : '#ff5d6c' });
       });
       camp.acct.positions.filter((p) => p.sym === st.sym).forEach((p) => marks.push({ i: p.openedBar, kind: p.side === 'long' ? 'buy' : 'sell' }));
       // event markers
-      st.candles.slice(0, idx() + 1).forEach((c, i) => c.ev && i >= HIST - 10 && marks.push({ i, kind: 'dot', color: c.ev.kind === 'earn' ? '#6d4fc2' : '#a36b00', price: c.h, text: c.ev.kind === 'earn' ? 'E' : 'N' }));
+      st.candles.slice(0, idx() + 1).forEach((c, i) => c.ev && i >= HIST - 10 && marks.push({ i, kind: 'dot', color: c.ev.kind === 'earn' ? '#a78bfa' : '#f2b84b', price: c.h, text: c.ev.kind === 'earn' ? 'E' : 'N' }));
       if (st.earnDay > idx()) {
         /* upcoming earnings indicator shown in calendar */
       }
@@ -11161,13 +11159,13 @@ TM.Glossary = [
       });
       alloc.Cash = acct.cash;
       const totalA = Object.values(alloc).reduce((a, b) => a + b, 0) || 1;
-      const cols = ['#1f3fbf', '#0f7b4f', '#a36b00', '#6d4fc2', '#0e7f8f', '#b0307a', '#b45a0c', '#7d8796'];
+      const cols = ['#c6f432', '#3ddc97', '#f2b84b', '#a78bfa', '#38c6d9', '#ff8fd0', '#ff9f43', '#8a94a6'];
       let acc = 0;
       const conic = Object.keys(alloc)
         .map((k, i) => {
           const a = (acc / totalA) * 360;
           acc += alloc[k];
-          return `${k === 'Cash' ? '#b9c1cd' : cols[i % cols.length]} ${a}deg ${(acc / totalA) * 360}deg`;
+          return `${k === 'Cash' ? '#3a4452' : cols[i % cols.length]} ${a}deg ${(acc / totalA) * 360}deg`;
         })
         .join(',');
       const byMode = ['practice', 'crypto', 'day', 'swing'].map((m) => {
@@ -11211,7 +11209,7 @@ TM.Glossary = [
           <section class="card"><h3>Account equity over time</h3><canvas class="chart-lg" id="pf-eq"></canvas><p class="tiny muted">Practice + Crypto account, sampled while you trade.</p></section>
           <section class="card"><h3>Cumulative P&L by trade <span class="muted small">(${mode === 'all' ? 'all modes' : mode})</span></h3><canvas class="chart-lg" id="pf-cum"></canvas><p class="tiny muted">Smooth and rising beats spiky. Big drops mean risk was too large.</p></section>
           <section class="card"><h3>P&L per trade (last 60)</h3><canvas class="chart-md" id="pf-bars"></canvas></section>
-          <section class="card"><h3>Allocation</h3><div class="alloc"><div class="al-pie lg" style="background:conic-gradient(${conic})"></div><ul>${Object.keys(alloc).map((k, i) => `<li><span class="al-sw" style="background:${k === 'Cash' ? '#b9c1cd' : cols[i % cols.length]}"></span>${k}<b class="mono">${((alloc[k] / totalA) * 100).toFixed(1)}%</b></li>`).join('')}</ul></div>
+          <section class="card"><h3>Allocation</h3><div class="alloc"><div class="al-pie lg" style="background:conic-gradient(${conic})"></div><ul>${Object.keys(alloc).map((k, i) => `<li><span class="al-sw" style="background:${k === 'Cash' ? '#3a4452' : cols[i % cols.length]}"></span>${k}<b class="mono">${((alloc[k] / totalA) * 100).toFixed(1)}%</b></li>`).join('')}</ul></div>
             <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mode</th><th>Trades</th><th>Win%</th><th>Net</th><th>PF</th></tr></thead><tbody>${byMode.map(({ m, x }) => `<tr><td>${{ practice: 'Practice', crypto: 'Crypto', day: 'Day sim', swing: 'Swing sim' }[m]}</td><td class="mono">${x.n}</td><td class="mono">${x.n ? x.winRate.toFixed(0) + '%' : '—'}</td><td class="mono ${U.cls(x.total)}">${U.smoney(x.total, 0)}</td><td class="mono">${x.n ? (isFinite(x.profitFactor) ? x.profitFactor.toFixed(2) : '∞') : '—'}</td></tr>`).join('')}</tbody></table></div></section>
         </div>
         <section class="card"><h3>Open positions</h3>${acct.positions.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Asset</th><th>Mode</th><th>Side</th><th>Size</th><th>Entry</th><th>Last</th><th>P&L</th><th>Stop</th><th>Target</th></tr></thead><tbody>${acct.positions.map((p) => {
@@ -11344,10 +11342,10 @@ TM.Glossary = [
 
   /* -------- drills -------- */
   const LEVEL_RECIPES = [
-    () => ({ d: R.range(U.seed() % 999, 96, 102), levels: [{ price: 96, tol: 0.85, label: 'Support', color: '#0f7b4f' }, { price: 102, tol: 0.85, label: 'Resistance', color: '#c2362f' }], prompt: 'Mark the <b>support</b> OR the <b>resistance</b> of this range.', need: 1 }),
-    () => ({ d: R.support(U.seed() % 999), levels: [{ price: 100.8, tol: 0.9, label: 'Support', color: '#0f7b4f' }], prompt: 'Mark the <b>support</b> level that stopped three declines.', need: 1 }),
-    () => ({ d: R.resistance(U.seed() % 999), levels: [{ price: 99.4, tol: 0.9, label: 'Resistance', color: '#c2362f' }], prompt: 'Mark the <b>resistance</b> level that stopped three rallies.', need: 1 }),
-    () => ({ d: R.range(U.seed() % 999, 47, 50), levels: [{ price: 47, tol: 0.45, label: 'Support', color: '#0f7b4f' }, { price: 50, tol: 0.45, label: 'Resistance', color: '#c2362f' }], prompt: 'Mark the <b>support</b> OR the <b>resistance</b> of this range.', need: 1 }),
+    () => ({ d: R.range(U.seed() % 999, 96, 102), levels: [{ price: 96, tol: 0.85, label: 'Support', color: '#3ddc97' }, { price: 102, tol: 0.85, label: 'Resistance', color: '#ff5d6c' }], prompt: 'Mark the <b>support</b> OR the <b>resistance</b> of this range.', need: 1 }),
+    () => ({ d: R.support(U.seed() % 999), levels: [{ price: 100.8, tol: 0.9, label: 'Support', color: '#3ddc97' }], prompt: 'Mark the <b>support</b> level that stopped three declines.', need: 1 }),
+    () => ({ d: R.resistance(U.seed() % 999), levels: [{ price: 99.4, tol: 0.9, label: 'Resistance', color: '#ff5d6c' }], prompt: 'Mark the <b>resistance</b> level that stopped three rallies.', need: 1 }),
+    () => ({ d: R.range(U.seed() % 999, 47, 50), levels: [{ price: 47, tol: 0.45, label: 'Support', color: '#3ddc97' }, { price: 50, tol: 0.45, label: 'Resistance', color: '#ff5d6c' }], prompt: 'Mark the <b>support</b> OR the <b>resistance</b> of this range.', need: 1 }),
   ];
   function drill(kind, after) {
     const body = U.el('<div class="drill"></div>');
@@ -11379,7 +11377,7 @@ TM.Glossary = [
         body.insertAdjacentHTML('afterbegin', `<p class="muted small">Fakeouts identified: <b>${S().counters.fakeoutsFound}</b> / 3 · Look at volume, the wick and the close.</p>`);
         const inner = U.el('<div></div>');
         body.appendChild(inner);
-        const C = TM.W.chartIn(inner, { candles: TM.Recipes.build(d).slice(0, cut + 1), lines: [{ price: res, color: '#c2362f', label: 'Resistance' }], rightPad: 8 });
+        const C = TM.W.chartIn(inner, { candles: TM.Recipes.build(d).slice(0, cut + 1), lines: [{ price: res, color: '#ff5d6c', label: 'Resistance' }], rightPad: 8 });
         w = { destroy: () => C.ch.destroy() };
         TM.W.choice(body, { prompt: 'Price just pushed above resistance. Real breakout or fakeout?', options: ['Real breakout — likely to continue', 'Fakeout — likely to fail'], answer: fake ? 1 : 0, explain: fake ? 'Weak volume, a long upper wick and no strong close: classic fakeout. Watch what happened next.' : 'A strong close above the level on a big volume spike: a genuine breakout. Watch what happened next.' }, (r) => {
           if (r.ok && fake) {
@@ -11753,7 +11751,7 @@ TM.Glossary = [
   function buildShell() {
     const side = document.getElementById('side');
     side.innerHTML = `
-      <a class="logo" href="#home"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#c2362f"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#c2362f" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#0f7b4f"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#0f7b4f" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#0f7b4f"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#0f7b4f" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
+      <a class="logo" href="#home"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#ff5d6c"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#ff5d6c" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#3ddc97"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#3ddc97" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#3ddc97"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#3ddc97" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
       <nav class="nav">${['', 'Learn', 'Trade', 'Track']
         .map((g) => (g ? `<div class="nav-g">${TM.t(g)}</div>` : '') + NAV.filter((n) => n.g === g).map((n) => `<a href="#${n.id}" data-id="${n.id}"><span class="nic">${ICON[n.id] || ''}</span><span class="nl">${TM.t(n.label)}</span>${TM.Pro.canView(n.id) ? '' : '<span class="pro-tag nav-pro">PRO</span>'}<span class="nbadge" hidden>0</span></a>`).join(''))
         .join('')}</nav>

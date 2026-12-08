@@ -17,7 +17,7 @@
       const root = U.el(`<div class="auth" id="auth">
         <canvas class="auth-bg" aria-hidden="true"></canvas>
         <section class="auth-brand">
-          <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#c2362f"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#c2362f" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#0f7b4f"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#0f7b4f" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#0f7b4f"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#0f7b4f" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
+          <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#ff5d6c"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#ff5d6c" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#3ddc97"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#3ddc97" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#3ddc97"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#3ddc97" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
           <h1>${TM.t('Learn to trade <em>before</em> you risk real money.')}</h1>
           <ul class="auth-points">
             <li><div><b>${TM.t('Start from zero')}</b><small>${TM.t('We explain what a chart even is before anything else.')}</small></div></li>
@@ -214,7 +214,7 @@
         const Y = (v) => h * 0.1 + (1 - (v - mn) / (mx - mn)) * h * 0.8;
         vis.forEach((b, k) => {
           const x = k * bw - off;
-          c.strokeStyle = c.fillStyle = b.c >= b.o ? '#0f7b4f' : '#c2362f';
+          c.strokeStyle = c.fillStyle = b.c >= b.o ? '#3ddc97' : '#ff5d6c';
           c.beginPath();
           c.moveTo(x + 5, Y(b.h));
           c.lineTo(x + 5, Y(b.l));

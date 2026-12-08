@@ -131,7 +131,7 @@
       const info = U.el('<div class="w-info muted">Tap anywhere on the line to read the price at that moment.</div>');
       C.ch.o.onCandleClick = (i, k) => {
         info.innerHTML = `At <b>${U.dow(k.t)} ${U.hm(k.t)}</b> the price was <b class="mono">$${U.price(k.c)}</b>. ${i > 0 ? (k.c >= C.d[i - 1].c ? '<span class="up">It had just gone up.</span>' : '<span class="down">It had just gone down.</span>') : ''}`;
-        C.ch.setMarkers([{ i, kind: 'dot', price: k.c, color: '#a36b00', ring: true }]);
+        C.ch.setMarkers([{ i, kind: 'dot', price: k.c, color: '#f2b84b', ring: true }]);
       };
       setTimeout(() => host.appendChild(info));
     }
@@ -153,7 +153,7 @@
         const avgV = C.d.slice(Math.max(0, i - 20), i).reduce((s, x) => s + x.v, 0) / Math.max(1, Math.min(20, i));
         const vr = avgV ? k.v / avgV : 1;
         info.innerHTML = `<b class="${up ? 'up' : 'down'}">${up ? 'Green' : 'Red'} candle</b> · O ${U.price(k.o)} · H ${U.price(k.h)} · L ${U.price(k.l)} · C ${U.price(k.c)} · Vol ${vr.toFixed(1)}× avg<br>${story}${vr > 1.8 ? ' <b>Volume was unusually high</b> — this move had conviction.' : ''}`;
-        C.ch.setHighlights([{ i, color: 'rgba(31, 63, 191, 0.135)' }]);
+        C.ch.setHighlights([{ i, color: 'rgba(198, 244, 50, 0.135)' }]);
         cfg.onInspect && cfg.onInspect(i);
       };
     }
@@ -277,7 +277,7 @@
       $('mt-re').textContent = U.smoney(realised);
       $('mt-re').className = 'mono ' + U.cls(realised);
       $('mt-eq').textContent = U.money(cash + val);
-      U.lineChart($('mt-cv'), hist, { baseline: pos ? pos.e : undefined, color: pos ? undefined : '#2a4fd6' });
+      U.lineChart($('mt-cv'), hist, { baseline: pos ? pos.e : undefined, color: pos ? undefined : '#d4f75e' });
     };
     const iv = setInterval(() => {
       p = Math.max(30, p * (1 + 0.0007 + U.gauss(r) * 0.006));
@@ -590,7 +590,7 @@
       ['Open', 'High', 'Low', 'Close'].forEach((n) => ($('cb-' + n + 'v').textContent = k[n[0].toLowerCase()].toFixed(1)));
       const Y = (p) => 240 - ((p - 88) / 24) * 220;
       const up = k.c >= k.o;
-      const col = up ? '#0f7b4f' : '#c2362f';
+      const col = up ? '#3ddc97' : '#ff5d6c';
       const top = Y(Math.max(k.o, k.c)),
         bot = Y(Math.min(k.o, k.c));
       host.querySelector('.cb-svg').innerHTML = `
@@ -602,7 +602,7 @@
           ['Open', k.o],
           ['Close', k.c],
         ]
-          .map(([n, p]) => `<text x="125" y="${Y(p) + 4}" fill="#aab4c3" font-size="12" font-family="JetBrains Mono, monospace">${n} ${p.toFixed(1)}</text><line x1="108" x2="120" y1="${Y(p)}" y2="${Y(p)}" stroke="#b9c1cd"/>`)
+          .map(([n, p]) => `<text x="125" y="${Y(p) + 4}" fill="#6b7684" font-size="12" font-family="JetBrains Mono, monospace">${n} ${p.toFixed(1)}</text><line x1="108" x2="120" y1="${Y(p)}" y2="${Y(p)}" stroke="#3a4452"/>`)
           .join('')}`;
     };
     U.$$('input', host).forEach((i) => (i.oninput = draw));
@@ -631,20 +631,20 @@
       const hit = targets.some((t) => Math.abs(t - i) <= tol);
       if (hit) {
         solved = true;
-        C.ch.setMarkers([{ i, kind: 'dot', ring: true, color: '#0f7b4f' }]);
-        C.ch.setHighlights([{ i, color: 'rgba(15, 123, 79, 0.135)' }]);
+        C.ch.setMarkers([{ i, kind: 'dot', ring: true, color: '#3ddc97' }]);
+        C.ch.setHighlights([{ i, color: 'rgba(61, 220, 151, 0.135)' }]);
         f.set('ok', '✓ ' + cfg.explain);
         U.sound('click');
         done({ ok: true, firstTry: tries === 0 });
       } else {
         tries++;
-        C.ch.setMarkers([{ i, kind: 'dot', color: '#c2362f' }]);
+        C.ch.setMarkers([{ i, kind: 'dot', color: '#ff5d6c' }]);
         U.sound('error');
         const why = cfg.wrong ? cfg.wrong(i, C.d, targets) : '';
         if (tries >= 3) {
           solved = true;
-          C.ch.setHighlights(targets.map((t) => ({ i: t, color: 'rgba(245, 197, 24, 0.275)' })));
-          C.ch.setMarkers(targets.map((t) => ({ i: t, kind: 'dot', ring: true, color: '#a36b00' })));
+          C.ch.setHighlights(targets.map((t) => ({ i: t, color: 'rgba(242, 184, 75, 0.275)' })));
+          C.ch.setMarkers(targets.map((t) => ({ i: t, kind: 'dot', ring: true, color: '#f2b84b' })));
           f.set('info', `Here it is (highlighted). ${cfg.explain}`);
           done({ ok: true, revealed: true });
         } else f.set('bad', `Not that one. ${why || ''} ${tries === 2 && cfg.hint ? '<br>💡 ' + cfg.hint : ''}`);
@@ -672,7 +672,7 @@
       if (hitIdx >= 0 && !found.has(hitIdx)) {
         found.add(hitIdx);
         const L = levels[hitIdx];
-        drawn.push({ price: L.price, color: L.color || '#a36b00', label: L.label || 'Level', width: 2 });
+        drawn.push({ price: L.price, color: L.color || '#f2b84b', label: L.label || 'Level', width: 2 });
         C.ch.setLines(drawn.slice());
         U.sound('click');
         if (found.size >= need) {
@@ -683,12 +683,12 @@
         } else f.set('ok', `✓ Found one (${found.size}/${need}). Find the other level.`);
       } else {
         tries++;
-        C.ch.setLines(drawn.concat([{ price: p, color: '#c2362f', label: '✕', dash: [3, 3] }]));
+        C.ch.setLines(drawn.concat([{ price: p, color: '#ff5d6c', label: '✕', dash: [3, 3] }]));
         U.sound('error');
         if (tries >= 4) {
           solved = true;
           C.ch.mode = 'normal';
-          C.ch.setLines(levels.map((L) => ({ price: L.price, color: '#a36b00', label: L.label || 'Level', width: 2 })));
+          C.ch.setLines(levels.map((L) => ({ price: L.price, color: '#f2b84b', label: L.label || 'Level', width: 2 })));
           f.set('info', 'Here are the levels. ' + cfg.explain);
           done({ ok: true, revealed: true });
         } else {
@@ -757,9 +757,9 @@
     const $ = (id) => host.querySelector('#' + id);
     const sync = () => {
       C.ch.setLines([
-        { id: 'e', price: entry, color: '#1f3fbf', label: 'Entry' },
-        { id: 's', price: stop, color: '#c2362f', label: 'Stop', draggable: true },
-        { id: 't', price: target, color: '#0f7b4f', label: 'Target', draggable: true },
+        { id: 'e', price: entry, color: '#c6f432', label: 'Entry' },
+        { id: 's', price: stop, color: '#ff5d6c', label: 'Stop', draggable: true },
+        { id: 't', price: target, color: '#3ddc97', label: 'Target', draggable: true },
       ]);
       const rr = TM.Trading.rr(side, entry, stop, target);
       $('st-rr').textContent = rr == null ? '—' : rr.toFixed(2) + ' : 1';
@@ -802,7 +802,7 @@
     const wrap = U.el('<div class="al"><div class="al-sliders"></div><div class="al-side"><div class="al-pie"></div><div class="al-stress small"></div><button class="btn btn-primary" id="al-go">Check portfolio</button></div></div>');
     host.appendChild(wrap);
     const f = fb(host);
-    const cols = ['#1f3fbf', '#0f7b4f', '#a36b00', '#6d4fc2', '#0e7f8f', '#b0307a'];
+    const cols = ['#c6f432', '#3ddc97', '#f2b84b', '#a78bfa', '#38c6d9', '#ff8fd0'];
     const vals = cfg.assets.map((a) => a.init || 0);
     const sl = wrap.querySelector('.al-sliders');
     cfg.assets.forEach((a, i) => {

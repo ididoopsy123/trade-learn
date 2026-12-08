@@ -392,19 +392,19 @@
       const L = [];
       const o = minute() >= 15 ? orRange() : null;
       if (o) {
-        L.push({ price: o.h, color: 'rgba(31, 63, 191, 0.45)', label: 'OR H', dash: [2, 4], noFit: true }, { price: o.l, color: 'rgba(31, 63, 191, 0.45)', label: 'OR L', dash: [2, 4], noFit: true });
+        L.push({ price: o.h, color: 'rgba(198, 244, 50, 0.45)', label: 'OR H', dash: [2, 4], noFit: true }, { price: o.l, color: 'rgba(198, 244, 50, 0.45)', label: 'OR L', dash: [2, 4], noFit: true });
       }
       L.push({ price: data.prevClose, color: 'rgba(160,170,190,.5)', label: 'Prev close', dash: [2, 6], noFit: true });
       sess.acct.positions.forEach((p) => {
-        L.push({ id: 'e', price: p.entry, color: '#1f3fbf', label: p.side === 'long' ? 'LONG' : 'SHORT' });
-        if (p.stop) L.push({ id: 's', price: p.stop, color: '#c2362f', label: 'SL', draggable: true });
-        if (p.target) L.push({ id: 't', price: p.target, color: '#0f7b4f', label: 'TP', draggable: true });
+        L.push({ id: 'e', price: p.entry, color: '#c6f432', label: p.side === 'long' ? 'LONG' : 'SHORT' });
+        if (p.stop) L.push({ id: 's', price: p.stop, color: '#ff5d6c', label: 'SL', draggable: true });
+        if (p.target) L.push({ id: 't', price: p.target, color: '#3ddc97', label: 'TP', draggable: true });
       });
       if (!sess.acct.positions.length) {
         const st = +el.querySelector('#ds-stop').value,
           tp = +el.querySelector('#ds-tp').value;
-        if (st) L.push({ id: 'ps', price: st, color: 'rgba(194, 54, 47, 0.45)', label: 'SL?', draggable: true });
-        if (tp) L.push({ id: 'pt', price: tp, color: 'rgba(15, 123, 79, 0.45)', label: 'TP?', draggable: true });
+        if (st) L.push({ id: 'ps', price: st, color: 'rgba(255, 93, 108, 0.45)', label: 'SL?', draggable: true });
+        if (tp) L.push({ id: 'pt', price: tp, color: 'rgba(61, 220, 151, 0.45)', label: 'TP?', draggable: true });
       }
       chart.setLines(L);
       const marks = [];
@@ -412,7 +412,7 @@
         const t = s.trades.find((x) => x.id === id);
         if (!t) return;
         marks.push({ i: t.openedBar, kind: t.side === 'long' ? 'buy' : 'sell', text: t.side === 'long' ? 'B' : 'S' });
-        marks.push({ i: t.closedBar, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#0f7b4f' : '#c2362f' });
+        marks.push({ i: t.closedBar, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#3ddc97' : '#ff5d6c' });
       });
       sess.acct.positions.forEach((p) => marks.push({ i: p.openedBar, kind: p.side === 'long' ? 'buy' : 'sell', text: p.side === 'long' ? 'B' : 'S' }));
       chart.setMarkers(marks);
@@ -641,7 +641,7 @@
       ch.setMarkers(
         trades.flatMap((t) => [
           { i: t.openedBar - PRIOR + 30, kind: t.side === 'long' ? 'buy' : 'sell' },
-          { i: t.closedBar - PRIOR + 30, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#0f7b4f' : '#c2362f' },
+          { i: t.closedBar - PRIOR + 30, kind: 'dot', price: t.exit, color: t.pnl >= 0 ? '#3ddc97' : '#ff5d6c' },
         ])
       );
       const oc = md.close;

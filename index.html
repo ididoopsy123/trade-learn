@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trade Mastery — Learn to trade before you risk real money</title>
 <meta name="description" content="An interactive trading academy and market simulator. 39 hands-on lessons, starting from absolute zero, paper trading, day & swing trading simulators and crypto — all with simulated money.">
-<meta name="theme-color" content="#f4f6fa">
+<meta name="theme-color" content="#07090c">
 <meta property="og:title" content="Trade Mastery — Learn to trade before you risk real money">
 <meta property="og:description" content="Interactive lessons, realistic simulated markets and a coach that grades your discipline, not your luck.">
 <meta property="og:image" content="https://trademastery.ca/assets/shots/terminal.jpg">
@@ -18,151 +18,251 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-  body { overflow-x: hidden; }
+  body { overflow-x: clip; }
   .lp { max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-  .lp-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(244, 246, 250, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+
+  /* nav: transparent over the chart, solid once you scroll */
+  .lp-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; border-bottom: 1px solid transparent; transition: background 0.3s, border-color 0.3s; }
+  .lp-nav.solid { background: rgba(7, 9, 12, 0.9); backdrop-filter: blur(12px); border-bottom-color: var(--line); }
   .lp-nav .lp { display: flex; align-items: center; gap: 18px; height: 62px; }
   .lp-nav .logo { padding: 0; }
-  .lp-links { display: flex; gap: 18px; margin-left: auto; align-items: center; }
+  .lp-links { display: flex; gap: 20px; margin-left: auto; align-items: center; }
+  .lp-links a { white-space: nowrap; }
   .lp-links a:not(.btn) { color: var(--muted); font-weight: 500; font-size: 0.92rem; }
   .lp-links a:not(.btn):hover { color: var(--text); text-decoration: none; }
-  .hero-lp { position: relative; padding: 72px 0 56px; }
-  .hero-lp .lp { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .hero-lp h1 { font-size: clamp(2.15rem, 4.6vw, 3.6rem); line-height: 1.05; margin-bottom: 18px; letter-spacing: -0.025em; max-width: 13em; }
-  .ex { margin: 0; padding: 22px; }
-  .ex-cap { font-size: 0.85rem; color: var(--muted); margin: -4px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-  .ex-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-  .ex-steps > li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; }
-  .ex-steps p { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
-  .ex-n { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--text); display: grid; place-items: center; font: 600 0.85rem var(--f-mono); }
-  .ex-chart { display: block; width: 100%; height: auto; margin-top: 10px; background: var(--paper-grid); border: 1px solid var(--line); border-radius: 6px; }
-  .ex-lab { font: 600 10px var(--f-mono); }
-  .ex-marks { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; font-size: 0.95rem; }
-  .ex-marks li::before { content: ''; display: inline-block; width: 12px; height: 7px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg) translateY(-3px); margin-right: 10px; }
-  .ex-grade { display: flex; gap: 12px; align-items: center; margin-top: 10px !important; }
-  .hero-lp p.lead { font-size: 1.12rem; color: var(--muted); max-width: 34em; }
-  .cta-note { margin: 10px 0 0; color: #3d4756; font-size: 0.9rem; }
-  .lp-links a { white-space: nowrap; }
-  section.lp-sec { padding: 64px 0; border-top: 1px solid var(--line); }
-  .lp-sec h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); max-width: 22em; }
-  .lp-sec .sub { color: var(--muted); max-width: 46em; font-size: 1.02rem; margin-bottom: 28px; }
-  .path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .lp-login { font-weight: 600 !important; color: var(--text) !important; }
-  .path div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-  .path b { display: block; font-family: var(--f-display); margin: 6px 0 4px; }
-  .path span { color: var(--muted); font-size: 0.88rem; }
-  .path .star { background: linear-gradient(var(--panel), var(--panel)) padding-box; border-color: var(--text); }
-  .feat { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; align-items: center; margin-bottom: 56px; }
-  .feat:nth-child(even) { grid-template-columns: 1.25fr 1fr; }
+
+  /* hero: the market is the picture */
+  .hero-lp { position: relative; margin-top: -63px; padding-top: 63px; }
+  .hero-chart { position: relative; height: clamp(220px, 40vh, 420px); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .hero-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+  .hero-chart::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  .hero-tick { position: absolute; left: max(20px, env(safe-area-inset-left, 0px)); top: 16px; z-index: 1; display: flex; gap: 16px; font: 500 0.8rem var(--f-mono); color: var(--muted); }
+  .hero-tick b { color: var(--text); font-weight: 500; }
+  .hero-copy { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: end; padding-top: 8px; padding-bottom: 64px; position: relative; }
+  .hero-lp h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -0.04em; margin: 0; max-width: 11ch; font-weight: 600; }
+  .hero-lp .lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 22px; max-width: 34em; }
+  .cta-note { margin: 12px 0 0; color: var(--dim); font-size: 0.88rem; }
+  .c line { stroke-width: 1; }
+  .c.u line { stroke: var(--green); } .c.u rect { fill: var(--green); }
+  .c.d line { stroke: var(--red); } .c.d rect { fill: var(--red); }
+  .ax { font: 500 10.5px var(--f-mono); fill: var(--dim); }
+  .grid-l { stroke: rgba(255, 255, 255, 0.05); }
+  html.js .hero-chart .c { opacity: 0; transition: opacity 0.35s var(--ease); transition-delay: calc(var(--k) * 14ms); }
+  html.js .hero-chart.on .c { opacity: 1; }
+
+  /* the scroll story: one chart, three beats */
+  .story { padding: 40px 0 24px; }
+  .story-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 56px; }
+  .story-fig { position: sticky; top: 86px; align-self: start; margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .sf-head { display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .sf-head button { font: 600 0.82rem var(--f-body); color: var(--dim); background: none; border: 0; padding: 6px 10px; border-radius: 8px; cursor: pointer; transition: color 0.25s, background 0.25s; }
+  .sf-head button[aria-current='step'] { color: var(--on-fill); background: var(--accent); }
+  .sf-head .bal { margin-left: auto; font: 500 0.82rem var(--f-mono); color: var(--muted); }
+  .sf-chart { position: relative; aspect-ratio: 600 / 300; background: var(--bg2); }
+  .sf-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .story-fig .c { opacity: 0; transition: opacity 0.3s var(--ease); transition-delay: calc(var(--k, 0) * 22ms); }
+  .story-fig .c.on { opacity: 1; }
+  .lay { opacity: 0; transition: opacity 0.45s var(--ease) 0.15s; }
+  [data-step='1'] .lay-1, [data-step='2'] .lay-2, [data-step='3'] .lay-2, [data-step='3'] .lay-3 { opacity: 1; }
+  .lay text { font: 600 11px var(--f-mono); paint-order: stroke; stroke: var(--bg2); stroke-width: 4px; }
+  .sf-read { display: grid; border-top: 1px solid var(--line); }
+  .sf-read > div { grid-area: 1 / 1; padding: 14px 16px; opacity: 0; transform: translateY(8px); transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); pointer-events: none; }
+  [data-step='1'] .rd-1, [data-step='2'] .rd-2, [data-step='3'] .rd-3 { opacity: 1; transform: none; pointer-events: auto; }
+  .rd-row { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.9rem; color: var(--muted); }
+  .rd-row b { font: 500 0.95rem var(--f-mono); color: var(--text); margin-left: 6px; white-space: nowrap; }
+  .rd-row b.up { color: var(--green); } .rd-row b.down { color: var(--red); }
+  .rd-3 { display: flex; gap: 16px; align-items: center; }
+  .rd-3 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 0.88rem; flex: 1; }
+  .rd-3 li::before { content: ''; display: inline-block; width: 10px; height: 6px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg) translateY(-3px); margin-right: 9px; }
+  .rd-3 .res { text-align: right; font-size: 0.8rem; color: var(--muted); }
+  .rd-3 .res b { display: block; font: 500 1rem var(--f-mono); color: var(--green); }
+  .grade-ring.lime { border-color: var(--accent); color: var(--accent); }
+  .beats { display: grid; }
+  .beat { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; padding: 24px 0; opacity: 0.5; transition: opacity 0.4s var(--ease); }
+  .beat:first-child { min-height: 52vh; justify-content: flex-start; padding-top: 40px; }
+  .beat.cur { opacity: 1; }
+  .beat .n { font: 500 0.8rem var(--f-mono); color: var(--accent); margin-bottom: 10px; }
+  .beat h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 12px; }
+  .beat p { color: var(--muted); font-size: 1.02rem; max-width: 30em; }
+  .beat p b { color: var(--text); }
+  .beat p b.up { color: var(--green); }
+
+  /* sections */
+  section.lp-sec { padding: 88px 0; }
+  .lp-sec h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.05; max-width: 18em; }
+  .lp-sec .sub { color: var(--muted); max-width: 44em; font-size: 1.04rem; margin-bottom: 32px; }
+
+  /* curriculum: a ladder, free rungs first */
+  .lvls { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .lvls li { display: grid; grid-template-columns: 64px minmax(0, 15em) minmax(0, 1fr) auto; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .lvls .lv-n { font: 500 0.85rem var(--f-mono); color: var(--dim); }
+  .lvls b { font-size: 1.05rem; font-weight: 600; }
+  .lvls .lv-d { color: var(--muted); font-size: 0.93rem; }
+  .lvls .lv-t { font: 600 0.72rem var(--f-mono); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line2); color: var(--muted); }
+  .lvls .lv-t.free { color: var(--on-fill); background: var(--accent); border-color: var(--accent); }
+  .lvls .key-n { margin-left: 10px; font: 500 0.72rem var(--f-mono); color: var(--gold); white-space: nowrap; }
+
+  .feat { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; padding: 40px 0; }
+  .feat + .feat { border-top: 1px solid var(--line); }
+  .feat:nth-child(even) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
   .feat:nth-child(even) .feat-t { order: 2; }
-  .feat img { height: auto; }
-  .feat img { width: 100%; border-radius: var(--r); border: 1px solid var(--line2); }
-  .feat h3 { font-size: 1.45rem; }
-  .feat ul { padding-left: 18px; color: #3d4756; }
-  .feat li { margin: 6px 0; }
-  .disc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .disc div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
-  .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 860px; }
-  .plan-c { background: var(--panel); border: 1px solid var(--line2); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
-  .plan-c.pro { border: 1.5px solid var(--accent); box-shadow: var(--shadow); }
-  .plan-c .amt { font: 600 2.6rem var(--f-mono); letter-spacing: -0.03em; }
+  .feat h3 { font-size: 1.55rem; letter-spacing: -0.025em; }
+  .feat ul { padding-left: 18px; color: #b8c1cf; margin: 0; }
+  .feat li { margin: 7px 0; }
+  .feat img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line2); }
+
+  .disc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .disc div { padding: 22px 22px 6px 0; }
+  .disc div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+  .disc b { display: block; font-size: 1.02rem; margin-bottom: 6px; }
+
+  .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 880px; }
+  .plan-c { background: var(--panel); border: 1px solid var(--line2); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .plan-c.pro { border-color: var(--accent); }
+  .plan-c .amt { font: 500 2.6rem var(--f-mono); letter-spacing: -0.04em; }
   .plan-c ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .plan-c li::before { content: '✓ '; color: var(--green); font-weight: 700; }
   .plan-c li.no::before { content: '— '; color: var(--dim); }
   .plan-c li.no { color: var(--dim); }
   .plan-c .btn { margin-top: auto; }
-  .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; max-width: 860px; }
-  .faq summary { cursor: pointer; font-weight: 600; }
-  .faq p { margin: 10px 0 0; color: #3d4756; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 16px 0; max-width: 880px; }
+  .faq details:first-of-type { border-top: 1px solid var(--line); }
+  .faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font: 500 1.1rem var(--f-mono); color: var(--dim); transition: transform 0.25s var(--ease); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq p { margin: 10px 0 0; color: #b8c1cf; }
+  .risk-note { margin-top: 28px; border: 1px solid rgba(242, 184, 75, 0.3); border-radius: 12px; padding: 14px 18px; font-size: 0.9rem; max-width: 880px; color: #b8c1cf; }
+  .close-cta { padding: 96px 0; border-top: 1px solid var(--line); }
+  .close-cta h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); letter-spacing: -0.04em; line-height: 1; margin-bottom: 22px; max-width: 14ch; }
   .lp-foot { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 0.85rem; }
   .lp-foot .lp { display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; }
   .lp-foot a { color: var(--muted); margin-right: 14px; }
-  .risk-note { background: var(--gold-d); border: 1px solid rgba(245, 197, 24, 0.33); border-radius: 12px; padding: 14px 18px; font-size: 0.9rem; max-width: 860px; }
+
+  /* scroll reveal: content is visible without JS; with JS it rises in once */
+  html.js [data-r] { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); transition-delay: calc(var(--d, 0) * 70ms); }
+  html.js [data-r].in { opacity: 1; transform: none; }
+  html.js .feat img[data-r] { transform: translateY(24px) scale(0.98); }
+  html.js .feat img[data-r].in { transform: none; }
+
   @media (max-width: 900px) {
-    .hero-lp .lp, .feat, .feat:nth-child(even) { grid-template-columns: 1fr; }
+    .hero-copy, .feat, .feat:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .feat:nth-child(even) .feat-t { order: 0; }
-    .path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .disc { grid-template-columns: 1fr 1fr; }
     .lp-links a:not(.btn):not(.lp-login) { display: none; }
+    .disc { grid-template-columns: 1fr 1fr; }
+    .disc div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .lvls li { grid-template-columns: 52px minmax(0, 1fr) auto; row-gap: 4px; }
+    .lvls .lv-d { grid-column: 2 / 4; grid-row: 2; }
+    /* phone story: chart pinned on top, beats scroll underneath */
+    .story-in { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .story-fig { top: 70px; z-index: 2; box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55); }
+    .beat, .beat:first-child { min-height: 78vh; padding: 0 2px 9vh; justify-content: flex-end; }
+    .beat:last-child { min-height: 70vh; }
   }
-  @media (max-width: 560px) { .price-grid { grid-template-columns: 1fr; } .path { grid-template-columns: 1fr; } .hero-lp { padding-top: 32px; } .disc { grid-template-columns: 1fr; } .lp-nav .btn { padding-left: 12px; padding-right: 12px; } }
+  @media (max-width: 560px) {
+    .hero-chart { height: 200px; }
+    .hero-copy { padding-bottom: 40px; }
+    .price-grid, .disc { grid-template-columns: 1fr; }
+    .disc div, .disc div + div { padding: 18px 0 4px; border-left: 0; }
+    .disc div + div { border-top: 1px solid var(--line); }
+    .lp-nav .btn { padding-left: 12px; padding-right: 12px; }
+    .sf-head button { padding: 6px 8px; }
+    .rd-3 .res { display: none; }
+    .sf-chart .lay text, .sf-chart .ax { font-size: 17px; }
+    section.lp-sec { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js [data-r], html.js .hero-chart .c { opacity: 1; transform: none; }
+    .hero-chart svg { transform: none !important; }
+  }
 </style>
 </head>
 <body>
 <header class="lp-nav"><div class="lp">
-  <a class="logo" href="#"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#c2362f"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#c2362f" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#0f7b4f"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#0f7b4f" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#0f7b4f"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#0f7b4f" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
-  <nav class="lp-links"><a href="#learn">Curriculum</a><a href="#features">Simulators</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="lp-login" href="app.html">Log in</a><a class="btn btn-primary" data-cta="nav" href="app.html?intro=lesson#lesson-0-1">Start free</a></nav>
+  <a class="logo" href="#"><span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="5" height="12" rx="1" fill="#ff5d6c"/><line x1="7.5" y1="8" x2="7.5" y2="28" stroke="#ff5d6c" stroke-width="1.6"/><rect x="14" y="7" width="5" height="14" rx="1" fill="#3ddc97"/><line x1="16.5" y1="3" x2="16.5" y2="25" stroke="#3ddc97" stroke-width="1.6"/><rect x="23" y="4" width="5" height="10" rx="1" fill="#3ddc97"/><line x1="25.5" y1="1" x2="25.5" y2="18" stroke="#3ddc97" stroke-width="1.6"/></svg></span><span class="logo-t">Trade <b>Mastery</b></span></a>
+  <nav class="lp-links"><a href="#how">How it works</a><a href="#learn">Curriculum</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="lp-login" href="app.html">Log in</a><a class="btn btn-primary" data-cta="nav" href="app.html?intro=lesson#lesson-0-1">Start free</a></nav>
 </div></header>
 
 <section class="hero-lp">
-  <div class="lp">
+  <div class="hero-chart" id="hero-chart" aria-hidden="true">
+    <div class="hero-tick"><span>Practice <b>ACME</b></span><span>Last <b id="ht-last">103.42</b></span><span>Balance <b>$10,000.00</b></span></div>
+    <svg id="hero-svg" preserveAspectRatio="none"></svg>
+  </div>
+  <div class="lp hero-copy">
+    <h1>Learn a move. Make it. See how you did.</h1>
     <div>
-      <h1>Learn one idea. Practise it. Get it <span class="mark">marked</span>.</h1>
       <p class="lead">Three-minute lessons that start from zero. Then you try the same idea on a practice chart with $10,000 of pretend money, and the coach marks your plan separately from your profit.</p>
       <div class="btn-row"><a class="btn btn-primary btn-lg" data-cta="hero" href="app.html?intro=lesson#lesson-0-1">Start learning free</a><a class="btn btn-ghost btn-lg" href="#pricing">Free vs Pro</a></div>
       <p class="cta-note">Lesson 1 opens right away, with no account and no card. Create a free account after it to save your progress.</p>
     </div>
-    <figure class="sheet ex">
-      <figcaption class="ex-cap">Example: lesson 1, then the guided practice trade</figcaption>
-      <ol class="ex-steps">
-        <li><span class="ex-n">1</span><div><b>Learn</b><p>Buy at <span class="mono">$10</span>, sell at <span class="mono">$12</span>: that's <span class="mono up">+$2</span> per share. Sell at <span class="mono">$8</span> instead: <span class="mono down">−$2</span>.</p></div></li>
-        <li><span class="ex-n">2</span><div><b>Try it</b><p>Buy practice shares and decide, before you buy, where you'd get out if you're wrong.</p>
-          <svg class="ex-chart" viewBox="0 0 300 96" role="img" aria-label="Practice chart with a buy line at 100 and a stop line at 98"><g stroke-width="1">
-          <path d="M14 58v14M30 54v16M46 60v14M62 50v18M78 44v16M94 46v14M110 38v16M126 40v12M142 30v16M158 34v14M174 26v14M190 30v16M206 22v14M222 24v16M238 18v14M254 22v12" stroke="#0f7b4f"/>
-          <path d="M11 61h6v8h-6zM27 58h6v8h-6zM59 53h6v11h-6zM75 47h6v9h-6zM107 41h6v9h-6zM139 33h6v9h-6zM171 29h6v8h-6zM203 25h6v8h-6zM235 21h6v8h-6z" fill="none" stroke="#0f7b4f"/>
-          <path d="M43 63h6v7h-6zM91 48h6v7h-6zM123 42h6v6h-6zM155 36h6v7h-6zM187 33h6v8h-6zM219 27h6v8h-6zM251 24h6v6h-6z" fill="#c2362f" stroke="#c2362f"/></g>
-          <line x1="0" x2="268" y1="58" y2="58" stroke="#1f3fbf" stroke-width="1.5"/><text x="272" y="61" class="ex-lab" fill="#1f3fbf">buy</text>
-          <line x1="0" x2="268" y1="80" y2="80" stroke="#c2362f" stroke-width="1.5" stroke-dasharray="4 3"/><text x="272" y="83" class="ex-lab" fill="#c2362f">stop</text></svg></div></li>
-        <li><span class="ex-n">3</span><div><b>Get marked</b><ul class="ex-marks"><li>Stop set before buying</li><li>Risked 1% of the account</li><li>Target twice the risk</li></ul><p class="ex-grade"><span class="grade-ring">A</span><span>Process grade. The coach marks the plan, even on a trade that loses.</span></p></div></li>
-      </ol>
+  </div>
+</section>
+
+<section class="story" id="how" aria-label="How a lesson works">
+  <div class="lp story-in">
+    <figure class="story-fig" id="story-fig" data-step="1">
+      <div class="sf-head" role="group" aria-label="Steps"><button type="button" data-go="1" aria-current="step">1 Learn</button><button type="button" data-go="2">2 Try</button><button type="button" data-go="3">3 Get marked</button><span class="bal">$10,000.00</span></div>
+      <div class="sf-chart"><svg id="story-svg" viewBox="0 0 600 300" role="img" aria-label="Practice chart: price rises from $10 to $12, pulls back to $10.20 where a practice buy is placed with a stop at $9.20 and a target at $12.20, then rises to the target."></svg></div>
+      <div class="sf-read" aria-live="polite">
+        <div class="rd-1"><div class="rd-row"><span>Bought at<b>$10.00</b></span><span>Sold at<b>$12.00</b></span><span>Profit<b class="up">+$2.00 a share</b></span></div></div>
+        <div class="rd-2"><div class="rd-row"><span>Shares<b>100</b></span><span>Buy<b>$10.20</b></span><span>Stop<b class="down">$9.20</b></span><span>Risk<b>$100 · 1%</b></span><span>Target<b class="up">$12.20</b></span></div></div>
+        <div class="rd-3"><span class="grade-ring lime">A</span><ul><li>Stop set before buying</li><li>Risked 1% of the account</li><li>Target twice the risk</li></ul><span class="res">Result<b>+$200.00</b></span></div>
+      </div>
     </figure>
+    <div class="beats">
+      <article class="beat cur" data-beat="1"><div class="n">Learn</div><h2>Profit is the gap between what you pay and what you sell for.</h2><p>Lesson 1 starts from zero. Buy at <b class="mono">$10</b>, sell at <b class="mono">$12</b>, and you made <b class="mono up">$2</b> a share. Short steps, a question after each one, and a hint when you get it wrong.</p></article>
+      <article class="beat" data-beat="2"><div class="n">Try</div><h2>Then you place a trade, with your exit decided first.</h2><p>You get <b class="mono">$10,000</b> of practice money. Before you buy, you set a <b>stop</b> (where you admit you're wrong) and size the trade so being wrong costs about <b>1%</b>. You pay the spread like a real order.</p></article>
+      <article class="beat" data-beat="3"><div class="n">Get marked</div><h2>The coach marks the plan, not the luck.</h2><p>Every trade gets a process grade from A to F, shown next to the result but never mixed with it. A planned loss can earn an A. A lucky win with no stop can't.</p><p><a class="btn btn-primary" data-cta="story" href="app.html?intro=lesson#lesson-0-1">Start lesson 1</a></p></article>
+    </div>
   </div>
 </section>
 
 <section class="lp-sec" id="learn"><div class="lp">
-  <h2>A real learning path, from "what is a stock?" to your own strategy</h2>
-  <p class="sub">39 bite-size lessons, starting from absolute zero. Every one has a plain-English explanation, a visual example, a hands-on exercise on a chart, a short quiz and a practical trading scenario.</p>
-  <div class="path">
-    <div class="star"><span>Start here · no experience needed</span><b>The Basics</b><span>What trading is, what a chart is, and every part of the screen explained.</span></div>
-    <div><span>Level 1</span><b>Market Basics</b><span>Stocks, crypto, exchanges, orders, bid/ask and spreads.</span></div>
-    <div><span>Level 2</span><b>Reading Charts</b><span>Candles, timeframes, support, resistance and trends.</span></div>
-    <div><span>Level 3</span><b>Technical Analysis</b><span>EMAs, RSI, MACD, VWAP, Bollinger Bands, patterns — and when they lie.</span></div>
-    <div class="star"><span>Level 4 · most important</span><b>Risk Management</b><span>Stops, position sizing, leverage, liquidation and emotions.</span></div>
-    <div><span>Level 5</span><b>Day Trading</b><span>The open, breakouts, VWAP strategies, managing trades.</span></div>
-    <div><span>Level 6</span><b>Swing Trading</b><span>Pullbacks, stop placement, earnings and overnight gaps.</span></div>
-    <div><span>Level 7</span><b>Advanced</b><span>Psychology, liquidity, fake breakouts, stop hunts, your plan.</span></div>
-    <div><span>Bonus</span><b>Crypto Track</b><span>Pairs, dominance, funding rates, leverage and liquidation.</span></div>
-  </div>
+  <h2 data-r>A real path, from “what is a stock?” to your own strategy</h2>
+  <p class="sub" data-r style="--d:1">39 bite-size lessons. Each one has a plain-English explanation, an exercise on a chart, a short quiz and a practical scenario. The first three levels are free.</p>
+  <ol class="lvls">
+    <li data-r><span class="lv-n">Start</span><b>The Basics</b><span class="lv-d">What trading is, what a chart is, and every part of the screen explained.</span><span class="lv-t free">Free</span></li>
+    <li data-r><span class="lv-n">L1</span><b>Market Basics</b><span class="lv-d">Stocks, crypto, exchanges, orders, bid/ask and spreads.</span><span class="lv-t free">Free</span></li>
+    <li data-r><span class="lv-n">L2</span><b>Reading Charts</b><span class="lv-d">Candles, timeframes, support, resistance and trends.</span><span class="lv-t free">Free</span></li>
+    <li data-r><span class="lv-n">L3</span><b>Technical Analysis</b><span class="lv-d">EMAs, RSI, MACD, VWAP, Bollinger Bands, patterns, and when they lie.</span><span class="lv-t">Pro</span></li>
+    <li data-r><span class="lv-n">L4</span><b>Risk Management<span class="key-n">most important</span></b><span class="lv-d">Stops, position sizing, leverage, liquidation and emotions.</span><span class="lv-t">Pro</span></li>
+    <li data-r><span class="lv-n">L5</span><b>Day Trading</b><span class="lv-d">The open, breakouts, VWAP strategies, managing trades.</span><span class="lv-t">Pro</span></li>
+    <li data-r><span class="lv-n">L6</span><b>Swing Trading</b><span class="lv-d">Pullbacks, stop placement, earnings and overnight gaps.</span><span class="lv-t">Pro</span></li>
+    <li data-r><span class="lv-n">L7</span><b>Advanced</b><span class="lv-d">Psychology, liquidity, fake breakouts, stop hunts, your plan.</span><span class="lv-t">Pro</span></li>
+    <li data-r><span class="lv-n">Bonus</span><b>Crypto Track</b><span class="lv-d">Pairs, dominance, funding rates, leverage and liquidation.</span><span class="lv-t">Pro</span></li>
+  </ol>
 </div></section>
 
 <section class="lp-sec" id="features"><div class="lp">
-  <div class="feat"><div class="feat-t"><h3>Starts from zero. Explains everything.</h3><ul><li>Never seen a chart? The Start Here level walks you through every part of the screen.</li><li>Tap any trading word for a plain-English definition; every chart has a "What am I looking at?" button.</li><li>Spot the breakout candle, mark support and resistance, drag your stop-loss into place.</li><li>Quizzes explain <i>why</i> each answer is right or wrong.</li><li>A knowledge map shows your weak spots and what to review.</li></ul></div><img src="assets/shots/lesson.jpg" alt="A beginner lesson: a guided tour that explains every part of a chart." loading="lazy" width="1800" height="1075"></div>
-  <div class="feat"><div class="feat-t"><h3>Trade a full session, bell to bell</h3><ul><li>Opening volatility, the midday lull, the afternoon move and the close.</li><li>Five hidden day types — trend, reversal, chop, gap-fill — revealed at the close.</li><li>Every trade gets a coach review of your entry, risk and exit.</li></ul></div><img src="assets/shots/daysim.jpg" alt="The day trading simulator with VWAP, the opening range and an order ticket." loading="lazy" width="1800" height="1075"></div>
-  <div class="feat"><div class="feat-t"><h3>Practise the moments that cost beginners money</h3><ul><li>Fake breakouts, news shocks, stop hunts, long squeezes, earnings gaps.</li><li>The chart unfolds step by step. You decide. Then you see what happened.</li><li>Plus an 8-week swing campaign and a 24/7 crypto market with leverage.</li></ul></div><img src="assets/shots/scenario.jpg" alt="A fake-breakout scenario asking the player to decide what to do." loading="lazy" width="1800" height="1075"></div>
+  <div class="feat"><div class="feat-t" data-r><h3>Starts from zero. Explains everything.</h3><ul><li>Never seen a chart? The Start Here level walks you through every part of the screen.</li><li>Tap any trading word for a plain-English definition; every chart has a "What am I looking at?" button.</li><li>Spot the breakout candle, mark support and resistance, drag your stop-loss into place.</li><li>Quizzes explain <i>why</i> each answer is right or wrong.</li></ul></div><img data-r src="assets/shots/lesson.jpg" alt="A beginner lesson: a guided tour that explains every part of a chart." loading="lazy" width="1800" height="1075"></div>
+  <div class="feat"><div class="feat-t" data-r><h3>Trade a full session, bell to bell</h3><ul><li>Opening volatility, the midday lull, the afternoon move and the close.</li><li>Five hidden day types (trend, reversal, chop, gap-fill and more) revealed at the close.</li><li>Every trade gets a coach review of your entry, risk and exit.</li></ul></div><img data-r src="assets/shots/daysim.jpg" alt="The day trading simulator with VWAP, the opening range and an order ticket." loading="lazy" width="1800" height="1075"></div>
+  <div class="feat"><div class="feat-t" data-r><h3>Practise the moments that cost beginners money</h3><ul><li>Fake breakouts, news shocks, stop hunts, long squeezes, earnings gaps.</li><li>The chart unfolds step by step. You decide. Then you see what happened.</li><li>Plus an 8-week swing campaign and a 24/7 crypto market with leverage.</li></ul></div><img data-r src="assets/shots/scenario.jpg" alt="A fake-breakout scenario asking the player to decide what to do." loading="lazy" width="1800" height="1075"></div>
 </div></section>
 
 <section class="lp-sec"><div class="lp">
-  <h2>Built to make you disciplined, not to make you gamble</h2>
-  <p class="sub">Most trading apps reward luck. Trade Mastery grades the <b>process</b> behind every trade — A to F — separately from the result.</p>
+  <h2 data-r>Built to make you disciplined, not to make you gamble</h2>
+  <p class="sub" data-r style="--d:1">Most trading apps reward luck. Trade Mastery grades the process behind every trade, A to F, separately from the result.</p>
   <div class="disc">
-    <div><b>Good losses earn XP</b><p class="muted">Stopped out at a planned 1% risk? That's a good trade. Reckless wins earn nothing.</p></div>
-    <div><b>Risk-first order ticket</b><p class="muted">Size positions by risk %, see reward:risk live, and get warned before a bad trade.</p></div>
-    <div><b>A journal that finds your mistakes</b><p class="muted">Record every trade; recurring mistakes and emotions vs. results show up automatically.</p></div>
-    <div><b>Costs you'd pay for real</b><p class="muted">You buy at the ask and sell at the bid, a triggered stop fills at the next available price, and crypto adds fees and funding. Each review shows what every cost took.</p></div>
+    <div data-r><b>Good losses earn XP</b><p class="muted">Stopped out at a planned 1% risk? That's a good trade. Reckless wins earn nothing.</p></div>
+    <div data-r style="--d:1"><b>Risk-first order ticket</b><p class="muted">Size positions by risk %, see reward:risk live, and get warned before a bad trade.</p></div>
+    <div data-r style="--d:2"><b>A journal that finds your mistakes</b><p class="muted">Record every trade; recurring mistakes and emotions vs. results show up automatically.</p></div>
+    <div data-r style="--d:3"><b>Costs you'd pay for real</b><p class="muted">You buy at the ask and sell at the bid, a triggered stop fills at the next available price, and crypto adds fees and funding. Each review shows what every cost took.</p></div>
   </div>
 </div></section>
 
 <section class="lp-sec" id="pricing"><div class="lp">
-  <h2>Simple pricing</h2>
-  <p class="sub">Start free. Upgrade once when you're ready for the full academy and every simulator.</p>
+  <h2 data-r>Simple pricing</h2>
+  <p class="sub" data-r style="--d:1">Start free. Upgrade once when you're ready for the full academy and every simulator.</p>
   <div class="price-grid">
-    <div class="plan-c"><h3>Free</h3><div class="amt">$0</div>
+    <div class="plan-c" data-r><h3>Free</h3><div class="amt">$0</div>
       <ul><li>Start Here + Levels 1–2 (14 lessons)</li><li>Practice Trading terminal + a guided first trade</li><li>2 market scenarios</li><li>Free account, progress saved</li><li>Journal, stats, challenges & coach</li><li class="no">Levels 3–7 & Crypto Track</li><li class="no">Day, Swing & Crypto simulators</li></ul>
       <a class="btn btn-ghost btn-lg" data-cta="pricing" href="app.html?intro=lesson#lesson-0-1">Try lesson 1 free</a></div>
-    <div class="plan-c pro"><h3>Pro <span class="muted small">one-time payment</span></h3><div class="amt" id="lp-price">$20 CAD</div><div class="muted small" id="lp-price-note"></div>
+    <div class="plan-c pro" data-r style="--d:1"><h3>Pro <span class="muted small">one-time payment</span></h3><div class="amt" id="lp-price">$20 CAD</div><div class="muted small" id="lp-price-note"></div>
       <ul><li>Everything in Free</li><li>All 39 lessons incl. the Crypto Track</li><li>Day Trading Simulator</li><li>Swing Trading Simulator</li><li>Crypto trading with leverage & funding</li><li>All 9 scenarios & every test</li></ul>
       <a class="btn btn-primary btn-lg" id="lp-buy" href="app.html?intent=pro">Get Pro</a>
       <span class="tiny muted">Sign in or create a free account first, so Pro is linked to you. It unlocks automatically after you pay.</span></div>
@@ -170,7 +270,7 @@
 </div></section>
 
 <section class="lp-sec faq" id="faq"><div class="lp">
-  <h2>Questions</h2>
+  <h2 data-r>Questions</h2>
   <details><summary>Is any of this real money?</summary><p>No. Every account, price and trade is simulated. You can't deposit money or place real trades. It's a safe place to make mistakes.</p></details>
   <details><summary>Will this make me profitable?</summary><p>No product can promise that, and you should be wary of any that does. Trade Mastery teaches how markets work, how to manage risk and how to build a disciplined process. Most people who day trade real money lose money.</p></details>
   <details><summary>Do I need an account?</summary><p>Not to start: lesson 1 opens without one. To keep going you create a free account (name, email and password). It saves your progress, unlocks the other free lessons and the practice simulator, and is how Pro is linked to you if you buy it.</p></details>
@@ -180,6 +280,11 @@
   <details><summary>Are the prices real?</summary><p>No. Simulated prices are generated by a market engine that copies how real markets behave: trends, ranges, volatility, gaps. Stocks are fictional companies; crypto uses real coin names but simulated prices.</p></details>
   <details><summary>Refunds?</summary><p id="lp-refund">If Pro isn't for you, email support@trademastery.ca within 14 days of purchase for a refund.</p></details>
   <div class="risk-note"><b>Educational use only.</b> Trade Mastery is an educational simulator and does not provide financial, investment or trading advice. Trading involves substantial risk of loss. Past simulated performance does not indicate future results.</div>
+</div></section>
+
+<section class="close-cta"><div class="lp">
+  <h2 data-r>Your first lesson takes about three minutes.</h2>
+  <div class="btn-row" data-r style="--d:1"><a class="btn btn-primary btn-lg" data-cta="close" href="app.html?intro=lesson#lesson-0-1">Start learning free</a></div>
 </div></section>
 
 <footer class="lp-foot"><div class="lp">
@@ -208,5 +313,6 @@
   }
 })();
 </script>
+<script src="js/landing.js"></script>
 </body>
 </html>

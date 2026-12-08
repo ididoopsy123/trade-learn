@@ -211,19 +211,19 @@
     function drawLines() {
       const lines = [];
       const sym = ui.sym;
-      (ui.levels[sym] || []).forEach((p, k) => lines.push({ id: 'lv' + k, price: p, color: '#a36b00', label: 'Level', noFit: true, dash: [8, 4] }));
+      (ui.levels[sym] || []).forEach((p, k) => lines.push({ id: 'lv' + k, price: p, color: '#f2b84b', label: 'Level', noFit: true, dash: [8, 4] }));
       s.account.positions
         .filter((p) => p.sym === sym)
         .forEach((p) => {
-          lines.push({ id: 'e:' + p.id, price: p.entry, color: '#1f3fbf', label: (p.side === 'long' ? 'L ' : 'S ') + U.num(p.qty, qtyDec()) });
-          if (p.stop) lines.push({ id: 's:' + p.id, price: p.stop, color: '#c2362f', label: 'SL', draggable: true });
-          if (p.target) lines.push({ id: 't:' + p.id, price: p.target, color: '#0f7b4f', label: 'TP', draggable: true });
-          if (p.liq) lines.push({ id: 'l:' + p.id, price: p.liq, color: '#b45a0c', label: 'LIQ', noFit: true });
+          lines.push({ id: 'e:' + p.id, price: p.entry, color: '#c6f432', label: (p.side === 'long' ? 'L ' : 'S ') + U.num(p.qty, qtyDec()) });
+          if (p.stop) lines.push({ id: 's:' + p.id, price: p.stop, color: '#ff5d6c', label: 'SL', draggable: true });
+          if (p.target) lines.push({ id: 't:' + p.id, price: p.target, color: '#3ddc97', label: 'TP', draggable: true });
+          if (p.liq) lines.push({ id: 'l:' + p.id, price: p.liq, color: '#ff9f43', label: 'LIQ', noFit: true });
         });
-      s.account.orders.filter((o) => o.sym === sym).forEach((o) => lines.push({ id: 'o:' + o.id, price: o.limit, color: '#6d4fc2', label: 'LIMIT', dash: [3, 3] }));
-      if (+tk.stop > 0) lines.push({ id: 'tk-s', price: +tk.stop, color: 'rgba(194, 54, 47, 0.525)', label: 'SL?', draggable: true });
-      if (+tk.target > 0) lines.push({ id: 'tk-t', price: +tk.target, color: 'rgba(15, 123, 79, 0.525)', label: 'TP?', draggable: true });
-      if (tk.type === 'limit' && +tk.limit > 0) lines.push({ id: 'tk-l', price: +tk.limit, color: 'rgba(109, 79, 194, 0.64)', label: 'Entry?', draggable: true });
+      s.account.orders.filter((o) => o.sym === sym).forEach((o) => lines.push({ id: 'o:' + o.id, price: o.limit, color: '#a78bfa', label: 'LIMIT', dash: [3, 3] }));
+      if (+tk.stop > 0) lines.push({ id: 'tk-s', price: +tk.stop, color: 'rgba(255, 93, 108, 0.525)', label: 'SL?', draggable: true });
+      if (+tk.target > 0) lines.push({ id: 'tk-t', price: +tk.target, color: 'rgba(61, 220, 151, 0.525)', label: 'TP?', draggable: true });
+      if (tk.type === 'limit' && +tk.limit > 0) lines.push({ id: 'tk-l', price: +tk.limit, color: 'rgba(167, 139, 250, 0.64)', label: 'Entry?', draggable: true });
       chart.setLines(lines);
       const marks = [];
       s.trades
@@ -233,7 +233,7 @@
           const i = tfIndex(t.openedT);
           if (i >= 0) marks.push({ i, kind: t.side === 'long' ? 'buy' : 'sell', text: t.side === 'long' ? 'B' : 'S' });
           const j = tfIndex(t.closedT);
-          if (t.closedT && j >= 0) marks.push({ i: j, kind: 'dot', color: t.pnl >= 0 ? '#0f7b4f' : '#c2362f', price: t.exit });
+          if (t.closedT && j >= 0) marks.push({ i: j, kind: 'dot', color: t.pnl >= 0 ? '#3ddc97' : '#ff5d6c', price: t.exit });
         });
       s.account.positions.filter((p) => p.sym === sym && p.openedT).forEach((p) => {
         const i = tfIndex(p.openedT);

@@ -28,13 +28,13 @@
       });
       alloc.Cash = acct.cash;
       const totalA = Object.values(alloc).reduce((a, b) => a + b, 0) || 1;
-      const cols = ['#1f3fbf', '#0f7b4f', '#a36b00', '#6d4fc2', '#0e7f8f', '#b0307a', '#b45a0c', '#7d8796'];
+      const cols = ['#c6f432', '#3ddc97', '#f2b84b', '#a78bfa', '#38c6d9', '#ff8fd0', '#ff9f43', '#8a94a6'];
       let acc = 0;
       const conic = Object.keys(alloc)
         .map((k, i) => {
           const a = (acc / totalA) * 360;
           acc += alloc[k];
-          return `${k === 'Cash' ? '#b9c1cd' : cols[i % cols.length]} ${a}deg ${(acc / totalA) * 360}deg`;
+          return `${k === 'Cash' ? '#3a4452' : cols[i % cols.length]} ${a}deg ${(acc / totalA) * 360}deg`;
         })
         .join(',');
       const byMode = ['practice', 'crypto', 'day', 'swing'].map((m) => {
@@ -78,7 +78,7 @@
           <section class="card"><h3>Account equity over time</h3><canvas class="chart-lg" id="pf-eq"></canvas><p class="tiny muted">Practice + Crypto account, sampled while you trade.</p></section>
           <section class="card"><h3>Cumulative P&L by trade <span class="muted small">(${mode === 'all' ? 'all modes' : mode})</span></h3><canvas class="chart-lg" id="pf-cum"></canvas><p class="tiny muted">Smooth and rising beats spiky. Big drops mean risk was too large.</p></section>
           <section class="card"><h3>P&L per trade (last 60)</h3><canvas class="chart-md" id="pf-bars"></canvas></section>
-          <section class="card"><h3>Allocation</h3><div class="alloc"><div class="al-pie lg" style="background:conic-gradient(${conic})"></div><ul>${Object.keys(alloc).map((k, i) => `<li><span class="al-sw" style="background:${k === 'Cash' ? '#b9c1cd' : cols[i % cols.length]}"></span>${k}<b class="mono">${((alloc[k] / totalA) * 100).toFixed(1)}%</b></li>`).join('')}</ul></div>
+          <section class="card"><h3>Allocation</h3><div class="alloc"><div class="al-pie lg" style="background:conic-gradient(${conic})"></div><ul>${Object.keys(alloc).map((k, i) => `<li><span class="al-sw" style="background:${k === 'Cash' ? '#3a4452' : cols[i % cols.length]}"></span>${k}<b class="mono">${((alloc[k] / totalA) * 100).toFixed(1)}%</b></li>`).join('')}</ul></div>
             <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mode</th><th>Trades</th><th>Win%</th><th>Net</th><th>PF</th></tr></thead><tbody>${byMode.map(({ m, x }) => `<tr><td>${{ practice: 'Practice', crypto: 'Crypto', day: 'Day sim', swing: 'Swing sim' }[m]}</td><td class="mono">${x.n}</td><td class="mono">${x.n ? x.winRate.toFixed(0) + '%' : '—'}</td><td class="mono ${U.cls(x.total)}">${U.smoney(x.total, 0)}</td><td class="mono">${x.n ? (isFinite(x.profitFactor) ? x.profitFactor.toFixed(2) : '∞') : '—'}</td></tr>`).join('')}</tbody></table></div></section>
         </div>
         <section class="card"><h3>Open positions</h3>${acct.positions.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Asset</th><th>Mode</th><th>Side</th><th>Size</th><th>Entry</th><th>Last</th><th>P&L</th><th>Stop</th><th>Target</th></tr></thead><tbody>${acct.positions.map((p) => {
