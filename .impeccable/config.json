@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "ibm plex sans arabic",
+        "createdAt": "2026-12-08T03:44:04.656Z",
+        "reason": "Claude: intentional Arabic script face for lang=ar, documented in DESIGN.md's RTL section"
+      }
+    ]
+  }
+}
