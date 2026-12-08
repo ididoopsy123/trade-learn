@@ -2,8 +2,13 @@
 
 Updated Dec 8, 2026 for the dark redesign (the first version was written Dec 6).
 
-**Status: nothing has been posted yet.** None of the session's tools can post to YouTube, Instagram, TikTok or Reddit
-without a sign-in from you (details in "What's blocked" at the end). Everything below is final and ready to paste.
+**Status (Dec 8, via Supermetrics):**
+- Instagram: lesson 1 Reel (v3, voiceover + original music) is live: https://www.instagram.com/reel/Dgrp9zyBKkR/
+- Instagram: spread Reel (v3, "Part 2") is scheduled for Dec 11, 6pm Toronto (scheduled_id 75107).
+- TikTok: lesson 1 v3 is in the TikTok app inbox as a draft. Open TikTok → inbox → finish and post it.
+- YouTube, Reddit, directories: still manual (see "What's blocked").
+
+v3 files = v2 visuals + a Kokoro TTS voiceover and an original synthesized lo-fi loop (no licensed audio).
 
 ## The message
 
