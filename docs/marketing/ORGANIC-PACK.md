@@ -245,9 +245,9 @@ In order of fit:
 
 | Measure | Where | Status Dec 8 |
 |---|---|---|
-| Paid sales | Stripe → Payments (source of truth) | Not readable from this session. No Stripe payment emails in the inbox in the last 30 days. |
+| Paid sales | Stripe → Payments (source of truth) | **0 sales** (owner checked Stripe, Dec 8). Baseline before the Dec 8 Reel. |
 | Sign-ups (excl. `+tmtest`) and first practice trades | Supabase SQL editor, `tools/metrics.sql` query 1 | Not readable from this session (needs your dashboard) |
-| Views, likes, comments | Each platform's analytics | No posts yet |
+| Views, likes, comments | Each platform's analytics | Lesson 1 Reel live Dec 8; spread Reel scheduled Dec 11 |
 | Visits by source (`utm_source`) | `tools/metrics.sql` query 4 | Only if analytics is on (left as it is) |
 
 A sale is tied to a post only if its visitor's source tag shows it. Otherwise it's reported as **unknown source**.
