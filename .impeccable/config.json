@@ -8,6 +8,12 @@
         "value": "ibm plex sans arabic",
         "createdAt": "2026-12-08T03:44:04.656Z",
         "reason": "Claude: intentional Arabic script face for lang=ar, documented in DESIGN.md's RTL section"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-08T05:25:23.454Z",
+        "reason": "Owner chose the dark chart-led direction (option A), which specifies Instrument Sans"
       }
     ]
   }
