@@ -25,7 +25,7 @@ const SWITCH_TO_SMALL = 7000; // keep headroom for alerts, extraction and the se
 const DEFAULTS = {
   user_name: "", address: "", location: "", tz: "America/Toronto", briefing_enabled: true, briefing_time: "08:00",
   checkins: true, checkins_per_day: 3, ntfy_topic: "", ntfy_server: "https://ntfy.sh", speak_replies: true,
-  wake_word: true, voice_name: "", health_alerts: false,
+  wake_word: true, voice_name: "", health_alerts: false, phone_number: "", real_calls: true, texts: true,
 };
 
 // ------------------------------------------------------------------ small helpers
@@ -135,6 +135,7 @@ async function saveSettings(env, u, values) {
     if (!(k in DEFAULTS)) throw new HttpError(400, `unknown setting: ${k}`);
     const d = DEFAULTS[k];
     u.s[k] = typeof d === "boolean" ? !!v : typeof d === "number" ? Math.max(0, Math.min(8, Number(v) || 0)) : String(v).slice(0, 200);
+    if (k === "phone_number" && u.s[k]) u.s[k] = e164(u.s[k]);
   }
   await run(env, "update users set settings=? where id=?", JSON.stringify(u.s), u.id);
 }
@@ -431,10 +432,101 @@ async function respond(env, ctx, u, conv, text, emit) {
   ctx.waitUntil(extractMemories(env, u, text, reply));
 }
 
+// ------------------------------------------------------------------ real phone calls and texts (Twilio)
+function e164(v) {
+  const d = String(v).replace(/[^0-9]/g, "");
+  if (d.length === 10) return "+1" + d; // North American number typed without the 1
+  if (d.length >= 11 && d.length <= 15) return "+" + d;
+  throw new HttpError(400, "That phone number doesn't look right. Use the full number, like +1 416 555 0123.");
+}
+const twilioReady = (env) => !!(env.TWILIO_SID && env.TWILIO_TOKEN && env.TWILIO_FROM);
+async function twilio(env, path, params, method = "POST") {
+  const r = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${env.TWILIO_SID}/${path}`, { method,
+    headers: { Authorization: "Basic " + btoa(`${env.TWILIO_SID}:${env.TWILIO_TOKEN}`), "Content-Type": "application/x-www-form-urlencoded" },
+    body: params ? new URLSearchParams(params) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`Twilio: ${d.message || r.status}`);
+  return d;
+}
+const xml = (t) => String(t).replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" })[c]);
+const VOICE = "Polly.Brian"; // British male, the classic JARVIS sound
+// speak, then listen for the answer; the answer comes back to /twilio/voice and the loop continues
+function twimlTalk(env, text) {
+  const hook = new URL("twilio/voice", env.APP_URL).href;
+  return `<Response><Gather input="speech" action="${xml(hook)}" method="POST" speechTimeout="auto" language="en-US">` +
+    `<Say voice="${VOICE}">${xml(text)}</Say></Gather><Say voice="${VOICE}">Aight, I'm out.</Say></Response>`;
+}
+async function callUser(env, u, text) {
+  return twilio(env, "Calls.json", { To: u.s.phone_number, From: env.TWILIO_FROM, Twiml: twimlTalk(env, text), Timeout: "25" });
+}
+async function textUser(env, u, text) {
+  return twilio(env, "Messages.json", { To: u.s.phone_number, From: env.TWILIO_FROM, Body: String(text).slice(0, 1500) });
+}
+// Twilio signs every webhook: HMAC-SHA1 over the URL plus the sorted form fields, keyed with the auth token
+async function twilioSigned(env, req, form) {
+  const data = req.url + [...form.keys()].sort().map((k) => k + form.get(k)).join("");
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.TWILIO_TOKEN), { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+  const mac = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(data)))));
+  const got = req.headers.get("X-Twilio-Signature") || "";
+  return got.length === mac.length && [...got].reduce((acc, c, i) => acc | (c.charCodeAt(0) ^ mac.charCodeAt(i)), 0) === 0;
+}
+async function userByPhone(env, ...numbers) {
+  const want = numbers.filter(Boolean).map((n) => n.replace(/[^0-9]/g, ""));
+  for (const u of await all(env, "select * from users")) {
+    u.s = { ...DEFAULTS, ...safeJSON(u.settings) };
+    if (u.s.phone_number && want.includes(u.s.phone_number.replace(/[^0-9]/g, ""))) return u;
+  }
+  return null;
+}
+async function replyTo(env, ctx, u, text) {
+  let reply = "";
+  await respond(env, ctx, u, await latestConversation(env, u), text, (ev) => { if (ev.type === "done") reply = ev.text; });
+  return reply || "My bad, I blanked. Say that again.";
+}
+async function twilioHook(req, env, ctx, url) {
+  if (!twilioReady(env)) return new Response("not configured", { status: 404 });
+  const form = new URLSearchParams(await req.text());
+  if (!(await twilioSigned(env, req, form))) return new Response("bad signature", { status: 403 });
+  const twiml = (x) => new Response(`<?xml version="1.0" encoding="UTF-8"?>${x}`, { headers: { "Content-Type": "text/xml" } });
+  const u = await userByPhone(env, form.get("From"), form.get("To"));
+  if (!u) return twiml(`<Response><Say voice="${VOICE}">This number isn't linked to a JARVIS account.</Say></Response>`);
+  try {
+    if (url.pathname === "/twilio/sms") {
+      const text = (form.get("Body") || "").trim().slice(0, 1000);
+      return twiml(`<Response><Message>${xml(text ? await replyTo(env, ctx, u, text) : "You sent me nothing, genius.")}</Message></Response>`);
+    }
+    const said = (form.get("SpeechResult") || "").trim();
+    if (!said) return twiml(twimlTalk(env, `Yo${u.s.user_name ? " " + u.s.user_name : ""}, what's good?`)); // they called in
+    if (/^(bye|goodbye|later|peace|hang up|gotta go)\b/i.test(said)) return twiml(`<Response><Say voice="${VOICE}">Later.</Say><Hangup/></Response>`);
+    return twiml(twimlTalk(env, await replyTo(env, ctx, u, said)));
+  } catch (e) {
+    console.log("twilio hook", e.message);
+    return twiml(`<Response><Say voice="${VOICE}">My brain glitched. Try me again in a minute.</Say></Response>`);
+  }
+}
+// point the Twilio number's voice and SMS webhooks at this worker (once per number)
+async function twilioSetup(env) {
+  if (!twilioReady(env)) return;
+  if ((await one(env, "select v from meta where k='twilio_hooks'"))?.v === env.TWILIO_FROM) return;
+  const nums = await twilio(env, "IncomingPhoneNumbers.json?PhoneNumber=" + encodeURIComponent(env.TWILIO_FROM), null, "GET");
+  const n = nums.incoming_phone_numbers?.[0];
+  if (!n) throw new Error(`Twilio number ${env.TWILIO_FROM} isn't on this account`);
+  await twilio(env, `IncomingPhoneNumbers/${n.sid}.json`, { VoiceUrl: new URL("twilio/voice", env.APP_URL).href, VoiceMethod: "POST",
+    SmsUrl: new URL("twilio/sms", env.APP_URL).href, SmsMethod: "POST" });
+  await run(env, "insert into meta(k,v) values('twilio_hooks',?) on conflict(k) do update set v=excluded.v", env.TWILIO_FROM);
+}
+
 // ------------------------------------------------------------------ notifications, cron
 const PRIORITY = { reminder: 5, event: 5, checkin: 5, system: 4 };
 async function notify(env, u, kind, title, body) {
   await run(env, "insert into notifications(user_id,ts,kind,title,body) values(?,?,?,?,?)", u.id, now(), kind, title, body);
+  if (twilioReady(env) && u.s.phone_number) {
+    try {
+      const msg = kind === "checkin" ? body : `${title}: ${body}`;
+      if (u.s.texts && kind !== "checkin") await textUser(env, u, "JARVIS - " + msg);
+      if (u.s.real_calls && (kind === "checkin" || kind === "reminder")) await callUser(env, u, msg);
+    } catch (e) { console.log("twilio", e.message); }
+  }
   return phone(env, u, kind, title, body);
 }
 async function phone(env, u, kind, title, body) {
@@ -480,6 +572,7 @@ function nextCheckin(u, from = now()) {
 }
 async function cron(env) {
   const t = now();
+  try { await twilioSetup(env); } catch (e) { console.log("twilio setup", e.message); }
   for (const u of await all(env, "select * from users")) {
     u.s = { ...DEFAULTS, ...safeJSON(u.settings) };
     try {
@@ -524,7 +617,7 @@ async function status(env) {
   const spent = await spentToday(env);
   return { version: "cloud", local: { running: true, model: spent > SWITCH_TO_SMALL ? "Llama 3.1 8B" : "Llama 3.3 70B", models: [], embeddings: true },
     cloud: { enabled: false, ready: false, reason: "", spent_cad: 0, budget_cad: 0, requests_today: 0 },
-    internet: true, system: {}, calendars: {}, free_ai_used_today_pct: Math.min(100, Math.round(spent / 100)) };
+    internet: true, system: {}, calendars: {}, real_phone: twilioReady(env), free_ai_used_today_pct: Math.min(100, Math.round(spent / 100)) };
 }
 async function api(req, env, ctx, url, u) {
   const p = url.pathname, m = req.method;
@@ -591,6 +684,9 @@ async function api(req, env, ctx, url, u) {
   }
   if (m === "POST" && p === "/api/phone/test") {
     const err = await phone(env, u, "reminder", "JARVIS test", "Phone alerts are working, you lucky bastard.");
+    if (twilioReady(env) && u.s.phone_number) {
+      try { await textUser(env, u, "JARVIS here. Texts work, you lucky bastard. Text me back anytime."); } catch (e) { return json({ ok: false, error: e.message }); }
+    }
     return json({ ok: !err, error: err });
   }
   throw new HttpError(404, "not found");
@@ -609,6 +705,7 @@ export default {
         return new Response(file[0], { headers: { "Content-Type": file[1], "Cache-Control": "public, max-age=300" } });
       }
       if (url.pathname === "/api/ping") return json({ jarvis: true });
+      if (req.method === "POST" && (url.pathname === "/twilio/voice" || url.pathname === "/twilio/sms")) return await twilioHook(req, env, ctx, url);
       if (!url.pathname.startsWith("/api/")) return new Response("not found", { status: 404 });
       const u = await getUser(env, req.headers.get("X-Jarvis-Token"));
       if (!u) throw new HttpError(401, "Open your personal JARVIS link once on this device.");
@@ -622,4 +719,4 @@ export default {
   },
   async scheduled(event, env, ctx) { ctx.waitUntil(cron(env)); },
 };
-export { parseWhen, fmt, nextRepeat, fromLocal, localParts, tzOffset, ftsQuery, nextCheckin, randomKey };
+export { parseWhen, fmt, nextRepeat, fromLocal, localParts, tzOffset, ftsQuery, nextCheckin, randomKey, e164 };

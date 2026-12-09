@@ -144,7 +144,10 @@
       <label class="local-only">News feeds (RSS, one per line) <textarea name="news_feeds" rows="2"></textarea></label>
     </fieldset>
     <fieldset class="cloud-only"><legend>Random calls</legend>
-      <p class="hint">JARVIS hits you up at random times between 10am and 9pm to chat and learn more about you. Each one rings your phone through ntfy.</p>
+      <p class="hint">JARVIS hits you up at random times between 10am and 9pm to chat and learn more about you. With a phone number set it really calls you and you talk back; otherwise it pings you through ntfy.</p>
+      <label>My phone number <input name="phone_number" type="tel" autocomplete="tel" placeholder="+1 416 555 0123"></label>
+      <label class="check"><input type="checkbox" name="real_calls"> Real phone calls (random calls and reminders)</label>
+      <label class="check"><input type="checkbox" name="texts"> Text me reminders, events and my briefing</label>
       <label class="check"><input type="checkbox" name="checkins"> Let JARVIS call me randomly</label>
       <label>Calls per day <input name="checkins_per_day" type="number" min="1" max="8"></label>
       <div class="row"><button type="button" class="btn" id="call-now">Call me now</button><span class="hint" id="call-status"></span></div>

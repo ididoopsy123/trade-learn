@@ -31,3 +31,4 @@ create index if not exists idx_ev on events(user_id, start);
 create index if not exists idx_ev_alert on events(notified, start);
 create index if not exists idx_rem on reminders(done, due);
 create index if not exists idx_notif on notifications(user_id, id);
+create table if not exists meta(k text primary key, v text);

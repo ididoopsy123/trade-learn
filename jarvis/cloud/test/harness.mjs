@@ -3,6 +3,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 
 import worker from "./bundle.mjs";
 
@@ -49,6 +50,29 @@ async function say(text) {
 assert.equal((await worker.fetch(new Request("https://x/api/state"), env, ctx)).status, 401);
 assert.match(await (await worker.fetch(new Request("https://x/"), env, ctx)).text(), /JARVIS_CLOUD = true/);
 
+// fake Twilio: records what JARVIS sends, so real calls/texts are checked without spending credit
+Object.assign(env, { TWILIO_SID: "ACtest", TWILIO_TOKEN: "tok", TWILIO_FROM: "+15550001111" });
+const twilioSent = [];
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url, init = {}) => {
+  if (!String(url).startsWith("https://api.twilio.com/")) return realFetch(url, init);
+  const params = Object.fromEntries(new URLSearchParams(init.body ? String(init.body) : ""));
+  twilioSent.push({ url: String(url), method: init.method, ...params });
+  if (String(url).includes("IncomingPhoneNumbers.json?")) return Response.json({ incoming_phone_numbers: [{ sid: "PN1" }] });
+  return Response.json({ sid: "X" + twilioSent.length });
+};
+assert.equal((await call("/api/settings", { phone_number: "416 555 0123" })).status, 200);
+assert.equal((await (await call("/api/settings")).json()).phone_number, "+14165550123");
+assert.equal((await call("/api/settings", { phone_number: "12" })).status, 400);
+const hook = async (path, fields, sign = true) => {
+  const url = "https://example/" + path, body = new URLSearchParams(fields);
+  const sig = createHmac("sha1", env.TWILIO_TOKEN).update(url + [...body.keys()].sort().map((k) => k + body.get(k)).join("")).digest("base64");
+  const r = await worker.fetch(new Request(url, { method: "POST", body, headers: { "X-Twilio-Signature": sign ? sig : "nope",
+    "Content-Type": "application/x-www-form-urlencoded" } }), env, ctx);
+  await settle();
+  return { status: r.status, text: await r.text() };
+};
+
 await say("yo jarvis, my name is Sam and my best friend is Ali");
 let r = await say("remind me in 2 minutes to finish my math homework");
 assert.ok(r.tools.includes("set_reminder:ok"), "reminder tool used");
@@ -62,6 +86,10 @@ assert.ok(mems.some((m) => /Ali/.test(m.text)), "learned best friend");
 sql.prepare("update reminders set due=? where done=0").run(Date.now() / 1000 - 5);
 await worker.scheduled({}, env, ctx); await settle();
 const notes = await (await call("/api/poll?after=0")).json();
+const texted = twilioSent.filter((x) => x.url.endsWith("Messages.json")), called = twilioSent.filter((x) => x.url.endsWith("Calls.json"));
+assert.ok(texted.some((x) => x.To === "+14165550123" && /math/.test(x.Body)), "reminder texted");
+assert.ok(called.some((x) => /math/.test(x.Twiml) && /<Gather input="speech"/.test(x.Twiml)), "reminder called and listens");
+assert.ok(twilioSent.some((x) => x.url.endsWith("IncomingPhoneNumbers/PN1.json") && x.VoiceUrl === "https://example/twilio/voice"), "webhooks configured");
 console.log("\nNOTIFICATIONS:", notes.map((n) => `${n.kind}: ${n.title} - ${n.body}`));
 assert.ok(notes.some((n) => n.kind === "reminder" && /math/.test(n.body)), "reminder fired");
 
@@ -69,6 +97,18 @@ assert.ok(notes.some((n) => n.kind === "reminder" && /math/.test(n.body)), "remi
 const c = await (await call("/api/checkin", {})).json();
 console.log("\nCHECK-IN CALL:", c.text);
 assert.ok(c.text.length > 5);
+assert.ok(twilioSent.filter((x) => x.url.endsWith("Calls.json")).length > called.length, "check-in placed a real call");
+
+// texting and talking back on a call
+assert.equal((await hook("twilio/sms", { From: "+14165550123", To: "+15550001111", Body: "hi" }, false)).status, 403);
+let h = await hook("twilio/sms", { From: "+14165550123", To: "+15550001111", Body: "yo what reminders do i have" });
+console.log("\nTEXT REPLY:", h.text);
+assert.match(h.text, /<Message>[^<]{3,}<\/Message>/);
+h = await hook("twilio/voice", { From: "+15550001111", To: "+14165550123", SpeechResult: "nah I'm not doing my homework" });
+console.log("\nCALL REPLY:", h.text);
+assert.match(h.text, /<Gather input="speech"[^>]*><Say voice="Polly.Brian">[^<]{3,}</);
+h = await hook("twilio/voice", { From: "+19998887777", To: "+15550001111" });
+assert.match(h.text, /isn't linked/);
 const st = await (await call("/api/state")).json();
 console.log("\nmodel:", st.status.local.model, "| free AI used today ~", sql.prepare("select neurons from usage").get().neurons.toFixed(0), "neurons of 10000");
 console.log("\nCLOUD HARNESS OK");
