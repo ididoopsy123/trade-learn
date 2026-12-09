@@ -12,7 +12,7 @@ sql.exec(readFileSync("schema.sql", "utf8"));
 const stmt = (q) => ({ q, args: [], bind(...a) { this.args = a; return this; },
   async all() { return { results: sql.prepare(this.q).all(...this.args) }; },
   async first() { return sql.prepare(this.q).get(...this.args) ?? null; },
-  async run() { const r = sql.prepare(this.q).run(...this.args); return { meta: { last_row_id: Number(r.lastInsertRowid) } }; } });
+  async run() { const r = sql.prepare(this.q).run(...this.args); return { meta: { last_row_id: Number(r.lastInsertRowid), changes: Number(r.changes) } }; } });
 const DB = { prepare: stmt, async batch(list) { for (const s of list) await s.run(); } };
 const AI = { async run(model, body) {
   const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCOUNT}/ai/run/${model}`,
@@ -63,6 +63,13 @@ globalThis.fetch = async (url, init = {}) => {
 };
 assert.equal((await call("/api/settings", { phone_number: "416 555 0123" })).status, 200);
 assert.equal((await (await call("/api/settings")).json()).phone_number, "+14165550123");
+await settle();
+let intro = twilioSent.filter((x) => x.url.endsWith("Calls.json"));
+console.log("\nINTRO CALL:", intro[0]?.Twiml.match(/<Say[^>]*>([^<]*)/)?.[1]);
+assert.equal(intro.length, 1, "intro call placed once on registering");
+await call("/api/settings", { phone_number: "+1 416 555 0123" }); await settle();
+await worker.scheduled({}, env, ctx); await settle();
+assert.equal(twilioSent.filter((x) => x.url.endsWith("Calls.json")).length, 1, "no second intro for the same number");
 assert.equal((await call("/api/settings", { phone_number: "12" })).status, 400);
 const hook = async (path, fields, sign = true) => {
   const url = "https://example/" + path, body = new URLSearchParams(fields);

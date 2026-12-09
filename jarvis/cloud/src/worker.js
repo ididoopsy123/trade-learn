@@ -516,6 +516,33 @@ async function twilioSetup(env) {
   await run(env, "insert into meta(k,v) values('twilio_hooks',?) on conflict(k) do update set v=excluded.v", env.TWILIO_FROM);
 }
 
+// first call after someone adds (or changes) their number: JARVIS introduces itself and starts talking
+async function introText(env, u) {
+  try {
+    const r = await chat(env, [{ role: "system", content: persona(u) }, { role: "user", content:
+      `This is your very first phone call with me. Introduce yourself in character: you're JARVIS, my AI. Say what you'll do: ` +
+      `call and text me reminders, call me randomly to chat, remember everything about me, and I can call or text this number anytime. ` +
+      `Then ask me ${u.s.user_name ? "how my day's going" : "my name"}. Under 60 spoken words.` }], { maxTokens: 200 });
+    if (r.content) return r.content.replace(/^["']|["']$/g, "");
+  } catch { /* fall back */ }
+  return "Yo, it's JARVIS, your new AI. I'll call and text you reminders, hit you up randomly to chat, and remember everything you tell me. " +
+    "Call or text this number anytime. So who the hell am I talking to?";
+}
+async function introCalls(env) {
+  if (!twilioReady(env)) return;
+  for (const u of await all(env, "select * from users")) {
+    u.s = { ...DEFAULTS, ...safeJSON(u.settings) };
+    if (!u.s.phone_number || !u.s.real_calls) continue;
+    // claim atomically: a settings save and the cron can race, only the one that changes the row calls
+    const claim = await env.DB.prepare("insert into meta(k,v) values(?,?) on conflict(k) do update set v=excluded.v where meta.v is not excluded.v")
+      .bind(`intro:${u.id}`, u.s.phone_number).run();
+    if (!claim.meta.changes) continue;
+    const text = await introText(env, u);
+    await addMessage(env, u, await latestConversation(env, u), "assistant", text);
+    await callUser(env, u, text);
+  }
+}
+
 // ------------------------------------------------------------------ notifications, cron
 const PRIORITY = { reminder: 5, event: 5, checkin: 5, system: 4 };
 async function notify(env, u, kind, title, body) {
@@ -572,7 +599,7 @@ function nextCheckin(u, from = now()) {
 }
 async function cron(env) {
   const t = now();
-  try { await twilioSetup(env); } catch (e) { console.log("twilio setup", e.message); }
+  try { await twilioSetup(env); await introCalls(env); } catch (e) { console.log("twilio setup", e.message); }
   for (const u of await all(env, "select * from users")) {
     u.s = { ...DEFAULTS, ...safeJSON(u.settings) };
     try {
@@ -657,7 +684,10 @@ async function api(req, env, ctx, url, u) {
     return new Response(readable, { headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-store" } });
   }
   if (p === "/api/settings") {
-    if (m === "POST") await saveSettings(env, u, Object.fromEntries(Object.entries(await body()).filter(([k]) => k in DEFAULTS)));
+    if (m === "POST") {
+      await saveSettings(env, u, Object.fromEntries(Object.entries(await body()).filter(([k]) => k in DEFAULTS)));
+      if (u.s.phone_number) ctx.waitUntil(introCalls(env).catch((e) => console.log("intro", e.message)));
+    }
     return json(u.s);
   }
   if (m === "GET" && p === "/api/tools") return json([]);
