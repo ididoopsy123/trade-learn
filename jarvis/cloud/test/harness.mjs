@@ -113,7 +113,7 @@ console.log("\nTEXT REPLY:", h.text);
 assert.match(h.text, /<Message>[^<]{3,}<\/Message>/);
 h = await hook("twilio/voice", { From: "+15550001111", To: "+14165550123", SpeechResult: "nah I'm not doing my homework" });
 console.log("\nCALL REPLY:", h.text);
-assert.match(h.text, /<Gather input="speech"[^>]*><Say voice="Polly.Brian">[^<]{3,}</);
+assert.match(h.text, /<Gather input="speech"[^>]*><Say voice="Polly.Brian-Neural">[^<]{3,}</);
 h = await hook("twilio/voice", { From: "+19998887777", To: "+15550001111" });
 assert.match(h.text, /isn't linked/);
 const st = await (await call("/api/state")).json();

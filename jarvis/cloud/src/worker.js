@@ -449,7 +449,7 @@ async function twilio(env, path, params, method = "POST") {
   return d;
 }
 const xml = (t) => String(t).replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" })[c]);
-const VOICE = "Polly.Brian"; // British male, the classic JARVIS sound
+const VOICE = "Polly.Brian-Neural"; // British male neural voice: the smooth JARVIS sound
 // speak, then listen for the answer; the answer comes back to /twilio/voice and the loop continues
 function twimlTalk(env, text) {
   const hook = new URL("twilio/voice", env.APP_URL).href;

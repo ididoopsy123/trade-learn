@@ -87,8 +87,12 @@ const speaker = {
   pickVoice() {
     const vs = speechSynthesis.getVoices();
     const want = S.settings.voice_name;
+    const smooth = (v) => /Natural|Premium|Enhanced|Neural|Online/i.test(v.name); // high-quality voices, not the robotic defaults
+    const male = (v) => /Daniel|UK English Male|Ryan|George|Arthur|Oliver|Thomas|Brian/i.test(v.name);
+    const gb = (v) => /en-GB/i.test(v.lang);
     return vs.find((v) => v.name === want) ||
-      vs.find((v) => /Daniel|UK English Male|Ryan|George|Arthur|Oliver/i.test(v.name) && /en-GB/i.test(v.lang)) ||
+      vs.find((v) => gb(v) && male(v) && smooth(v)) || vs.find((v) => gb(v) && smooth(v)) ||
+      vs.find((v) => male(v) && gb(v)) || vs.find((v) => /^en/i.test(v.lang) && smooth(v)) ||
       vs.find((v) => /en-GB/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang)) || null;
   },
   feed(text) {
@@ -104,7 +108,7 @@ const speaker = {
     text = String(text).replace(/[*_`#>]+/g, "").replace(/https?:\/\/\S+/g, "the link").trim();
     if (!text || !this.enabled() || /^[{[]/.test(text)) return;
     const u = new SpeechSynthesisUtterance(text);
-    u.voice = this.pickVoice(); u.rate = 1.04; u.pitch = 0.95;
+    u.voice = this.pickVoice(); u.rate = 1.0; u.pitch = 1.0;
     u.onstart = () => setState("speaking");
     u.onend = u.onerror = () => {
       this.live = this.live.filter((x) => x !== u);
