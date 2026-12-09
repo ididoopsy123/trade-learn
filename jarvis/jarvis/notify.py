@@ -1,5 +1,7 @@
 """Notification bus: persisted, pushed to open UIs (SSE), and to the OS when no UI is open."""
-import json, logging, platform, queue, shutil, subprocess, threading, time
+import json, logging, platform, queue, shutil, subprocess, threading, time, urllib.request
+
+from . import config
 
 log = logging.getLogger("jarvis.notify")
 
@@ -37,6 +39,8 @@ class Bus:
               "ts": time.time()}
         if self.broadcast(ev) == 0:
             desktop(title, body)
+        if config.get(self.db, "ntfy_topic"):
+            threading.Thread(target=phone, args=(self.db, kind, title, body), daemon=True).start()
         log.info("notify [%s] %s: %s", kind, title, body)
         return nid
 
@@ -60,3 +64,27 @@ def desktop(title, body):
             subprocess.Popen(["notify-send", "-a", "JARVIS", title, body])
     except Exception as e:
         log.info("desktop notification failed: %s", e)
+
+
+PRIORITY = {"reminder": 5, "event": 5, "system": 4}  # ntfy: 5 = urgent (loud, long vibration), 3 = normal
+
+
+def phone(db, kind, title, body, retries=3):
+    """Push to the user's phone through ntfy (free app). Returns None on success, else the error text."""
+    topic = config.get(db, "ntfy_topic").strip()
+    if not topic:
+        return "no phone topic set"
+    msg = {"topic": topic, "title": title, "message": body or title, "priority": PRIORITY.get(kind, 3),
+           "tags": [{"reminder": "alarm_clock", "event": "calendar", "system": "warning"}.get(kind, "robot")]}
+    err = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(config.get(db, "ntfy_server").rstrip("/"), data=json.dumps(msg).encode(),
+                                         headers={"Content-Type": "application/json"}, method="POST")
+            urllib.request.urlopen(req, timeout=10).close()
+            return None
+        except Exception as e:  # offline: retry a little later so the alert isn't lost to a blip
+            err = str(e)
+            log.warning("phone push failed (attempt %d): %s", attempt + 1, e)
+            time.sleep(5 * (attempt + 1) if attempt + 1 < retries else 0)
+    return err

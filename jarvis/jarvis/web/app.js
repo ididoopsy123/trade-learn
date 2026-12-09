@@ -158,7 +158,8 @@ const ear = {
       this.on = false;
       if (this.want) setTimeout(() => this.start(), this.errors ? Math.min(15000, 1500 * this.errors) : 200);
     };
-    if (S.settings.wake_word) this.start();
+    // phones: always-on listening drains battery and stops when the screen locks, so it's tap-to-talk there
+    if (S.settings.wake_word && !matchMedia("(pointer: coarse)").matches) this.start();
   },
   start() { if (!this.rec || this.on) return; this.want = true; try { this.rec.start(); } catch { /* already starting */ } },
   stop() { this.want = false; try { this.rec && this.rec.stop(); } catch { /* not running */ } },
@@ -474,6 +475,17 @@ $("#voice-test").onclick = () => {
   speaker.say("At your service. All systems are running normally.");
   S.settings.voice_name = prev; S.settings.speak_replies = prevSpeak;
 };
+$("#phone-test").onclick = async () => {
+  const t = $("#ntfy-topic");
+  if (!t.value) t.value = "jarvis-" + crypto.getRandomValues(new Uint32Array(2)).join("").slice(0, 14);
+  $("#phone-status").textContent = "Sending…";
+  try {
+    await api("/api/settings", { method: "POST", body: { ntfy_topic: t.value, ntfy_server: $("[name=ntfy_server]").value } });
+    S.settings.ntfy_topic = t.value;
+    const r = await api("/api/phone/test", { method: "POST" });
+    $("#phone-status").textContent = r.ok ? `Sent. Subscribe to "${t.value}" in the ntfy app if you haven't.` : "Failed: " + r.error;
+  } catch (err) { $("#phone-status").textContent = err.message; }
+};
 $("#sync-now").onclick = async () => {
   $("#sync-status").textContent = "Syncing…";
   const r = await api("/api/calendar/sync", { method: "POST" }).catch((e) => ({ e: { ok: false, error: e.message } }));
@@ -493,6 +505,7 @@ document.addEventListener("keydown", (e) => {
 });
 document.addEventListener("click", () => {
   if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+  if ("speechSynthesis" in window) speechSynthesis.speak(new SpeechSynthesisUtterance("")); // iOS only speaks after a tap
 }, { once: true });
 setInterval(() => { $("#clock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }, 1000);
 setInterval(refreshStatus, 30000);

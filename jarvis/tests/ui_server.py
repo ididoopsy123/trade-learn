@@ -7,7 +7,8 @@ from jarvis import agent, config, db as dbmod, monitor, notify, server
 
 fake = Fake()
 db = dbmod.DB(Path(tempfile.mkdtemp()) / "j.db")
-config.update(db, {"ollama_url": fake.url, "user_name": "Hassan", "location": "", "wake_word": True})
+config.update(db, {"ollama_url": fake.url, "user_name": "Hassan", "location": "", "wake_word": True,
+                    "ntfy_server": fake.url})
 ctx = agent.Context(db, notify.Bus(db))
 mon = monitor.Monitor(ctx, interval=1)
 app = server.App(ctx, mon)

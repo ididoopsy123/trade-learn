@@ -10,6 +10,7 @@ from .agent import respond
 log = logging.getLogger("jarvis.server")
 WEB = Path(__file__).parent / "web"
 MAX_BODY = 1_000_000
+mimetypes.add_type("application/manifest+json", ".webmanifest")
 
 
 class HTTPError(Exception):
@@ -76,7 +77,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _check(self, query):
         host = (self.headers.get("Host") or "").split(":")[0]
-        if host not in ("127.0.0.1", "localhost"):
+        # .ts.net = Tailscale HTTPS (phone access); those names can't be pointed at us by other sites
+        if host not in ("127.0.0.1", "localhost") and not host.endswith(".ts.net"):
             raise HTTPError(403, "bad host")
         given = self.headers.get("X-Jarvis-Token") or query.get("token", [""])[0]
         if not secrets.compare_digest(given, self.app.token):
@@ -260,6 +262,11 @@ class Handler(BaseHTTPRequestHandler):
         self.app.ctx.bus.push("briefing", "Briefing", build_briefing(self.app.ctx.db))
         return {"ok": True}
 
+    def r_phone_test(self, q):
+        from .notify import phone
+        err = phone(self.app.ctx.db, "reminder", "JARVIS test", "Phone alerts are working.", retries=1)
+        return {"ok": err is None, "error": err}
+
     def r_usage(self, q):
         import datetime as dt
         start = dt.datetime.now().replace(day=1, hour=0, minute=0, second=0, microsecond=0).timestamp()
@@ -293,6 +300,7 @@ ROUTES = [
     ("POST", r"/api/calendar/sync", Handler.r_sync),
     ("POST", r"/api/briefing", Handler.r_briefing),
     ("GET", r"/api/usage", Handler.r_usage),
+    ("POST", r"/api/phone/test", Handler.r_phone_test),
 ]
 
 

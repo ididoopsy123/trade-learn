@@ -66,6 +66,8 @@ class Fake:
                 fake.requests.append((self.path, req))
                 if fake.fail:
                     return self._json({"error": "down"}, 500)
+                if self.path == "/":  # ntfy publish
+                    return self._json({"id": "x"})
                 if self.path == "/api/embed":
                     return self._json({"embeddings": [bow_embed(req["input"])]})
                 if self.path == "/api/chat":

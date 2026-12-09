@@ -12,6 +12,8 @@
 | Calendar | Local events + read-only ICS feed sync with RRULE expansion | Works with Google/Outlook/iCloud without OAuth apps or keys | Google API OAuth (needs a cloud project per user) |
 | Information | Open-Meteo, RSS, Wikipedia, DuckDuckGo instant answers; cached, stale copy served when offline | No keys, no cost | Paid search APIs |
 | Computer control | Tool permissions allow/ask/deny; approval dialog answerable by voice; files confined to home; http(s) links only | Useful, with the dangerous actions gated | Unrestricted shell |
+| Phone access | Tailscale (free) + `tailscale serve` HTTPS; installable web app | Works away from home, real HTTPS (phones require it for the mic), no port forwarding, Tailscale login is the access control | Native apps (app store, Mac for iOS builds), opening a port to the internet |
+| Phone alerts | ntfy push (free app, JSON publish, urgent priority for reminders/events, retries when offline) | Rings even when the app is closed, no account or cost | Twilio calls/SMS (paid), Firebase (developer account per user) |
 | Security | 127.0.0.1 only, per-install token header, Host check (DNS rebinding), no CORS | Other websites can't drive your assistant | Open port |
 | Small-model robustness | Retries; falls back to no-tools if a model lacks tool support; accepts tool calls written as JSON text; strips `<think>` blocks | Local models are less disciplined than cloud ones | |
 

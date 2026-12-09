@@ -112,6 +112,9 @@ const MOCK = () => {
   await page.waitForSelector("#perm-list select");
   await page.fill("[name=location]", "Toronto");
   await page.selectOption("select[data-tool=open_app]", "ask");
+  await page.click("#phone-test");
+  await page.waitForFunction(() => /Sent|Failed/.test(document.querySelector("#phone-status").textContent));
+  check((await page.textContent("#phone-status")).startsWith("Sent"), "phone test alert sends and saves a random topic");
   await page.screenshot({ path: `${out}/settings.png` });
   await page.click("#settings-form button[type=submit]");
   await page.waitForFunction(() => document.querySelector("#save-status").textContent === "Saved.");
@@ -125,12 +128,14 @@ const MOCK = () => {
   check((await page.locator(".msg.user").count()) >= 5, "conversation history restored after reload");
 
   // mobile layout
-  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   await phone.addInitScript(MOCK);
   await phone.goto(base);
   await phone.waitForSelector(".msg");
   const overflow = await phone.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   check(!overflow, "no horizontal overflow on phone");
+  check(await phone.evaluate(() => !window.__recs[0]?.running), "phone doesn't auto-start always-on listening");
+  check(await phone.evaluate(() => fetch("/static/manifest.webmanifest").then((r) => r.ok)), "installable app manifest served");
   await phone.screenshot({ path: `${out}/phone.png` });
 
   check(errors.length === 0, "no JS errors" + (errors.length ? ": " + errors.join(" | ") : ""));

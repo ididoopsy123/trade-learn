@@ -294,6 +294,27 @@ class Misc(unittest.TestCase):
         self.assertIn("disk_free_gb", s)
 
 
+class Phone(Base):
+    def test_alerts_reach_phone_with_priority(self):
+        config.update(self.db, {"ntfy_topic": "jarvis-test-topic", "ntfy_server": self.fake.url})
+        self.ctx.bus.push("reminder", "Reminder", "call mom")
+        for _ in range(100):
+            sent = [r for p, r in self.fake.requests if p == "/"]
+            if sent:
+                break
+            time.sleep(0.02)
+        self.assertEqual(sent[0]["topic"], "jarvis-test-topic")
+        self.assertEqual((sent[0]["message"], sent[0]["priority"]), ("call mom", 5))
+
+    def test_no_topic_no_push_and_offline_reports_error(self):
+        self.ctx.bus.push("reminder", "Reminder", "x")
+        time.sleep(0.1)
+        self.assertFalse([p for p, _ in self.fake.requests if p == "/"])
+        config.update(self.db, {"ntfy_topic": "t", "ntfy_server": "http://127.0.0.1:%d" % free_port()})
+        from jarvis.notify import phone
+        self.assertIsNotNone(phone(self.db, "event", "a", "b", retries=1))
+
+
 class Server(Base):
     def setUp(self):
         super().setUp()
@@ -334,6 +355,10 @@ class Server(Base):
         self.assertIn(self.app.token, html)
         self.assertEqual(self.req("/api/state", token=False)[0], 403)
         self.assertEqual(self.req("/api/state", host="evil.example:8765")[0], 403)
+        self.assertEqual(self.req("/api/state", host="my-pc.tail1234.ts.net")[0], 200)  # Tailscale phone access
+        self.assertEqual(self.req("/api/state", host="my-pc.tail1234.ts.net", token=False)[0], 403)
+        self.assertIn("manifest+json", urllib.request.urlopen(
+            f"http://127.0.0.1:{self.port}/static/manifest.webmanifest").headers["Content-Type"])
         self.assertEqual(self.req("/static/../server.py", token=False)[0], 404)
         self.assertEqual(self.req("/api/state")[0], 200)
 

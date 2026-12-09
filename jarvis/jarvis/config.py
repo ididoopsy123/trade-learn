@@ -24,6 +24,8 @@ DEFAULTS = {
     "speak_replies": True,
     "wake_word": True,
     "voice_name": "",
+    "ntfy_topic": "",              # phone alerts: secret topic name in the free ntfy app
+    "ntfy_server": "https://ntfy.sh",
     "allowed_commands": [],        # shell commands that run without asking
     "permissions": {},             # tool name -> allow | ask | deny (overrides tool defaults)
 }

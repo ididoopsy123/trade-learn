@@ -28,6 +28,24 @@ Your browser opens at <http://127.0.0.1:8765>. Allow the microphone when asked. 
 
 **Start with your computer** (so reminders and alerts work all day): run `python -m jarvis --install-autostart` once. It then starts silently at login; open <http://127.0.0.1:8765> any time. Undo with `--remove-autostart`.
 
+## On your phone
+
+The brain stays on your computer (phones are too small to run it), so your phone works as a remote for it. **Your computer has to be on with JARVIS running**, so turn on autostart (above). Everything here is free.
+
+**1. Use JARVIS from your phone, anywhere**
+1. Install **Tailscale** (tailscale.com, free) on your computer and your phone, and sign in to both with the same account.
+2. On the computer, run once: `tailscale serve --bg 8765`. If it asks you to enable HTTPS, follow its link and click Enable. It prints an address like `https://my-pc.tail1234.ts.net`.
+3. On the phone, open that address (Chrome on Android, Safari on iPhone), allow the microphone, and **Add to Home Screen**. It now opens like an app.
+
+On the phone it's tap-to-talk: tap the orb, speak, and it answers out loud. The "Jarvis" wake word is computer-only, because phones stop the microphone when the screen locks. Only devices signed in to your Tailscale account can reach your JARVIS, so your friend's phone reaches theirs and yours reaches yours.
+
+**2. Alerts that ring your phone**
+1. Install the free **ntfy** app (Android or iPhone).
+2. In JARVIS, open Settings → Phone alerts → **Save & send test**. It picks a secret topic name for you.
+3. In the ntfy app, tap **+** and subscribe to exactly that name. The test alert arrives.
+
+Reminders and event alerts are sent as *urgent*: loud, long vibration. On Android, ntfy's settings can also keep urgent alerts ringing and let them through Do Not Disturb. Briefings and system warnings arrive as normal notifications.
+
 ## Talking to it
 
 - Say **"Jarvis, …"** in one breath ("Jarvis, remind me in 20 minutes to check the oven"), or say "Jarvis", wait for the chime, then speak.
@@ -77,14 +95,17 @@ Alerts appear in the page and are spoken when it is open, and come as a desktop 
 | Slow replies | Use `llama3.2:3b` (Settings → Chat model). The first reply after startup loads the model, so it is always slower. |
 | Voice note about the speech service | Chrome/Edge speech recognition uses an online service; typing works offline. Newer Chrome versions recognise on-device, and JARVIS uses that when available. |
 | Mic blocked | Click the lock icon in the address bar → allow microphone |
+| Phone can't connect | Computer asleep or JARVIS not running; check Tailscale is on (connected) on both |
+| No phone alerts | Topic name in the ntfy app must match Settings exactly; tap Save & send test |
+| iPhone mic doesn't work from the home-screen icon | Open the same address in Safari instead |
 | Port in use | `python -m jarvis --port 8777` |
 
 ## For developers
 
 ```
-python -m unittest discover tests        # backend: 30 tests
+python -m unittest discover tests        # backend: 32 tests
 python tests/ui_server.py 8799 &         # live server against a scripted model
-node tests/ui_test.js 8799 /tmp          # 21 browser checks (needs playwright)
+node tests/ui_test.js 8799 /tmp          # 25 browser checks (needs playwright)
 ```
 
 Design decisions are in [DECISIONS.md](DECISIONS.md).
