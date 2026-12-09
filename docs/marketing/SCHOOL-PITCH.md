@@ -15,6 +15,16 @@ Started Dec 9, 2026. Goal: one free classroom pilot, then a paid licence. No pri
 |---|---|---|---|---|
 | Dec 9 | Canadian Foundation for Economic Education | mail@cfee.org (CFEE's own 2024 survey) | `utm_campaign=cfee` | Sent. Follow up once on Dec 19 if no reply, then stop. |
 
+## Confirmed on the organization's own site (Dec 9), ready to send
+Waiting for a business mailing address: CASL (Canada) and CAN-SPAM (US) both require one in every commercial email.
+
+| Organization | Address | Where it's published | Fit |
+|---|---|---|---|
+| University of Waterloo, School of Accounting and Finance | saf-flc@uwaterloo.ca | "Financial Literacy in the Classroom" page: "General inquiries and questions should be directed to" it | Works with high school teachers on financial literacy |
+| Jump$tart Coalition (US) | info@jumpstart.org | jumpstart.org footer, "Contact Us" | National financial literacy coalition with a teacher resource clearinghouse |
+
+Checked and skipped: Junior Achievement Canada (contact form only), Next Gen Personal Finance (no public address), Prosper Canada and ABC Life Literacy (adult and low-income programs, not a fit for a trading simulator; ABC lists staff only), OSC GetSmarterAboutMoney (complaints inbox for the regulator), Council for Economic Education (press inbox only).
+
 ## Next targets (not sent: no confirmed address for a relevant inbox)
 Only send to an address the organization publishes for this kind of inquiry. A guessed or off-topic inbox (for example a competition FAQ address) gets ignored and makes this look like spam.
 
