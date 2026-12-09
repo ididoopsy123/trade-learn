@@ -162,6 +162,7 @@ input[type=checkbox], input[type=radio] { width: auto; accent-color: var(--accen
 .mem-list button { background: none; border: 0; color: var(--muted); cursor: pointer; }
 .mem-list button:hover { color: var(--red); }
 
+.cloud .local-only, body:not(.cloud) .cloud-only { display: none !important; }
 @keyframes blink { 50% { opacity: .3; } }
 @keyframes slide { from { transform: translateX(20px); opacity: 0; } }
 @keyframes drawer { from { transform: translateX(40px); opacity: 0; } }

@@ -2,17 +2,25 @@
 /* JARVIS front end: conversation, voice (wake word, barge-in, streaming speech), agenda, notifications, settings. */
 
 const $ = (s, el = document) => el.querySelector(s);
-const TOKEN = window.JARVIS_TOKEN;
+const CLOUD = !!window.JARVIS_CLOUD;
+let TOKEN = window.JARVIS_TOKEN;
+if (CLOUD) { // cloud edition: each person opens their private link (?k=...) once per device
+  const k = new URLSearchParams(location.search).get("k");
+  if (k) localStorage.setItem("jarvis_key", k);
+  TOKEN = k || localStorage.getItem("jarvis_key") || "";
+  document.body.classList.add("cloud");
+}
+const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const S = { conv: null, settings: {}, status: {}, busy: false, approval: null, state: "idle" };
 
 // ------------------------------------------------------------------ api
 async function api(path, opts = {}) {
   const res = await fetch(path, {
     ...opts,
-    headers: { "Content-Type": "application/json", "X-Jarvis-Token": TOKEN, ...(opts.headers || {}) },
+    headers: { "Content-Type": "application/json", "X-Jarvis-Token": TOKEN, "X-Timezone": TZ, ...(opts.headers || {}) },
     body: opts.body && typeof opts.body !== "string" ? JSON.stringify(opts.body) : opts.body,
   });
-  if (res.status === 403) { location.reload(); throw new Error("session expired"); }
+  if (res.status === 403 && !CLOUD) { location.reload(); throw new Error("session expired"); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || res.statusText);
   return data;
@@ -229,7 +237,7 @@ async function send(text) {
   let full = "", chips = {};
   try {
     const res = await fetch("/api/chat", {
-      method: "POST", headers: { "Content-Type": "application/json", "X-Jarvis-Token": TOKEN },
+      method: "POST", headers: { "Content-Type": "application/json", "X-Jarvis-Token": TOKEN, "X-Timezone": TZ },
       body: JSON.stringify({ message: text, conversation_id: S.conv }),
     });
     if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
@@ -377,20 +385,31 @@ const toast = (n) => {
   $("#toasts").append(el);
   setTimeout(() => el.remove(), n.kind === "info" ? 3500 : 12000);
 };
-function connectStream() {
-  const es = new EventSource(`/api/stream?token=${encodeURIComponent(TOKEN)}`);
-  es.onmessage = (m) => {
-    const ev = JSON.parse(m.data);
-    if (ev.type === "hello") { $("#chip-brain").title = "Language model"; refreshStatus(); return; }
-    if (ev.type === "memory") { toast({ kind: "info", title: "Noted", body: ev.facts.join(" ") }); return; }
-    if (ev.type !== "notification") return;
-    toast(ev); chime(true);
-    const feed = $("#feed"); $(".empty", feed)?.remove(); feed.prepend(feedItem({ ...ev, read: 0 }));
-    if (ev.speak) speaker.say(`${ev.title}. ${ev.body || ""}`);
-    if (document.hidden && "Notification" in window && Notification.permission === "granted") new Notification(ev.title, { body: ev.body });
-    refreshAgenda();
+function onEvent(ev) {
+  if (ev.type === "hello") { refreshStatus(); return; }
+  if (ev.type === "memory") { toast({ kind: "info", title: "Noted", body: ev.facts.join(" ") }); return; }
+  if (ev.type !== "notification") return;
+  chime(true);
+  const feed = $("#feed"); $(".empty", feed)?.remove(); feed.prepend(feedItem({ ...ev, read: 0 }));
+  if (ev.kind === "checkin") { addMsg("assistant", ev.body); speaker.say(ev.body); } // JARVIS started a conversation
+  else { toast(ev); if (ev.speak !== false) speaker.say(`${ev.title}. ${ev.body || ""}`); }
+  if (document.hidden && "Notification" in window && Notification.permission === "granted") new Notification(ev.title, { body: ev.body });
+  refreshAgenda();
+}
+async function connectStream() {
+  if (!CLOUD) {
+    const es = new EventSource(`/api/stream?token=${encodeURIComponent(TOKEN)}`);
+    es.onmessage = (m) => onEvent(JSON.parse(m.data));
+    es.onerror = () => { $("#chip-brain").className = "chip bad"; $("#chip-brain").textContent = "JARVIS: reconnecting…"; };
+    return;
+  }
+  let last = (await api("/api/last-notification").catch(() => ({ id: 0 }))).id;
+  S.poll = async () => {
+    try {
+      for (const n of await api(`/api/poll?after=${last}`)) { last = Math.max(last, n.id); onEvent({ ...n, type: "notification" }); }
+    } catch { /* offline for a moment */ }
   };
-  es.onerror = () => { $("#chip-brain").className = "chip bad"; $("#chip-brain").textContent = "JARVIS: reconnecting…"; };
+  setInterval(S.poll, 15000);
 }
 
 // ------------------------------------------------------------------ drawers
@@ -486,6 +505,11 @@ $("#phone-test").onclick = async () => {
     $("#phone-status").textContent = r.ok ? `Sent. Subscribe to "${t.value}" in the ntfy app if you haven't.` : "Failed: " + r.error;
   } catch (err) { $("#phone-status").textContent = err.message; }
 };
+$("#call-now").onclick = async () => {
+  $("#call-status").textContent = "Dialing…";
+  try { await api("/api/checkin", { method: "POST" }); $("#call-status").textContent = ""; S.poll && S.poll(); }
+  catch (err) { $("#call-status").textContent = err.message; }
+};
 $("#sync-now").onclick = async () => {
   $("#sync-status").textContent = "Syncing…";
   const r = await api("/api/calendar/sync", { method: "POST" }).catch((e) => ({ e: { ok: false, error: e.message } }));
@@ -523,7 +547,7 @@ setInterval(refreshAgenda, 60000);
       addMsg("assistant", `Good to see you${name ? ", " + name : ""}. Say “Jarvis” or type below. ${st.settings.user_name ? "" : "Open Settings to tell me your name and city."}`.trim());
     }
     if (st.notifications.length) api("/api/notifications/read", { method: "POST" });
-  } catch (err) { addMsg("assistant", "I can't reach my core service: " + err.message, "error"); }
+  } catch (err) { addMsg("assistant", CLOUD ? err.message : "I can't reach my core service: " + err.message, "error"); }
   connectStream();
   ear.init();
   refreshStatus();

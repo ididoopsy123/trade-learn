@@ -86,6 +86,21 @@ Alerts appear in the page and are spoken when it is open, and come as a desktop 
 - **Spending:** cloud fallback is off. If you turn it on (for example Google Gemini's free tier, via its OpenAI-compatible endpoint), JARVIS tracks every call and refuses cloud calls once either the monthly CAD budget or the daily request cap is reached. Spend shows in the top bar.
 - Everything lives in `~/.jarvis/` (`jarvis.db` plus logs). Back up that folder to keep your memories. Delete it to start fresh.
 
+## Cloud edition (no PC needed, free)
+
+`cloud/` runs JARVIS on Cloudflare's free tier (Workers + D1 database + Workers AI), so it works 24/7 with your PC off.
+
+- **Each person gets a private link** (`https://<worker>.workers.dev/?k=<key>`). Open it once on your phone, then Share → Add to Home Screen. Don't share your link: it *is* your login.
+- **Phone "calls"**: install the free **ntfy** app, tap +, and subscribe to your topic (shown in Settings). Reminders, event alerts and JARVIS's random check-in calls arrive as urgent notifications; tap one to open JARVIS and talk back.
+- **Random calls**: a few times a day (10am–9pm your time) JARVIS pings you with a question to learn more about you. Turn it off or change how many in Settings → Random calls, or hit "Call me now".
+- **Personality**: foul-mouthed and roasts you when you slack, but it won't use slurs and drops the act if you're actually upset.
+- **Free limits**: about 10,000 AI "neurons" a day shared by everyone (roughly 150–200 messages). Past ~70% it switches to a smaller, faster model; if it runs out it says so until midnight UTC. Nothing is ever billed: the account has no paid plan.
+- **Not in the cloud**: computer control, ICS calendar sync and the system panel (those need the PC edition).
+
+Deploy (developers): `cd cloud && npm install && npx wrangler d1 execute jarvis-db --remote --file schema.sql && npx wrangler deploy`.
+Add a user: `npx wrangler d1 execute jarvis-db --remote --command "insert into users(key,settings,created) values('<random 32 chars>','{\"ntfy_topic\":\"jarvis-<random>\"}',unixepoch())"`.
+Tests: `npm test` (time math offline; the conversation harness needs `CF_ACCOUNT` and Cloudflare API access).
+
 ## Troubleshooting
 
 | Problem | Fix |

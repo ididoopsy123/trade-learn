@@ -1,7 +1,6 @@
 {
   "name": "JARVIS",
   "short_name": "JARVIS",
-  "start_url": "/",
   "display": "standalone",
   "background_color": "#04070c",
   "theme_color": "#04070c",

@@ -20,8 +20,8 @@
   <div class="brand"><span class="mark" aria-hidden="true"></span>J.A.R.V.I.S.</div>
   <div class="chips" aria-live="polite">
     <span class="chip" id="chip-brain" title="Language model">Brain: …</span>
-    <span class="chip" id="chip-net" title="Internet">Net: …</span>
-    <span class="chip" id="chip-cost" title="Cloud spend this month">$0.00</span>
+    <span class="chip local-only" id="chip-net" title="Internet">Net: …</span>
+    <span class="chip local-only" id="chip-cost" title="Cloud spend this month">$0.00</span>
   </div>
   <div class="top-right">
     <time id="clock"></time>
@@ -81,8 +81,8 @@
   <aside class="panel" id="side" aria-label="Status">
     <h2>Notifications <button class="link" id="btn-briefing" title="Hear today's briefing">Briefing</button></h2>
     <ul id="feed" class="feed"></ul>
-    <h2>System</h2>
-    <dl id="sys" class="sys"></dl>
+    <h2 class="local-only">System</h2>
+    <dl id="sys" class="sys local-only"></dl>
   </aside>
 </main>
 
@@ -129,7 +129,7 @@
       <label>ntfy server <input name="ntfy_server"></label>
       <div class="row"><button type="button" class="btn" id="phone-test">Save &amp; send test</button><span class="hint" id="phone-status"></span></div>
     </fieldset>
-    <fieldset><legend>Brain (local, free)</legend>
+    <fieldset class="local-only"><legend>Brain (local, free)</legend>
       <label>Ollama address <input name="ollama_url"></label>
       <label>Chat model <select name="llm_model" id="model-select"><option value="">Automatic</option></select></label>
       <label>Memory embedding model <input name="embed_model"></label>
@@ -138,16 +138,22 @@
     <fieldset><legend>Schedule &amp; briefing</legend>
       <label class="check"><input type="checkbox" name="briefing_enabled"> Daily briefing</label>
       <label>Briefing time <input name="briefing_time" type="time"></label>
-      <label>Calendar feeds (ICS links, one per line) <textarea name="ics_urls" rows="2" placeholder="Google Calendar → Settings → Secret address in iCal format"></textarea></label>
-      <button type="button" class="btn" id="sync-now">Sync calendars now</button> <span class="hint" id="sync-status"></span>
-      <label class="check"><input type="checkbox" name="health_alerts"> Alert me about low battery, disk or memory</label>
-      <label>News feeds (RSS, one per line) <textarea name="news_feeds" rows="2"></textarea></label>
+      <label class="local-only">Calendar feeds (ICS links, one per line) <textarea name="ics_urls" rows="2" placeholder="Google Calendar → Settings → Secret address in iCal format"></textarea></label>
+      <div class="local-only"><button type="button" class="btn" id="sync-now">Sync calendars now</button> <span class="hint" id="sync-status"></span></div>
+      <label class="check local-only"><input type="checkbox" name="health_alerts"> Alert me about low battery, disk or memory</label>
+      <label class="local-only">News feeds (RSS, one per line) <textarea name="news_feeds" rows="2"></textarea></label>
     </fieldset>
-    <fieldset><legend>Computer control</legend>
+    <fieldset class="cloud-only"><legend>Random calls</legend>
+      <p class="hint">JARVIS hits you up at random times between 10am and 9pm to chat and learn more about you. Each one rings your phone through ntfy.</p>
+      <label class="check"><input type="checkbox" name="checkins"> Let JARVIS call me randomly</label>
+      <label>Calls per day <input name="checkins_per_day" type="number" min="1" max="8"></label>
+      <div class="row"><button type="button" class="btn" id="call-now">Call me now</button><span class="hint" id="call-status"></span></div>
+    </fieldset>
+    <fieldset class="local-only"><legend>Computer control</legend>
       <div id="perm-list" class="perm-list"></div>
       <label>Commands that never need approval (exact text, one per line) <textarea name="allowed_commands" rows="2"></textarea></label>
     </fieldset>
-    <fieldset><legend>Cloud fallback &amp; spending limit</legend>
+    <fieldset class="local-only"><legend>Cloud fallback &amp; spending limit</legend>
       <p class="hint">Off by default. Used only when the local brain is unreachable. JARVIS refuses cloud calls once either limit is reached.</p>
       <label class="check"><input type="checkbox" name="cloud_enabled"> Enable cloud fallback</label>
       <label>API base URL (OpenAI-compatible) <input name="cloud_base_url"></label>

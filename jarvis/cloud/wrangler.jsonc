@@ -1,0 +1,13 @@
+// JARVIS cloud edition: free Cloudflare Worker + D1 + Workers AI + cron. Deploy: see README.md
+{
+  "name": "jarvis",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+  // the UI is bundled into the script (shared with the PC edition in ../jarvis/web)
+  "rules": [{ "type": "Text", "globs": ["**/web/*.js", "**/*.css", "**/*.html", "**/*.webmanifest"] },
+            { "type": "Data", "globs": ["**/*.png"] }],
+  "d1_databases": [{ "binding": "DB", "database_name": "jarvis-db", "database_id": "4810fe05-8773-4c55-8f0d-247c549e1bdf" }],
+  "ai": { "binding": "AI" },
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": { "APP_URL": "https://jarvis.hassanalmosawi7358.workers.dev/" }
+}

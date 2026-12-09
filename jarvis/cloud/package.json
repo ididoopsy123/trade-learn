@@ -1,0 +1,10 @@
+{
+  "name": "jarvis-cloud",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "test": "node test_time.mjs && node --no-warnings test/harness.mjs"
+  },
+  "devDependencies": { "esbuild": "^0.28.2", "wrangler": "^4.172.1" }
+}
