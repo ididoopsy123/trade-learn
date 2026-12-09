@@ -509,6 +509,11 @@ $("#phone-test").onclick = async () => {
     $("#phone-status").textContent = r.ok ? `Sent. Subscribe to "${t.value}" in the ntfy app if you haven't.` : "Failed: " + r.error;
   } catch (err) { $("#phone-status").textContent = err.message; }
 };
+$("#tg-connect").onclick = async () => {
+  const bot = (await api("/api/status")).telegram_bot;
+  if (!bot) { $("#tg-status").textContent = "Telegram isn't set up on the server yet."; return; }
+  location.href = `https://t.me/${bot}?start=${encodeURIComponent(localStorage.getItem("jarvis_key") || "")}`;
+};
 $("#call-now").onclick = async () => {
   $("#call-status").textContent = "Dialing…";
   try { await api("/api/checkin", { method: "POST" }); $("#call-status").textContent = ""; S.poll && S.poll(); }

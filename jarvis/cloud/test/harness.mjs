@@ -52,9 +52,14 @@ assert.match(await (await worker.fetch(new Request("https://x/"), env, ctx)).tex
 
 // fake Twilio: records what JARVIS sends, so real calls/texts are checked without spending credit
 Object.assign(env, { TWILIO_SID: "ACtest", TWILIO_TOKEN: "tok", TWILIO_FROM: "+15550001111" });
-const twilioSent = [];
+const twilioSent = [], tgSent = [];
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, init = {}) => {
+  if (String(url).startsWith("https://api.telegram.org/")) {
+    const method = String(url).split("/").pop(), body = JSON.parse(init.body || "{}");
+    tgSent.push({ method, ...body });
+    return Response.json({ ok: true, result: method === "getMe" ? { username: "test_jarvis_bot" } : true });
+  }
   if (!String(url).startsWith("https://api.twilio.com/")) return realFetch(url, init);
   const params = Object.fromEntries(new URLSearchParams(init.body ? String(init.body) : ""));
   twilioSent.push({ url: String(url), method: init.method, ...params });
@@ -71,6 +76,7 @@ await call("/api/settings", { phone_number: "+1 416 555 0123" }); await settle()
 await worker.scheduled({}, env, ctx); await settle();
 assert.equal(twilioSent.filter((x) => x.url.endsWith("Calls.json")).length, 1, "no second intro for the same number");
 assert.equal((await call("/api/settings", { phone_number: "12" })).status, 400);
+await call("/api/settings", { reminder_calls: true });
 const hook = async (path, fields, sign = true) => {
   const url = "https://example/" + path, body = new URLSearchParams(fields);
   const sig = createHmac("sha1", env.TWILIO_TOKEN).update(url + [...body.keys()].sort().map((k) => k + body.get(k)).join("")).digest("base64");
@@ -118,4 +124,30 @@ h = await hook("twilio/voice", { From: "+19998887777", To: "+15550001111" });
 assert.match(h.text, /isn't linked/);
 const st = await (await call("/api/state")).json();
 console.log("\nmodel:", st.status.local.model, "| free AI used today ~", sql.prepare("select neurons from usage").get().neurons.toFixed(0), "neurons of 10000");
+// Telegram: linking, chatting, notifications
+env.TELEGRAM_TOKEN = "123:abc";
+await worker.scheduled({}, env, ctx); await settle();
+const wh = tgSent.find((x) => x.method === "setWebhook");
+assert.equal(wh.url, "https://example/telegram");
+assert.equal((await call("/api/status")).status, 200);
+assert.equal((await (await call("/api/status")).json()).telegram_bot, "test_jarvis_bot");
+const tgHook = async (message, secret = wh.secret_token) => {
+  const r = await worker.fetch(new Request("https://example/telegram", { method: "POST", body: JSON.stringify({ message }),
+    headers: { "X-Telegram-Bot-Api-Secret-Token": secret } }), env, ctx);
+  await settle(); return r.status;
+};
+assert.equal(await tgHook({ chat: { id: 42 }, text: "hi" }, "wrong"), 403);
+await tgHook({ chat: { id: 42 }, text: "hi" });
+assert.match(tgSent.at(-1).text, /don't know you/);
+await tgHook({ chat: { id: 42 }, text: "/start " + KEY });
+assert.match(tgSent.at(-1).text, /Locked in/);
+await tgHook({ chat: { id: 42 }, text: "yo whats my best friends name" });
+console.log("\nTELEGRAM REPLY:", tgSent.at(-1).text);
+assert.ok(tgSent.at(-1).chat_id === 42 && /Ali/.test(tgSent.at(-1).text), "telegram chat works with memory");
+const smsBefore = twilioSent.filter((x) => x.url.endsWith("Messages.json")).length;
+await call("/api/reminders", { text: "drink water", when: "in 1 minute" });
+sql.prepare("update reminders set due=? where done=0").run(Date.now() / 1000 - 5);
+await worker.scheduled({}, env, ctx); await settle();
+assert.ok(tgSent.some((x) => /drink water/.test(x.text || "")), "reminder sent on telegram");
+assert.equal(twilioSent.filter((x) => x.url.endsWith("Messages.json")).length, smsBefore, "no paid SMS when telegram is linked");
 console.log("\nCLOUD HARNESS OK");

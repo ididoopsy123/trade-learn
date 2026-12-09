@@ -25,7 +25,7 @@ const SWITCH_TO_SMALL = 7000; // keep headroom for alerts, extraction and the se
 const DEFAULTS = {
   user_name: "", address: "", location: "", tz: "America/Toronto", briefing_enabled: true, briefing_time: "08:00",
   checkins: true, checkins_per_day: 3, ntfy_topic: "", ntfy_server: "https://ntfy.sh", speak_replies: true,
-  wake_word: true, voice_name: "", health_alerts: false, phone_number: "", real_calls: true, texts: true,
+  wake_word: true, voice_name: "", health_alerts: false, phone_number: "", real_calls: true, texts: true, reminder_calls: false,
 };
 
 // ------------------------------------------------------------------ small helpers
@@ -516,6 +516,61 @@ async function twilioSetup(env) {
   await run(env, "insert into meta(k,v) values('twilio_hooks',?) on conflict(k) do update set v=excluded.v", env.TWILIO_FROM);
 }
 
+// ------------------------------------------------------------------ Telegram (free texting, forever)
+const tgReady = (env) => !!env.TELEGRAM_TOKEN;
+async function tg(env, method, params) {
+  const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_TOKEN}/${method}`, { method: "POST",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify(params || {}) });
+  const d = await r.json().catch(() => ({}));
+  if (!d.ok) throw new Error(`Telegram: ${d.description || r.status}`);
+  return d.result;
+}
+async function tgSecret(env) { // webhook secret derived from the bot token, so there's nothing extra to configure
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("jarvis-hook:" + env.TELEGRAM_TOKEN));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 48);
+}
+async function tgChat(env, u) { return (await one(env, "select k from meta where k like 'tg:%' and v=?", String(u.id)))?.k.slice(3); }
+async function tgSend(env, u, text) {
+  const chat = tgReady(env) && (await tgChat(env, u));
+  if (chat) await tg(env, "sendMessage", { chat_id: chat, text: String(text).slice(0, 4000) });
+}
+async function tgSetup(env) {
+  if (!tgReady(env)) return;
+  const url = new URL("telegram", env.APP_URL).href;
+  if ((await one(env, "select v from meta where k='tg_hook'"))?.v === url + (await tgSecret(env)).slice(0, 6)) return;
+  const me = await tg(env, "getMe");
+  await tg(env, "setWebhook", { url, secret_token: await tgSecret(env), allowed_updates: ["message"] });
+  await run(env, "insert into meta(k,v) values('tg_bot',?) on conflict(k) do update set v=excluded.v", me.username);
+  await run(env, "insert into meta(k,v) values('tg_hook',?) on conflict(k) do update set v=excluded.v", url + (await tgSecret(env)).slice(0, 6));
+}
+async function telegramHook(req, env, ctx) {
+  if (!tgReady(env) || req.headers.get("X-Telegram-Bot-Api-Secret-Token") !== (await tgSecret(env))) return new Response("no", { status: 403 });
+  const msg = safeJSON(await req.text()).message;
+  const chat = msg?.chat?.id, text = String(msg?.text || "").trim();
+  if (!chat) return new Response("ok");
+  const say = (t) => tg(env, "sendMessage", { chat_id: chat, text: t }).catch((e) => console.log("tg", e.message));
+  // linking: the app's "Connect Telegram" button opens t.me/<bot>?start=<personal key>
+  const start = text.match(/^\/start\s+(\S+)/);
+  if (start) {
+    const u = await getUser(env, start[1]);
+    if (!u) { await say("That link's busted. Use the Connect Telegram button in your JARVIS app."); return new Response("ok"); }
+    await run(env, "delete from meta where k like 'tg:%' and v=?", String(u.id));
+    await run(env, "insert into meta(k,v) values(?,?) on conflict(k) do update set v=excluded.v", `tg:${chat}`, String(u.id));
+    await say(`Locked in${u.s.user_name ? ", " + u.s.user_name : ""}. Text me anytime, and I'll hit you up here too.`);
+    return new Response("ok");
+  }
+  const link = await one(env, "select v from meta where k=?", `tg:${chat}`);
+  const u = link && (await one(env, "select * from users where id=?", +link.v));
+  if (!u) { await say("I don't know you yet. Open your JARVIS app → Settings → Connect Telegram."); return new Response("ok"); }
+  u.s = { ...DEFAULTS, ...safeJSON(u.settings) };
+  if (!text) { await say("I only read text for now. Type it out, lazy."); return new Response("ok"); }
+  ctx.waitUntil((async () => {
+    await tg(env, "sendChatAction", { chat_id: chat, action: "typing" }).catch(() => {});
+    await say(await replyTo(env, ctx, u, text.slice(0, 1000)).catch(() => "My brain glitched. Try again in a minute."));
+  })());
+  return new Response("ok"); // answer Telegram fast; the reply is sent separately
+}
+
 // first call after someone adds (or changes) their number: JARVIS introduces itself and starts talking
 async function introText(env, u) {
   try {
@@ -550,10 +605,12 @@ async function notify(env, u, kind, title, body) {
   if (twilioReady(env) && u.s.phone_number) {
     try {
       const msg = kind === "checkin" ? body : `${title}: ${body}`;
-      if (u.s.texts && kind !== "checkin") await textUser(env, u, "JARVIS - " + msg);
-      if (u.s.real_calls && (kind === "checkin" || kind === "reminder")) await callUser(env, u, msg);
+      // Twilio credit is limited: texts only when Telegram (free) isn't linked, reminder calls only if asked for
+      if (u.s.texts && kind !== "checkin" && !(tgReady(env) && (await tgChat(env, u)))) await textUser(env, u, "JARVIS - " + msg);
+      if (u.s.real_calls && (kind === "checkin" || (kind === "reminder" && u.s.reminder_calls))) await callUser(env, u, msg);
     } catch (e) { console.log("twilio", e.message); }
   }
+  try { await tgSend(env, u, kind === "checkin" ? body : `${title}: ${body}`); } catch (e) { console.log("tg", e.message); }
   return phone(env, u, kind, title, body);
 }
 async function phone(env, u, kind, title, body) {
@@ -600,6 +657,7 @@ function nextCheckin(u, from = now()) {
 async function cron(env) {
   const t = now();
   try { await twilioSetup(env); await introCalls(env); } catch (e) { console.log("twilio setup", e.message); }
+  try { await tgSetup(env); } catch (e) { console.log("telegram setup", e.message); }
   for (const u of await all(env, "select * from users")) {
     u.s = { ...DEFAULTS, ...safeJSON(u.settings) };
     try {
@@ -644,7 +702,8 @@ async function status(env) {
   const spent = await spentToday(env);
   return { version: "cloud", local: { running: true, model: spent > SWITCH_TO_SMALL ? "Llama 3.1 8B" : "Llama 3.3 70B", models: [], embeddings: true },
     cloud: { enabled: false, ready: false, reason: "", spent_cad: 0, budget_cad: 0, requests_today: 0 },
-    internet: true, system: {}, calendars: {}, real_phone: twilioReady(env), free_ai_used_today_pct: Math.min(100, Math.round(spent / 100)) };
+    internet: true, system: {}, calendars: {}, real_phone: twilioReady(env),
+    telegram_bot: tgReady(env) ? (await one(env, "select v from meta where k='tg_bot'"))?.v || "" : "", free_ai_used_today_pct: Math.min(100, Math.round(spent / 100)) };
 }
 async function api(req, env, ctx, url, u) {
   const p = url.pathname, m = req.method;
@@ -735,6 +794,7 @@ export default {
         return new Response(file[0], { headers: { "Content-Type": file[1], "Cache-Control": "public, max-age=300" } });
       }
       if (url.pathname === "/api/ping") return json({ jarvis: true });
+      if (req.method === "POST" && url.pathname === "/telegram") return await telegramHook(req, env, ctx);
       if (req.method === "POST" && (url.pathname === "/twilio/voice" || url.pathname === "/twilio/sms")) return await twilioHook(req, env, ctx, url);
       if (!url.pathname.startsWith("/api/")) return new Response("not found", { status: 404 });
       const u = await getUser(env, req.headers.get("X-Jarvis-Token"));
