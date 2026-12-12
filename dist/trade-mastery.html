@@ -809,10 +809,11 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 @media (max-width: 640px) { .pro-key { flex-direction: column; align-items: stretch; } }
 
 /* ---------- beginner help layer ---------- */
-.chart-help { position: absolute; top: 34px; right: 72px; display: flex; align-items: center; gap: 6px; background: rgba(198, 244, 50, 0.12); border: 1px solid rgba(198, 244, 50, 0.375); color: #c6f432; border-radius: 20px; padding: 3px 10px 3px 4px; font: 600 0.74rem var(--f-body); cursor: pointer; z-index: 3; transition: background 0.15s, transform 0.15s; }
+/* sits in the zoom-button row (bottom-left) so it never covers prices or candle highs */
+.chart-help { position: absolute; left: 102px; bottom: 26px; height: 24px; display: flex; align-items: center; gap: 6px; background: rgba(198, 244, 50, 0.12); border: 1px solid rgba(198, 244, 50, 0.375); color: #c6f432; border-radius: 20px; padding: 3px 10px 3px 4px; font: 600 0.74rem var(--f-body); cursor: pointer; z-index: 3; transition: background 0.15s, transform 0.15s; }
 .chart-help b { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: var(--on-fill); display: grid; place-items: center; font-size: 0.72rem; }
 .chart-help:hover { background: rgba(198, 244, 50, 0.21); transform: translateY(-1px); }
-@media (max-width: 520px) { .chart-help span { display: none; } .chart-help { padding: 3px; right: 60px; } }
+@media (max-width: 520px) { .chart-help span { display: none; } .chart-help { padding: 3px; } }
 .ch-help h4 { margin: 18px 0 8px; }
 .chh-grid { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
 .chh-svg { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
@@ -1131,6 +1132,72 @@ body:has(.lesson-nav:not([hidden])) .coach-fab { display: none; }
   .has-guide-sheet .term-tabs { order: 4; }
 }
 
+/* ---------- weekly challenge + leaderboard ---------- */
+.ch-head h2, .lb-head h2 { margin: 0; }
+.ch-head-t { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ch-head p, .lb-head p { max-width: 70ch; margin: 8px 0 0; }
+.ch-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; margin-top: 14px; align-items: start; }
+.ch-box { min-height: 280px; }
+.ch-ticket h3 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 4px; }
+.ch-ticket .fld { margin-top: 10px; }
+.ch-ticket input, .ch-ticket select, .lb-join input { font-family: var(--f-mono); }
+.ch-calc { margin: 10px 0 4px; }
+.ch-go { width: 100%; margin-top: 10px; }
+.ch-err { color: var(--red); font-size: 0.86rem; margin: 8px 0 0; }
+.ch-done { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.ch-res { margin-top: 14px; }
+.ch-res-top { display: flex; gap: 16px; align-items: flex-start; }
+.ch-pts { font-size: 1rem; }
+.ch-pts .mono { font: 600 2.2rem/1 var(--f-mono); letter-spacing: -0.02em; }
+.ch-rank { margin: 8px 0 0; max-width: 62ch; }
+.ch-res h4 { margin: 18px 0 6px; }
+.ch-break { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.ch-break td { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.ch-break td:last-child { text-align: right; padding-left: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ch-break tr.up td:last-child { color: var(--green); }
+.ch-break tr.down td:last-child { color: var(--red); }
+.ch-break tr.flat td:last-child, .ch-break tr.base td:last-child { color: var(--muted); }
+.ch-break tr.tot td { border-bottom: 0; border-top: 1px solid var(--line2); font-weight: 700; padding-top: 9px; }
+.ch-break tr.tot td:last-child { color: var(--text); }
+.ch-rv { margin-top: 14px; }
+.ch-rv summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.sim-tag { display: inline-flex; align-items: center; font: 600 0.72rem var(--f-body); padding: 2px 8px; border-radius: 20px; color: var(--gold); background: var(--gold-d); border: 1px solid rgba(242, 184, 75, 0.35); white-space: nowrap; vertical-align: middle; }
+.lb-card { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: end; margin-top: 16px; padding: 14px; background: var(--panel2); border: 1px solid var(--line2); border-radius: var(--r); max-width: 420px; }
+.lb-card-top { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lb-card-n .mono { font: 600 1.6rem/1 var(--f-mono); margin-right: 6px; }
+.lb-card-n small { color: var(--muted); }
+.lb-card-r { grid-column: 1; font-weight: 600; }
+.lb-card [data-share] { grid-column: 2; grid-row: 2 / 4; }
+.lb-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.lb-tabs { margin-top: 14px; flex-wrap: wrap; }
+.lb-tabs button { display: inline-flex; align-items: center; gap: 8px; }
+.lb-tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.lb-panel { margin-top: 12px; }
+.lb-panel h3 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 0; }
+.lb-sim-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lb-sim-h h3 { margin: 0; }
+.lb-empty { padding: 12px 14px; border: 1px dashed var(--line2); border-radius: var(--r-sm); background: var(--panel2); }
+.lb-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+.lb-table th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.8rem; padding: 6px 8px; border-bottom: 1px solid var(--line2); }
+.lb-table td { padding: 8px; border-bottom: 1px solid var(--line); }
+.lb-table td:first-child, .lb-table th:first-child { width: 3ch; }
+.lb-table td:last-child, .lb-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.lb-table tr.me td { background: var(--accent-d); }
+.lb-you { margin-top: 12px; }
+.lb-opt { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.lb-opt h4 { margin: 0 0 4px; }
+.lb-join { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin-top: 8px; }
+.lb-join .fld { flex: 1 1 200px; }
+.rv-ch { margin: 12px 0 0; }
+@media (max-width: 900px) {
+  .ch-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .ch-res-top { flex-direction: column; gap: 10px; }
+  .lb-tabs button { padding: 10px 12px; }
+  .lb-table td, .lb-table th { padding: 7px 5px; }
+}
+
 </style>
 </head>
 <body class="booting">
@@ -1203,7 +1270,7 @@ window.TM_CONFIG = {
     lessonLevels: [0, 1, 2], // Academy levels that are free
     scenarios: ['A', 'F'], // free market scenarios
     testLevels: [0, 1, 2], // free knowledge tests
-    views: ['home', 'academy', 'practice', 'guided', 'portfolio', 'challenges', 'achievements', 'journal', 'tests', 'scenarios', 'lesson'],
+    views: ['home', 'academy', 'practice', 'guided', 'portfolio', 'challenges', 'achievements', 'journal', 'tests', 'scenarios', 'lesson', 'challenge', 'leaderboard'],
   },
 };
 
@@ -2436,6 +2503,13 @@ TM.Views = TM.Views || {};
       ls.set(SESSION, null);
       Auth.user = null;
       Auth.session = null;
+    },
+
+    /* call a database function (supabase/leaderboard.sql). Signed-out calls go as the anon role. */
+    async rpc(name, args = {}) {
+      if (Auth.mode() !== 'supabase') throw new Error('offline_mode');
+      if (Auth.session && Auth.session.expires_at && Date.now() / 1000 > Auth.session.expires_at - 60) await Auth._refresh();
+      return sb('/rest/v1/rpc/' + name, { method: 'POST', body: args, token: Auth.session && Auth.session.access_token });
     },
 
     /* ---------------- cloud save sync (Supabase only) ---------------- */
@@ -4951,6 +5025,7 @@ TM.Views = TM.Views || {};
           body.appendChild(wrap);
         }
         if (offer) body.appendChild(offer);
+        if (trade.mode !== 'challenge') body.appendChild(U.el('<p class="rv-ch small"><a href="#challenge">Test this plan in the weekly challenge</a> · <a href="#leaderboard">leaderboard</a></p>'));
         const actions = already
           ? [{ label: 'Close', cls: 'btn-primary' }]
           : [
@@ -4970,6 +5045,200 @@ TM.Views = TM.Views || {};
       });
     },
   });
+})();
+
+/* ---- js/core/challenge.js ---- */
+/* TRADE MASTERY — weekly challenge: one shared scenario per ISO week, scored by the decision grade.
+   The score is computed the same way here (instant practice runs and the replay) and in supabase/leaderboard.sql
+   (the official, ranked score). Everything is integer cents so both agree exactly. The ranked chart comes from the
+   server (only its history until the ranked attempt is in); series() here draws public practice charts for demo mode.
+   Simulated money only. */
+(function () {
+  'use strict';
+  const M = 2147483647;
+  const HIST = 30,
+    FWD = 24,
+    BAL = 1000000, // $10,000 in cents
+    HALF = 2; // half the bid/ask spread, cents
+  const LS = 'tradeMastery.challenge';
+
+  /* ISO week in UTC, e.g. { key: '2026-W50', n: 202650, ends: Date (next Monday 00:00 UTC) } */
+  function week(now = new Date()) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    const dow = d.getUTCDay() || 7;
+    const ends = new Date(d.getTime() + (8 - dow) * 864e5);
+    d.setUTCDate(d.getUTCDate() + 4 - dow);
+    const y = d.getUTCFullYear();
+    const w = Math.ceil(((d - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7);
+    return { key: `${y}-W${String(w).padStart(2, '0')}`, n: y * 100 + w, ends };
+  }
+  const weekN = (key) => +key.slice(0, 4) * 100 + +key.slice(6, 8);
+
+  /* 54 daily bars {o,h,l,c} in cents for a public practice chart (same shape as the server's lb_bars) */
+  function series(n) {
+    let x = (n * 48271) % M || 1;
+    const next = () => (x = (x * 48271) % M);
+    const v = 20 + (next() % 31);
+    let c = 4000 + (next() % 6001);
+    const df = [-Math.floor(v / 6), Math.floor(v / 8), Math.floor(v / 4)][next() % 3];
+    const bars = [];
+    for (let i = 0; i < HIST + FWD; i++) {
+      const drift = i < HIST ? Math.floor(v / 5) : df;
+      const o = c;
+      c = Math.max(100, o + Math.floor(((next() % 2001) * v) / 1000) - v + drift);
+      const h = Math.max(o, c) + Math.floor((next() % (v + 1)) / 2);
+      const l = Math.max(50, Math.min(o, c) - Math.floor((next() % (v + 1)) / 2));
+      bars.push({ o, h, l, c });
+    }
+    return bars;
+  }
+
+  const fromFlat = (a) => Array.from({ length: a.length / 4 }, (_, i) => ({ o: a[i * 4], h: a[i * 4 + 1], l: a[i * 4 + 2], c: a[i * 4 + 3] }));
+  const quote = (bars) => {
+    const last = bars[HIST - 1].c;
+    return { bid: last - HALF, ask: last + HALF, mid: last };
+  };
+
+  /* decisions → error code or null; mirrors the checks in lb_score() */
+  function invalid(bars, d) {
+    const q = quote(bars);
+    if (!Number.isInteger(d.qty) || d.qty < 1 || d.qty * q.ask > BAL) return 'invalid_qty';
+    if (d.stop != null && (!Number.isInteger(d.stop) || d.stop < 1 || d.stop >= q.bid)) return 'invalid_stop';
+    if (d.target != null && (!Number.isInteger(d.target) || d.target <= q.ask)) return 'invalid_target';
+    if (d.exitBar != null && (!Number.isInteger(d.exitBar) || d.exitBar < 0 || d.exitBar >= FWD)) return 'invalid_exit_bar';
+    return null;
+  }
+
+  /* replay + score; mirrors lb_score(). Returns the same fields the server returns. */
+  function grade(bars, d) {
+    const err = invalid(bars, d);
+    if (err) throw new Error(err);
+    const e = quote(bars).ask;
+    let ex = null,
+      reason = 'session-end',
+      at = FWD - 1,
+      mfe = 0;
+    for (let i = 0; i < FWD; i++) {
+      const b = bars[HIST + i];
+      mfe = Math.max(mfe, (b.h - e) * d.qty);
+      if (d.stop != null && b.l <= d.stop) [ex, reason, at] = [d.stop, 'stop', i];
+      else if (d.target != null && b.h >= d.target) [ex, reason, at] = [d.target, 'target', i];
+      else if (d.exitBar === i) [ex, reason, at] = [b.c - HALF, 'manual', i];
+      if (ex != null) break;
+    }
+    if (ex == null) ex = bars[HIST + FWD - 1].c - HALF;
+    const pnl = (ex - e) * d.qty;
+    const risk = d.stop == null ? null : (e - d.stop) * d.qty;
+    const ok2 = risk != null && risk * 10000 <= 205 * BAL;
+    const lines = [];
+    const L = (c, p) => lines.push({ c, p });
+    if (risk == null) L('nostop', -30);
+    else if (risk * 10000 <= 105 * BAL) L('risk1', 10);
+    else if (ok2) L('risk2', 5);
+    else if (risk * 100 <= 5 * BAL) L('risk5', -15);
+    else L('riskx', -28);
+    if (risk != null && d.target != null) {
+      if (d.target - e >= 2 * (e - d.stop)) L('rr2', 6);
+      else if (10 * (d.target - e) >= 12 * (e - d.stop)) L('rrok', 0);
+      else L('rrlow', -8);
+    } else if (risk != null) L('notarget', 0);
+    if (reason === 'target') L('xtarget', 6);
+    else if (reason === 'stop') L(ok2 ? 'xstop' : 'xstop0', ok2 ? 4 : 0);
+    else if (reason === 'manual') {
+      if (pnl < 0 && risk != null && pnl * 100 < -115 * risk) L('xbigloss', -10);
+      else if (pnl > 0 && risk != null && mfe > 2 * risk && pnl * 10 < 8 * risk) L('xgaveback', 0);
+      else if (pnl > 0) L('xprofit', 2);
+      else L('xmanual', 0);
+    } else L('xend', 0);
+    const score = Math.max(0, Math.min(100, lines.reduce((s, l) => s + l.p, 70)));
+    const sizing = ok2 ? Math.max(0, 50 - Math.floor(Math.abs(risk - BAL / 100) / 200)) : 0;
+    const plan = (d.stop != null) + ok2 + (risk != null && d.target != null) + 1 + (reason !== 'manual');
+    const g = score >= 90 ? 'A' : score >= 78 ? 'B' : score >= 62 ? 'C' : score >= 45 ? 'D' : 'F';
+    return { score, grade: g, points: score * 10 + sizing + plan * 10, sizing, plan, lines, entry: e, exit: ex, reason, at, pnl, risk, mfe };
+  }
+
+  /* a trade object in dollars that TM.Review.analyze / html understand (shows P&L next to the grade) */
+  function toTrade(bars, d, res) {
+    const q = quote(bars);
+    const c = (v) => (v == null ? null : v / 100);
+    return {
+      id: 'ch-' + Date.now(),
+      sym: 'WEEKLY',
+      side: 'long',
+      mode: 'challenge',
+      qty: d.qty,
+      entry: c(res.entry),
+      exit: c(res.exit),
+      stop: c(d.stop),
+      origStop: c(d.stop),
+      target: c(d.target),
+      lev: 1,
+      fees: 0,
+      feeRate: 0,
+      funding: 0,
+      pnl: c(res.pnl),
+      riskPlanned: c(res.risk),
+      riskPct: res.risk == null ? null : res.risk / (BAL / 100), // one division of integers, so thresholds match the server exactly
+      rrPlanned: d.stop != null && d.target != null ? (d.target - res.entry) / (res.entry - d.stop) : null,
+      r: res.risk ? res.pnl / res.risk : null,
+      mfe: c(res.mfe),
+      exitReason: res.reason,
+      entryQuote: { bid: c(q.bid), ask: c(q.ask), mid: c(q.mid) },
+      exitQuote: res.reason === 'manual' || res.reason === 'session-end' ? { bid: c(res.exit), ask: c(res.exit + 2 * HALF), mid: c(res.exit + HALF) } : null,
+      stopMoves: [],
+    };
+  }
+
+  /* per-device memory of this week's runs (never sent anywhere): { week, best, runs, ranked } */
+  const local = {
+    get(wk) {
+      try {
+        const v = JSON.parse(localStorage.getItem(LS) || 'null');
+        return v && v.week === wk ? v : { week: wk, best: null, runs: 0, ranked: null };
+      } catch (e) {
+        return { week: wk, best: null, runs: 0, ranked: null };
+      }
+    },
+    set(v) {
+      try {
+        localStorage.setItem(LS, JSON.stringify(v));
+      } catch (e) {}
+    },
+  };
+
+  /* Practice rivals: simulated competitors, re-rolled each week. One beginner rival is always beatable
+     by a planned trade (any stop at 2% risk or less with a target scores 850+). */
+  const RIVALS = [
+    ['maya_trades', 1052],
+    ['jlin.charts', 1010],
+    ['OwenK', 972],
+    ['priya_r', 944],
+    ['candle_cam', 911],
+    ['dtorres', 884],
+    ['sam.wu', 852],
+    ['nora_b', 818],
+    ['the_pullback', 779],
+    ['ahmed.k', 741],
+    ['lucasm', 702],
+    ['rookie_rae', 640, true],
+    ['ben_learns', 586],
+    ['zoe.p', 521],
+    ['kofi_a', 448],
+  ];
+  function rivals(n) {
+    let x = (n * 16807) % M || 7;
+    const next = () => (x = (x * 16807) % M);
+    return RIVALS.map(([alias, base, beginner]) => ({ alias, points: Math.max(300, Math.min(1100, base + (next() % 37) - 18)), beginner: !!beginner, sim: true })).sort((a, b) => b.points - a.points);
+  }
+
+  /* standard competition ranking: ties share a rank; to_next = points to pass the next higher score */
+  function rankOf(points, others) {
+    const higher = others.filter((o) => o.points > points);
+    const nxt = higher.length ? Math.min(...higher.map((o) => o.points)) : null;
+    return { rank: higher.length + 1, total: others.length + 1, to_next: nxt == null ? null : nxt - points + 1 };
+  }
+
+  TM.Challenge = { HIST, FWD, BAL, HALF, week, weekN, series, fromFlat, quote, invalid, grade, toTrade, local, rivals, rankOf };
 })();
 
 /* ---- js/content/glossary.js ---- */
@@ -11425,6 +11694,465 @@ TM.Glossary = [
   };
 })();
 
+/* ---- js/views/leaderboard.js ---- */
+/* TRADE MASTERY — weekly challenge (#challenge) and leaderboard (#leaderboard).
+   One shared scenario per week, scored by the decision grade. Official scores come from the server
+   (supabase/leaderboard.sql); practice runs are scored in the browser and never sent. Free for everyone. */
+(function () {
+  'use strict';
+  const U = TM.U;
+  const C = TM.Challenge;
+  const $ = (root, sel) => root.querySelector(sel);
+  const d$ = (cents) => U.money(cents / 100);
+  const sd$ = (cents) => U.smoney(cents / 100);
+  const online = () => TM.Auth.mode() === 'supabase' && !!TM.Auth.user;
+
+  const LINE = {
+    nostop: 'No stop-loss: one bad move could take the whole account',
+    risk1: 'Risk 1% of the account or less',
+    risk2: 'Risk within 1–2% of the account',
+    risk5: 'Risk 2–5% of the account: too big for one idea',
+    riskx: 'Risk over 5% of the account: gambling-sized',
+    rr2: 'Target at least 2× the risk',
+    rrok: 'Target 1.2–2× the risk (no points; aim for 2:1)',
+    rrlow: 'Target smaller than 1.2× the risk',
+    notarget: 'No target set (no points)',
+    xtarget: 'Exit: the target was hit. Plan executed',
+    xstop: 'Exit: stopped out at the planned, small loss',
+    xstop0: 'Exit: stopped out (no points: risk was over 2%)',
+    xbigloss: 'Exit: closed by hand for more than the planned loss',
+    xgaveback: 'Exit: closed by hand after giving back most of the gain (no points)',
+    xprofit: 'Exit: closed by hand in profit',
+    xmanual: 'Exit: closed by hand (no points)',
+    xend: 'Exit: neither stop nor target hit in 24 days, closed at the end (no points)',
+  };
+  const REASON = { target: 'Target hit', stop: 'Stop hit', manual: 'Closed by hand', 'session-end': 'Closed at the end' };
+  const ERR = {
+    invalid_qty: 'Shares must be a whole number of at least 1, and cost no more than the $10,000 balance.',
+    invalid_stop: 'The stop-loss must be below the current bid.',
+    invalid_target: 'The target must be above your entry price.',
+    invalid_exit_bar: 'Pick a day between 1 and 24.',
+    week_over: 'This week’s challenge just ended and a new one started. Reload the page to play the new week.',
+    sign_in_required: 'Sign in again to submit a ranked attempt.',
+    alias_required: 'Choose an alias first.',
+    alias_invalid: 'Use 3–20 letters, numbers, dots, dashes or underscores. No spaces or @.',
+    alias_taken: 'That alias is taken. Try another.',
+  };
+  const errText = (e) => ERR[(e && e.message) || ''] || (/abort|network|fetch/i.test((e && e.message) || '') ? 'Could not reach the server. Check your connection and try again.' : 'Something went wrong. Please try again.');
+
+  function countdown(ends) {
+    const ms = Math.max(0, ends - Date.now());
+    const d = Math.floor(ms / 864e5),
+      h = Math.floor((ms % 864e5) / 36e5),
+      m = Math.floor((ms % 36e5) / 6e4);
+    return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
+  }
+  const weekLabel = (key) => 'Week ' + +key.slice(6) + ', ' + key.slice(0, 4);
+
+  /* the score breakdown: what raised or lowered it */
+  function breakdown(res) {
+    const rows = [['Every attempt starts at', 700, 'base']]
+      .concat(res.lines.map((l) => [TM.t(LINE[l.c] || l.c), l.p * 10, l.p > 0 ? 'up' : l.p < 0 ? 'down' : 'flat']))
+      .concat([
+        [res.sizing ? `Sizing bonus: risk ${d$(res.risk)}, ${d$(Math.abs(res.risk - C.BAL / 100))} from exactly 1%` : res.risk == null ? 'Sizing bonus: needs a stop-loss' : 'Sizing bonus: only when risk is 2% or less', res.sizing, res.sizing ? 'up' : 'flat'],
+        [`Plan steps followed: ${res.plan} of 5`, res.plan * 10, 'up'],
+      ]);
+    return `<table class="ch-break"><tbody>${rows
+      .map(([k, v, c]) => `<tr class="${c}"><td>${k}</td><td class="mono">${c === 'base' ? v : (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v)}</td></tr>`)
+      .join('')}<tr class="tot"><td>Score</td><td class="mono">${res.points}</td></tr></tbody></table>`;
+  }
+
+  /* a card that names what the ranking is against; the simulated label travels with it when shared */
+  function rankCard({ week, points, grade, rank, total, sim }) {
+    const text = `Trade Mastery weekly challenge · ${weekLabel(week)} · ${points} points (grade ${grade})${rank ? ` · #${rank} of ${total}${sim ? ' vs simulated competitors' : ' players'}` : ''}`;
+    const el = U.el(`<div class="lb-card">
+      <div class="lb-card-top"><b>${weekLabel(week)}</b>${sim ? '<span class="sim-tag">Simulated competitors</span>' : '<span class="pill">Real players</span>'}</div>
+      <div class="lb-card-n"><span class="mono">${points}</span><small>points · grade ${grade}</small></div>
+      ${rank ? `<div class="lb-card-r">#${rank} <span class="muted">of ${total}${sim ? ' (practice rivals)' : ' players this week'}</span></div>` : ''}
+      <button class="btn btn-ghost btn-sm" data-share>Share</button>
+    </div>`);
+    $(el, '[data-share]').onclick = async () => {
+      const url = location.origin + location.pathname + '#challenge';
+      try {
+        if (navigator.share) await navigator.share({ text, url });
+        else {
+          await navigator.clipboard.writeText(text + ' ' + url);
+          U.toast('Copied to the clipboard', 'good');
+        }
+      } catch (e) {}
+    };
+    return el;
+  }
+
+  /* ---------------- #challenge ---------------- */
+  TM.Views.challenge = function (el) {
+    const wk = C.week();
+    let me = null; // server state (online)
+    let bars = null; // {o,h,l,c} cents
+    let ranked = false; // is the next run the scored one?
+    let timer = null;
+    let chart = null;
+    const store = C.local.get(wk.key);
+
+    el.innerHTML = `
+      <section class="card ch-head">
+        <div class="ch-head-t">
+          <h2>Weekly challenge</h2>
+          <span class="pill mono">${weekLabel(wk.key)}</span>
+          <span class="muted small">New scenario in <b class="mono" id="ch-left">${countdown(wk.ends)}</b></span>
+        </div>
+        <p class="muted">Everyone gets the same chart, the same <b>$10,000</b> simulated balance and the same rules this week. Plan one trade, then the next 24 days play out. You are scored on your decisions (position size, stop, target, sticking to the plan), not on luck.</p>
+        <div class="btn-row"><a class="btn btn-ghost btn-sm" href="#leaderboard">See the leaderboard</a></div>
+      </section>
+      <div id="ch-done"></div>
+      <div class="ch-grid">
+        <section class="card ch-chart"><div class="ch-box"></div><p class="tiny muted" id="ch-cap">Daily chart · 30 days of history. Buyers pay the ask; there are no fees.</p></section>
+        <aside class="card ch-ticket" id="ch-ticket"><p class="muted">Loading this week’s scenario…</p></aside>
+      </div>
+      <section id="ch-result" aria-live="polite"></section>`;
+
+    const leftT = setInterval(() => ($(el, '#ch-left').textContent = countdown(wk.ends)), 30000);
+
+    function drawChart(n, lines, marks) {
+      if (!chart) chart = new TM.Chart($(el, '.ch-box'), { height: window.innerWidth < 700 ? 280 : 380, volume: false, symbol: 'WEEKLY', zoomButtons: false, interactive: false, timeMode: 'day', watermark: 'SIMULATED' });
+      const t0 = Math.floor(wk.ends / 1000) - 60 * 86400;
+      chart.setData(bars.slice(0, n).map((b, i) => ({ t: t0 + i * 86400, o: b.o / 100, h: b.h / 100, l: b.l / 100, c: b.c / 100, v: 0 })), { fit: true, fitBars: 60 });
+      chart.setLines(lines || []);
+      chart.setMarkers(marks || []);
+    }
+
+    function ticket() {
+      const q = C.quote(bars);
+      const maxQ = Math.floor(C.BAL / q.ask);
+      const box = $(el, '#ch-ticket');
+      box.innerHTML = `
+        <h3>${ranked ? 'Your ranked attempt' : 'Practice run'} ${ranked ? '<span class="pill pill-real">Counts once</span>' : '<span class="pill">Unranked</span>'}</h3>
+        <p class="small muted">${
+          ranked
+            ? 'This is your one scored attempt this week. Unranked practice runs open right after it.'
+            : online()
+              ? 'Practice as often as you like. Practice runs are never sent or ranked.'
+              : 'Demo accounts practise on a public chart. Sign in with an online account to play the ranked chart.'
+        }</p>
+        <div class="kv"><span>Bid / Ask</span><b class="mono">${U.price(q.bid / 100)} / ${U.price(q.ask / 100)}</b></div>
+        <div class="kv"><span>Balance</span><b class="mono">$10,000.00</b></div>
+        <label class="fld">Shares to buy <span class="muted small">(max ${maxQ})</span><input id="ch-q" type="number" inputmode="numeric" min="1" max="${maxQ}" step="1" placeholder="e.g. 50"></label>
+        <label class="fld">Stop-loss price<input id="ch-s" type="number" inputmode="decimal" step="0.01" placeholder="below ${U.price(q.bid / 100)}"></label>
+        <label class="fld">Take-profit price<input id="ch-t" type="number" inputmode="decimal" step="0.01" placeholder="above ${U.price(q.ask / 100)}"></label>
+        <label class="fld">Time exit<select id="ch-x"><option value="">Hold to stop or target</option>${[5, 10, 15, 20].map((d) => `<option value="${d - 1}">Close by hand after day ${d}</option>`).join('')}</select></label>
+        <div class="ch-calc" id="ch-calc"></div>
+        <p class="ch-err" id="ch-err" role="alert" hidden></p>
+        <button class="btn btn-primary btn-lg ch-go" id="ch-go">${ranked ? 'Submit my plan and play' : 'Play the 24 days'}</button>`;
+      const num = (id) => {
+        const v = $(box, id).value.trim();
+        return v === '' ? null : +v;
+      };
+      const read = () => {
+        const qty = num('#ch-q'),
+          s = num('#ch-s'),
+          t = num('#ch-t'),
+          x = $(box, '#ch-x').value;
+        return { qty: qty == null ? NaN : qty, stop: s == null ? null : Math.round(s * 100), target: t == null ? null : Math.round(t * 100), exitBar: x === '' ? null : +x };
+      };
+      const sync = () => {
+        const d = read();
+        const risk = d.stop != null && d.qty > 0 ? (q.ask - d.stop) * d.qty : null;
+        const rr = d.stop != null && d.target != null && q.ask > d.stop ? (d.target - q.ask) / (q.ask - d.stop) : null;
+        const pct = risk != null ? risk / (C.BAL / 100) : null;
+        $(box, '#ch-calc').innerHTML = `
+          <div class="kv"><span>Cost</span><b class="mono">${d.qty > 0 ? d$(d.qty * q.ask) : '—'}</b></div>
+          <div class="kv"><span>Risk if stopped</span><b class="mono ${pct == null ? '' : pct <= 2.05 ? 'up' : 'down'}">${risk != null && risk > 0 ? `${d$(risk)} (${pct.toFixed(2)}%)` : '—'}</b></div>
+          <div class="kv"><span>Reward : risk</span><b class="mono ${rr == null ? '' : rr >= 2 ? 'up' : rr < 1.2 ? 'down' : ''}">${rr != null && rr > 0 ? rr.toFixed(2) + ' : 1' : '—'}</b></div>`;
+        const lines = [{ id: 'e', price: q.ask / 100, color: '#c6f432', label: 'Entry' }];
+        if (d.stop) lines.push({ id: 's', price: d.stop / 100, color: '#ff5d6c', label: 'Stop' });
+        if (d.target) lines.push({ id: 't', price: d.target / 100, color: '#3ddc97', label: 'Target' });
+        chart.setLines(lines);
+      };
+      box.addEventListener('input', sync);
+      sync();
+      $(box, '#ch-go').onclick = async () => {
+        const d = read();
+        const err = C.invalid(bars, d);
+        const errEl = $(box, '#ch-err');
+        if (err) {
+          errEl.hidden = false;
+          errEl.textContent = ERR[err];
+          return;
+        }
+        errEl.hidden = true;
+        const go = $(box, '#ch-go');
+        go.disabled = true;
+        if (!ranked) return play(d, C.grade(bars, d), null);
+        go.textContent = 'Scoring on the server…';
+        try {
+          const res = await TM.Auth.rpc('lb_submit', { p_week: wk.key, p_qty: d.qty, p_stop: d.stop, p_target: d.target, p_exit_bar: d.exitBar });
+          bars = C.fromFlat(res.bars);
+          if (res.duplicate) U.toast('You already used this week’s ranked attempt. Showing that result.', 'info');
+          me = Object.assign(me || {}, { attempt: res });
+          play({ qty: res.qty, stop: res.stop, target: res.target, exitBar: res.exit_bar }, res, res);
+        } catch (e) {
+          go.disabled = false;
+          go.textContent = 'Submit my plan and play';
+          errEl.hidden = false;
+          errEl.textContent = errText(e);
+        }
+      };
+    }
+
+    /* replay the 24 days, then show the result */
+    function play(d, res, official) {
+      $(el, '#ch-result').innerHTML = '';
+      const lines = [{ id: 'e', price: res.entry / 100, color: '#c6f432', label: 'Entry' }];
+      if (d.stop) lines.push({ id: 's', price: d.stop / 100, color: '#ff5d6c', label: 'Stop' });
+      if (d.target) lines.push({ id: 't', price: d.target / 100, color: '#3ddc97', label: 'Target' });
+      const marks = [{ i: C.HIST - 1, kind: 'buy', text: 'Buy' }];
+      const end = C.HIST + res.at;
+      const done = () => {
+        drawChart(C.HIST + C.FWD, lines, marks.concat([{ i: end, kind: 'sell', price: res.exit / 100, text: REASON[res.reason] }]));
+        $(el, '#ch-cap').textContent = `The 24 days after your entry. ${REASON[res.reason]} on day ${res.at + 1}.`;
+        result(d, res, official);
+      };
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return done();
+      let n = C.HIST;
+      timer = setInterval(() => {
+        n++;
+        drawChart(n, lines, marks);
+        if (n >= C.HIST + C.FWD) {
+          clearInterval(timer);
+          timer = null;
+          done();
+        }
+      }, 90);
+    }
+
+    function result(d, res, official) {
+      const rv = TM.Review.analyze(C.toTrade(bars, d, res));
+      const rivals = C.rivals(wk.n);
+      const local = C.local.get(wk.key);
+      if (!official) {
+        local.runs++;
+        if (res.points > (local.best || 0)) [local.best, local.bestGrade] = [res.points, res.grade];
+        C.local.set(local);
+      }
+      const vsR = C.rankOf(res.points, rivals);
+      const above = rivals.filter((r) => r.points > res.points).slice(-1)[0];
+      let standing;
+      if (official) {
+        standing = res.ranked
+          ? `<p class="ch-rank"><b>#${res.rank}</b> of ${res.total} on this week’s board. ${res.to_next ? `<b class="mono">${res.to_next}</b> more points would move you up one spot.` : 'You’re at the top.'}</p>`
+          : `<p class="ch-rank">You’re not on the public board. <a href="#leaderboard">Join with an alias</a> to see your rank. Your score is saved either way.</p>`;
+      } else {
+        standing = `<p class="ch-rank">Practice score, not ranked. Against the practice rivals (<span class="sim-tag">Simulated competitors</span>) it would place <b>#${vsR.rank}</b> of ${vsR.total}${above ? `; <b class="mono">${vsR.to_next}</b> more points passes ${U.esc(above.alias)}` : ''}.</p>`;
+      }
+      const box = U.el(`<div class="card ch-res">
+        <div class="ch-res-top">
+          <div class="rv-grade g-${res.grade}">${res.grade}<small>${TM.t('decision grade')}</small></div>
+          <div>
+            <div class="ch-pts"><span class="mono">${res.points}</span> <span class="muted">points${official ? '' : ' (practice)'}</span></div>
+            <div class="rv-out ${U.cls(res.pnl)}">Simulated P&L ${sd$(res.pnl)} <span class="pill">${REASON[res.reason]}</span></div>
+            ${standing}
+          </div>
+        </div>
+        <h4>What raised or lowered your score</h4>
+        ${breakdown(res)}
+        <details class="ch-rv"><summary>Full trade review: grade, simulated P&L and fills</summary>${TM.Review.html(C.toTrade(bars, d, res), rv)}</details>
+        <div class="btn-row"><a class="btn btn-primary" href="#leaderboard">See the leaderboard</a><button class="btn btn-ghost" id="ch-again">Practice again (unranked)</button></div>
+      </div>`);
+      const card = rankCard(official ? { week: wk.key, points: res.points, grade: res.grade, rank: res.ranked ? res.rank : null, total: res.total, sim: false } : { week: wk.key, points: res.points, grade: res.grade, rank: vsR.rank, total: vsR.total, sim: true });
+      box.appendChild(card);
+      const again = () => {
+        ranked = false;
+        drawChart(C.HIST);
+        $(el, '#ch-cap').textContent = 'Daily chart · 30 days of history. Buyers pay the ask; there are no fees.';
+        ticket();
+        $(el, '#ch-ticket').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      $(box, '#ch-again').onclick = again;
+      // the plan just played: the ticket now says what happened and offers a practice run
+      const tk = $(el, '#ch-ticket');
+      tk.innerHTML = `<h3>${official ? 'Ranked attempt used' : 'Practice run done'}</h3><p class="small muted">${official ? 'Your score is saved. Practise on the same chart as often as you like; practice runs are never ranked.' : 'Try a different size, stop or target and compare the score.'}</p><button class="btn btn-ghost ch-go" id="ch-again2">Practice again (unranked)</button>`;
+      $(tk, '#ch-again2').onclick = again;
+      const out = $(el, '#ch-result');
+      out.innerHTML = '';
+      out.appendChild(box);
+      if (official) showDone();
+      out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    /* compact note of the ranked result above the practice ticket */
+    function showDone() {
+      const a = me && me.attempt;
+      $(el, '#ch-done').innerHTML = a ? `<div class="card ch-done"><span>Your ranked attempt this week: <b class="mono">${a.points}</b> points, grade <b>${a.grade}</b>, ${sd$(a.pnl)} simulated.</span><a class="btn btn-ghost btn-sm" href="#leaderboard">Leaderboard</a></div>` : '';
+    }
+
+    async function load() {
+      if (online()) {
+        try {
+          me = await TM.Auth.rpc('lb_me');
+          bars = C.fromFlat(me.bars);
+          ranked = !me.attempt;
+        } catch (e) {
+          $(el, '#ch-ticket').innerHTML = `<p class="ch-err">${U.esc(errText(e))}</p><button class="btn btn-ghost" id="ch-retry">Try again</button>`;
+          $(el, '#ch-retry').onclick = load;
+          return;
+        }
+      } else {
+        bars = C.series(wk.n);
+        ranked = false;
+      }
+      drawChart(C.HIST);
+      ticket();
+      showDone();
+    }
+    load();
+    return {
+      destroy() {
+        clearInterval(leftT);
+        if (timer) clearInterval(timer);
+        if (chart && chart.destroy) chart.destroy();
+      },
+    };
+  };
+
+  /* ---------------- #leaderboard ---------------- */
+  TM.Views.leaderboard = function (el) {
+    const wk = C.week();
+    let tab = 'real';
+    try {
+      tab = sessionStorage.getItem('tm.lbTab') || 'real';
+    } catch (e) {}
+    el.innerHTML = `
+      <section class="card lb-head">
+        <div>
+          <h2>Leaderboard</h2>
+          <p class="muted">${weekLabel(wk.key)} · the board resets with a new scenario in <b class="mono">${countdown(wk.ends)}</b> (Monday 00:00 UTC). Ranked by the weekly challenge score: your decision grade, sizing and plan.</p>
+        </div>
+        <a class="btn btn-primary" href="#challenge" id="lb-play">Play this week’s challenge</a>
+      </section>
+      <div class="tabs lb-tabs" role="tablist">
+        <button role="tab" id="t-real" aria-controls="lb-real">This week</button>
+        <button role="tab" id="t-sim" aria-controls="lb-sim">Practice rivals <span class="sim-tag">Simulated competitors</span></button>
+      </div>
+      <section class="card lb-panel" id="lb-real" role="tabpanel" aria-labelledby="t-real"></section>
+      <section class="card lb-panel" id="lb-sim" role="tabpanel" aria-labelledby="t-sim"></section>`;
+
+    const setTab = (t) => {
+      tab = t;
+      try {
+        sessionStorage.setItem('tm.lbTab', t);
+      } catch (e) {}
+      ['real', 'sim'].forEach((k) => {
+        $(el, '#t-' + k).setAttribute('aria-selected', String(k === t));
+        $(el, '#t-' + k).classList.toggle('on', k === t);
+        $(el, '#lb-' + k).hidden = k !== t;
+      });
+    };
+    $(el, '#t-real').onclick = () => setTab('real');
+    $(el, '#t-sim').onclick = () => setTab('sim');
+    setTab(tab);
+
+    const row = (r) => `<tr class="${r.me ? 'me' : ''}"><td class="mono">${r.rank}</td><td>${U.esc(r.alias)}${r.me ? ' <span class="pill pill-real">You</span>' : ''}${r.beginner ? ' <span class="pill">Beginner rival</span>' : ''}${r.next ? ' <span class="pill pill-ok">Your next rival</span>' : ''}</td><td>${r.grade || ''}</td><td class="mono">${r.points}</td></tr>`;
+    const table = (rows, sim) => `<table class="lb-table"><thead><tr><th>#</th><th>${sim ? 'Rival' : 'Alias'}</th><th>${sim ? '' : 'Grade'}</th><th>Points</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table>`;
+
+    /* ---- real players ---- */
+    async function real() {
+      const box = $(el, '#lb-real');
+      if (TM.Auth.mode() !== 'supabase') {
+        box.innerHTML = `<h3>This week</h3><p class="muted">The real board needs online accounts, and this copy of Trade Mastery runs demo accounts saved on this device. Practise on the public chart and compare yourself with the practice rivals instead.</p>`;
+        return;
+      }
+      box.innerHTML = '<p class="muted">Loading this week’s board…</p>';
+      let board, me;
+      try {
+        [board, me] = await Promise.all([TM.Auth.rpc('lb_board', { p_week: wk.key }), online() ? TM.Auth.rpc('lb_me') : null]);
+      } catch (e) {
+        box.innerHTML = `<p class="ch-err">${U.esc(errText(e))}</p><button class="btn btn-ghost" id="lb-retry">Try again</button>`;
+        $(box, '#lb-retry').onclick = real;
+        return;
+      }
+      if (me && me.attempt) $(el, '#lb-play').textContent = 'See your result';
+      const few = board.total < 5;
+      box.innerHTML = `
+        <h3>This week <span class="muted small">${board.total} ${board.total === 1 ? 'player' : 'players'} so far</span></h3>
+        ${few ? `<p class="lb-empty"><b>Be one of the first to set a score this week.</b> ${board.total ? 'Only a few people have joined the board so far.' : 'Nobody has joined the board yet.'}</p>` : ''}
+        ${board.rows.length ? table(board.rows, false) : ''}
+        <div class="lb-you" id="lb-you"></div>
+        <div class="lb-opt" id="lb-opt"></div>`;
+      if (!me) return;
+      const you = $(box, '#lb-you');
+      if (me.attempt && me.ranked) you.innerHTML = `<p>You’re <b>#${me.rank}</b> of ${me.total} with <b class="mono">${me.attempt.points}</b> points. ${me.to_next ? `<b class="mono">${me.to_next}</b> more points would move you up one spot.` : 'You’re at the top.'} One scored attempt per week, so use the practice runs to prepare for next week.</p>`;
+      else if (me.attempt) you.innerHTML = `<p>Your score this week: <b class="mono">${me.attempt.points}</b> points (grade ${me.attempt.grade}). Join the board below to see your rank.</p>`;
+      else you.innerHTML = `<p class="muted">You haven’t played this week’s ranked attempt yet.</p>`;
+      opt(me);
+    }
+
+    function opt(me) {
+      const box = $(el, '#lb-opt');
+      box.innerHTML = me.opt_in
+        ? `<div class="lb-opt-in"><p>You’re on the board as <b>${U.esc(me.alias)}</b>.</p><div class="btn-row"><button class="btn btn-ghost btn-sm" id="lb-leave">Leave the board</button><button class="btn btn-ghost btn-sm" id="lb-clear">Remove my public name</button></div></div>`
+        : `<h4>Show your score on the board</h4>
+           <p class="small">Not on the board, you still compete: your score and standing are shown only to you.</p>
+           <p class="small muted">Off until you join. Only your alias, grade and points are shown, never your email or name. You can leave any time and your row disappears straight away.</p>
+           <div class="lb-join"><label class="fld">Alias<input id="lb-alias" maxlength="20" autocomplete="off" spellcheck="false" placeholder="e.g. steady_trader" value="${U.esc(me.alias || '')}"></label><button class="btn btn-primary" id="lb-join">Join the board</button></div>
+           <p class="ch-err" id="lb-err" role="alert" hidden></p>`;
+      const set = async (on) => {
+        const err = $(box, '#lb-err');
+        const btn = $(box, on === 'clear' ? '#lb-clear' : on ? '#lb-join' : '#lb-leave');
+        btn.disabled = true;
+        try {
+          const a = on === true ? $(box, '#lb-alias').value.trim() : null;
+          if (on && /@/.test(a)) throw new Error('alias_invalid');
+          if (on === 'clear') await TM.Auth.rpc('lb_clear_player');
+          else await TM.Auth.rpc('lb_set_player', { p_opt_in: on, p_alias: a });
+          U.toast(on === 'clear' ? 'Public name removed. Your score stays private.' : on ? 'You’re on this week’s board' : 'You left the board', 'good');
+          real();
+        } catch (e) {
+          btn.disabled = false;
+          if (err) {
+            err.hidden = false;
+            err.textContent = errText(e);
+          } else U.toast(errText(e), 'bad');
+        }
+      };
+      if (me.opt_in) {
+        $(box, '#lb-leave').onclick = () => set(false);
+        $(box, '#lb-clear').onclick = () => set('clear');
+      }
+      else $(box, '#lb-join').onclick = () => set(true);
+    }
+
+    /* ---- practice rivals (simulated) ---- */
+    function sim() {
+      const box = $(el, '#lb-sim');
+      const local = C.local.get(wk.key);
+      const rivals = C.rivals(wk.n);
+      const mine = local.best;
+      const all = rivals.map((r) => Object.assign({}, r));
+      if (mine != null) all.push({ alias: 'You (best practice run)', points: mine, me: true });
+      all.sort((a, b) => b.points - a.points || (a.me ? -1 : 0));
+      all.forEach((r) => (r.rank = 1 + all.filter((o) => o.points > r.points).length));
+      // the rival to chase: the closest one above you, or the beginner rival if you haven't played yet
+      const nextR = mine != null ? all.filter((r) => !r.me && r.points > mine).slice(-1)[0] : all.find((r) => r.beginner);
+      if (nextR) nextR.next = true;
+      box.innerHTML = `
+        <div class="lb-sim-h"><h3>Practice rivals</h3><span class="sim-tag">Simulated competitors</span></div>
+        <p class="small muted">These are not real people. They are computer-made scores for practice, refreshed each week, so you always have someone to beat. <b>rookie_rae</b> is the beginner rival: any trade with a stop at 2% risk or less and a 2:1 target beats them.</p>
+        ${table(all, true)}
+        <div id="lb-sim-card"></div>
+        ${mine == null ? '<p class="muted small">Play a practice run to see where you would place.</p>' : ''}`;
+      if (mine != null) {
+        const me = all.find((r) => r.me);
+        $(box, '#lb-sim-card').appendChild(rankCard({ week: wk.key, points: mine, grade: local.bestGrade || '—', rank: me.rank, total: all.length, sim: true }));
+      }
+    }
+
+    real();
+    sim();
+    return {};
+  };
+})();
+
 /* ---- js/views/tests.js ---- */
 /* TRADE MASTERY — Section 10: Knowledge Tests */
 (function () {
@@ -11598,6 +12326,7 @@ TM.Glossary = [
     { id: 'scenarios', icon: '🎬', label: 'Market Scenarios', g: 'Learn' },
     { id: 'portfolio', icon: '💼', label: 'Portfolio & Stats', n: 6, g: 'Track' },
     { id: 'challenges', icon: '🏁', label: 'Trading Challenges', n: 7, g: 'Track' },
+    { id: 'leaderboard', icon: '🏆', label: 'Weekly Challenge', g: 'Track' },
     { id: 'achievements', icon: '🏅', label: 'Achievements', n: 8, g: 'Track' },
     { id: 'journal', icon: '📓', label: 'Trading Journal', n: 9, g: 'Track' },
     { id: 'tests', icon: '🧠', label: 'Knowledge Tests', n: 10, g: 'Learn' },
@@ -11615,6 +12344,7 @@ TM.Glossary = [
     challenges: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
     achievements: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>',
     journal: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+    leaderboard: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>',
     tests: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>',
   };
   TM.ICON = ICON;
@@ -11844,7 +12574,7 @@ TM.Glossary = [
     view.className = 'view view-' + id;
     view.scrollTop = 0;
     window.scrollTo(0, 0);
-    const navId = id === 'lesson' ? 'academy' : id;
+    const navId = id === 'lesson' ? 'academy' : id === 'challenge' ? 'leaderboard' : id;
     U.$$('.nav a').forEach((a) => a.classList.toggle('on', a.dataset.id === navId));
     const nav = NAV.find((n) => n.id === navId);
     document.getElementById('page-title').textContent = nav ? nav.label : 'Trade Mastery';
@@ -12037,6 +12767,7 @@ TM.Glossary = [
         scenarios: `${Object.keys(s.scenarios).length}/${TM.Scenarios.list.length} realistic scenarios done`,
         portfolio: `${st.n} trades · ${st.winRate.toFixed(0)}% win rate`,
         challenges: `${Object.keys(s.challenges).length}/${TM.Progress.CH.length} challenges completed`,
+        leaderboard: 'Same chart for everyone this week. Free',
         achievements: `${Object.keys(s.achievements).length}/${TM.Progress.ACH.length} badges unlocked`,
         journal: `${Object.keys(s.journal).length} entries`,
         tests: `${Object.values(s.quiz.levels).filter((x) => x.passed).length}/${TM.Tests.levels.length} tests passed`,
