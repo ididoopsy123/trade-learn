@@ -98,15 +98,26 @@
       b.addEventListener('click', function () {
         var t = document.querySelector('.beat[data-beat="' + b.getAttribute('data-go') + '"]');
         setStep(+b.getAttribute('data-go'));
-        if (t) t.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+        if (t) t.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: phone.matches ? 'start' : 'center' });
       });
     });
+    // phones: the step text pins just under the pinned chart (see .beat-in)
+    var phone = matchMedia('(max-width: 900px)');
+    function figBottom() { document.documentElement.style.setProperty('--fig-b', (70 + fig.offsetHeight) + 'px'); }
+    figBottom(); window.addEventListener('resize', figBottom);
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) setStep(+e.target.getAttribute('data-beat')); });
-      }, { rootMargin: matchMedia('(max-width: 900px)').matches ? '-72% 0px -24% 0px' : '-45% 0px -45% 0px' });
+      }, { rootMargin: phone.matches ? '-' + (fig.offsetHeight + 110) + 'px 0px -' + Math.max(0, innerHeight - fig.offsetHeight - 112) + 'px 0px' : '-45% 0px -45% 0px' });
       beats.forEach(function (b) { io.observe(b); });
     }
+  }
+
+  // ---------- nav menu: close after a pick or a tap outside ----------
+  var menu = document.querySelector('.lp-menu');
+  if (menu) {
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.open = false; });
+    document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   }
 
   // ---------- reveals ----------

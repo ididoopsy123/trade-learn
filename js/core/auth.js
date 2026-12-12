@@ -297,6 +297,13 @@
       Auth.session = null;
     },
 
+    /* call a database function (supabase/leaderboard.sql). Signed-out calls go as the anon role. */
+    async rpc(name, args = {}) {
+      if (Auth.mode() !== 'supabase') throw new Error('offline_mode');
+      if (Auth.session && Auth.session.expires_at && Date.now() / 1000 > Auth.session.expires_at - 60) await Auth._refresh();
+      return sb('/rest/v1/rpc/' + name, { method: 'POST', body: args, token: Auth.session && Auth.session.access_token });
+    },
+
     /* ---------------- cloud save sync (Supabase only) ---------------- */
     async pullSave() {
       if (Auth.mode() !== 'supabase' || !Auth.user) return;
