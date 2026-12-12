@@ -51,6 +51,6 @@ window.TM_CONFIG = {
     lessonLevels: [0, 1, 2], // Academy levels that are free
     scenarios: ['A', 'F'], // free market scenarios
     testLevels: [0, 1, 2], // free knowledge tests
-    views: ['home', 'academy', 'practice', 'guided', 'portfolio', 'challenges', 'achievements', 'journal', 'tests', 'scenarios', 'lesson'],
+    views: ['home', 'academy', 'practice', 'guided', 'portfolio', 'challenges', 'achievements', 'journal', 'tests', 'scenarios', 'lesson', 'challenge', 'leaderboard'],
   },
 };

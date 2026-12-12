@@ -319,6 +319,7 @@
           body.appendChild(wrap);
         }
         if (offer) body.appendChild(offer);
+        if (trade.mode !== 'challenge') body.appendChild(U.el('<p class="rv-ch small"><a href="#challenge">Test this plan in the weekly challenge</a> · <a href="#leaderboard">leaderboard</a></p>'));
         const actions = already
           ? [{ label: 'Close', cls: 'btn-primary' }]
           : [
