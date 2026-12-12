@@ -796,10 +796,11 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 @media (max-width: 640px) { .pro-key { flex-direction: column; align-items: stretch; } }
 
 /* ---------- beginner help layer ---------- */
-.chart-help { position: absolute; top: 34px; right: 72px; display: flex; align-items: center; gap: 6px; background: rgba(198, 244, 50, 0.12); border: 1px solid rgba(198, 244, 50, 0.375); color: #c6f432; border-radius: 20px; padding: 3px 10px 3px 4px; font: 600 0.74rem var(--f-body); cursor: pointer; z-index: 3; transition: background 0.15s, transform 0.15s; }
+/* sits in the zoom-button row (bottom-left) so it never covers prices or candle highs */
+.chart-help { position: absolute; left: 102px; bottom: 26px; height: 24px; display: flex; align-items: center; gap: 6px; background: rgba(198, 244, 50, 0.12); border: 1px solid rgba(198, 244, 50, 0.375); color: #c6f432; border-radius: 20px; padding: 3px 10px 3px 4px; font: 600 0.74rem var(--f-body); cursor: pointer; z-index: 3; transition: background 0.15s, transform 0.15s; }
 .chart-help b { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: var(--on-fill); display: grid; place-items: center; font-size: 0.72rem; }
 .chart-help:hover { background: rgba(198, 244, 50, 0.21); transform: translateY(-1px); }
-@media (max-width: 520px) { .chart-help span { display: none; } .chart-help { padding: 3px; right: 60px; } }
+@media (max-width: 520px) { .chart-help span { display: none; } .chart-help { padding: 3px; } }
 .ch-help h4 { margin: 18px 0 8px; }
 .chh-grid { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
 .chh-svg { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
