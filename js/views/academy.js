@@ -106,6 +106,8 @@
       el.querySelector('#ls-count').textContent = TM.t('step {i} of {n}', { i: i + 1, n: steps.length });
     };
     const show = (k) => {
+      // which lesson-1 step people reach, so drop-off can be seen step by step
+      if (id === '0-1' && window.TMTrack) TMTrack.once('lesson1_step_' + (k + 1), { guest: !!preview });
       if (widget && widget.destroy) widget.destroy();
       widget = null;
       i = k;

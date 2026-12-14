@@ -7401,10 +7401,10 @@ TM.Glossary = [
       quiz(q('You buy at $50 and sell at $55. What happened?', ['You made $5 per share', 'You lost $5 per share', 'You broke even', "You can't tell"], 0, 'Selling higher than you bought = profit.'), q('Is the $10,000 in this app real money?', ['No, it is simulated practice money', 'Yes', 'Only after Level 7', 'Only in Crypto'], 0, 'Every dollar, price and trade in the app is simulated.'), q('What is the main goal of this academy?', ['Learn to trade carefully and manage risk before using real money', 'Get rich quickly', 'Find a trade that always wins', 'Copy other traders'], 0, 'No trade always wins. Good traders win by keeping losses small and following a plan.')),
       scen(
         Object.assign({}, lineOnly, {
-          intro: 'You bought 10 shares of a simulated company at <b>$100</b>. The blue line marks your buy price.',
+          intro: 'You bought 10 shares of a simulated company at <b>$100</b>. The lime line labelled <b>You bought</b> marks your buy price.',
           data: R.uptrend(83),
           stages: [
-            { reveal: 20, lines: [{ price: 100, color: '#c6f432', label: 'You bought' }], q: 'The price line is now <b>above</b> the blue line where you bought. Right now you are…', options: [opt('In profit: the price is higher than what you paid', 3, "Yes! Above your buy price means you're up. But it isn't locked in until you sell."), opt('In a loss', 0, 'A loss would mean the price is BELOW your buy price.'), opt('Exactly even', 1, 'Even would mean the price is right on your buy line.')] },
+            { reveal: 20, lines: [{ price: 100, color: '#c6f432', label: 'You bought' }], q: 'The price line is now <b>above</b> the lime <b>You bought</b> line. Right now you are…', options: [opt('In profit: the price is higher than what you paid', 3, "Yes! Above your buy price means you're up. But it isn't locked in until you sell."), opt('In a loss', 0, 'A loss would mean the price is BELOW your buy price.'), opt('Exactly even', 1, 'Even would mean the price is right on your buy line.')] },
             { reveal: 40, lines: [{ price: 100, color: '#c6f432', label: 'You bought' }], q: 'The price went even higher. If you sell now, your profit becomes…', options: [opt('Locked in. Selling makes it real', 3, 'Selling turns a "paper" profit into a real (realised) one.'), opt('Still just on paper', 1, 'Only while you keep holding. Selling locks it in.'), opt('Gone', 0, 'Selling locks the profit in. It does not remove it.')] },
           ],
           outro: 'Buy low, sell higher. Simple to say, hard to do well. The rest of the academy shows you how.',
@@ -7502,17 +7502,17 @@ TM.Glossary = [
           { at: 'volume', t: 'Volume bars', d: 'How many shares changed hands in each period. A tall bar means lots of buying and selling.' },
           { at: 'last', t: 'Latest price', d: 'This coloured tag shows the most recent price. The dotted line runs across the whole chart so you can compare.' },
           { at: 'legend', t: 'Info line', d: 'Shows the Open, High, Low and Close (O H L C) of the candle under your mouse or finger, plus indicator values.' },
-          { at: 'overlay', k: 'ema20', t: 'Indicator line', d: 'This blue line is the EMA 20: a smoothed average of recent prices that makes the trend easier to see. Level 3 covers indicators.' },
+          { at: 'overlay', k: 'ema20', t: 'Indicator line', d: 'This lime line is the EMA 20: a smoothed average of recent prices that makes the trend easier to see. Level 3 covers indicators.' },
           { at: 'zoom', t: 'Zoom buttons', d: 'Press − or + to zoom out or in, and ⇥ to jump back to the latest price. You can also drag the chart left and right.' },
         ],
       }),
       ex('chartChoice', { data: R.breakout(93), prompt: 'One bar at the <b>bottom</b> of this chart is much taller than the others. What does it mean?', options: ['A lot of trading happened in that period (high volume)', 'The price was highest at that moment', 'The market was closed', 'Nothing important'], answer: 0, explain: 'Volume bars measure activity. A tall bar means lots of people bought and sold, usually because something important happened.' }),
       quiz(q('What do the bars along the bottom of a chart show?', ['Volume: how much was traded', 'Price', 'Time', 'Profit'], 0, 'Volume = how many shares changed hands.'), q('Where can you see the latest price?', ['In the coloured tag on the right edge', 'In the bottom-left corner', 'On the first candle', 'On the volume bars'], 0, 'The latest-price tag sits on the right-hand price scale.'), q("A chart in the app confuses you. What's the quickest help?", ['Tap "What am I looking at?" on the chart', 'Press Buy', 'Guess', 'Reset everything'], 0, 'Every chart has that button, and the Coach can answer questions too.')),
       scen({
-        intro: 'Here is a candlestick chart with one indicator line, the blue EMA 20.',
+        intro: 'Here is a candlestick chart with one indicator line, the lime EMA 20.',
         data: R.uptrend(94),
         overlays: { ema20: true },
-        stages: [{ reveal: 40, q: 'The candles are mostly <b>above</b> the blue EMA 20 line, and the line is sloping upward. What does that suggest?', options: [opt('The recent trend is up', 3, 'Yes. Price above a rising average line is a classic sign of an uptrend.'), opt('The trend is down', 0, 'A downtrend would show price below a falling line.'), opt('The market is closed', 0, 'The chart is still moving.')] }],
+        stages: [{ reveal: 40, q: 'The candles are mostly <b>above</b> the lime EMA 20 line, and the line is sloping upward. What does that suggest?', options: [opt('The recent trend is up', 3, 'Yes. Price above a rising average line is a classic sign of an uptrend.'), opt('The trend is down', 0, 'A downtrend would show price below a falling line.'), opt('The market is closed', 0, 'The chart is still moving.')] }],
         outro: "You can now read every part of a chart. Next, let's place a practice trade.",
       }),
     ],
@@ -7533,7 +7533,7 @@ TM.Glossary = [
       quiz(q("You own shares and the price rises, but you haven't sold. Your profit is…", ['Unrealised: on paper, and it can still change', 'Realised', 'Lost', 'Zero'], 0, 'Until you sell, profit can still grow or disappear.'), q('What does selling your shares do?', ['Closes the position and locks in the profit or loss', 'Doubles your shares', 'Nothing', 'Opens a new position'], 0, 'Selling turns unrealised P&L into realised P&L.'), q('Your cash is $500 and your shares are worth $520. Your equity is…', ['$1,020', '$500', '$520', '$20'], 0, 'Equity = cash + value of what you own.')),
       scen(
         Object.assign({}, lineOnly, {
-          intro: 'You bought 10 simulated shares at <b>$100</b> (blue line). The price is moving.',
+          intro: 'You bought 10 simulated shares at <b>$100</b> (the lime <b>You bought</b> line). The price is moving.',
           data: R.reversal(95),
           stages: [
             { reveal: 21, lines: [{ price: 100, color: '#c6f432', label: 'You bought' }], q: "The price is near its high and you have an unrealised profit. If the price falls back to $100 before you sell, your profit becomes…", options: [opt('Zero. Unrealised profit can disappear', 3, "Exactly. Until you sell, it's only on paper."), opt('Still yours forever', 0, 'Unrealised profit changes with the price.'), opt('Doubled', 0, 'Falling prices shrink a profit, they never double it.')] },
@@ -7833,7 +7833,7 @@ TM.Glossary = [
           return out.length ? out.slice(0, 2) : [44];
         },
         tol: 1,
-        hint: 'Find where the yellow line (EMA 9) moves from below to above the blue line (EMA 20), after the dip.',
+        hint: 'Find where the yellow line (EMA 9) moves from below to above the lime line (EMA 20), after the dip.',
         explain: 'A bullish crossover. Notice it happened AFTER price had already started rising — moving averages confirm trends, they do not predict them.',
       }),
       quiz(q('Price is above a rising EMA 20 and EMA 50. What does that suggest?', ['An uptrend', 'A downtrend', 'Oversold', 'A guaranteed rise'], 0, 'Price above rising averages = trend up. Never guaranteed.'), q('When are moving-average crossovers MOST misleading?', ['In sideways, choppy markets', 'In strong trends', 'On high volume', 'Never'], 0, 'Ranges cause whipsaws.'), q('Which reacts fastest to price changes?', ['EMA 9', 'EMA 20', 'EMA 50', 'They react equally'], 0, 'Shorter period = faster.')),
@@ -8369,9 +8369,9 @@ TM.Glossary = [
           ],
         },
         {
-          intro: 'اشتريت 10 أسهم في شركة افتراضية بسعر <b class="mono">$100</b>. الخط الأزرق يحدد سعر شرائك.',
+          intro: 'اشتريت 10 أسهم في شركة افتراضية بسعر <b class="mono">$100</b>. الخط الأخضر الفاتح المكتوب عليه <b>اشتريت</b> يحدد سعر شرائك.',
           stages: [
-            { q: 'خط السعر الآن <b>فوق</b> الخط الأزرق حيث اشتريت. أنت الآن…', options: [{ t: 'في ربح: السعر أعلى مما دفعت', fb: 'صحيح! فوق سعر شرائك يعني أنك رابح. لكن الربح لا يُثبَّت حتى تبيع.' }, { t: 'في خسارة', fb: 'الخسارة تعني أن السعر تحت سعر شرائك.' }, { t: 'متعادل تمامًا', fb: 'التعادل يعني أن السعر على خط الشراء نفسه.' }] },
+            { q: 'خط السعر الآن <b>فوق</b> الخط الأخضر الفاتح حيث اشتريت. أنت الآن…', options: [{ t: 'في ربح: السعر أعلى مما دفعت', fb: 'صحيح! فوق سعر شرائك يعني أنك رابح. لكن الربح لا يُثبَّت حتى تبيع.' }, { t: 'في خسارة', fb: 'الخسارة تعني أن السعر تحت سعر شرائك.' }, { t: 'متعادل تمامًا', fb: 'التعادل يعني أن السعر على خط الشراء نفسه.' }] },
             { q: 'ارتفع السعر أكثر. إذا بعت الآن، يصبح ربحك…', options: [{ t: 'مُثبَّتًا. البيع يجعله حقيقيًا', fb: 'البيع يحوّل الربح "على الورق" إلى ربح محقَّق.' }, { t: 'ما زال على الورق فقط', fb: 'فقط ما دمت محتفظًا بالسهم. البيع يثبّته.' }, { t: 'يختفي', fb: 'البيع يثبّت الربح ولا يزيله.' }] },
           ],
           outro: 'اشترِ بسعر منخفض وبِع بسعر أعلى. سهل القول وصعب الإتقان. بقية الأكاديمية تريك كيف.',
@@ -8949,6 +8949,8 @@ TM.Glossary = [
       el.querySelector('#ls-count').textContent = TM.t('step {i} of {n}', { i: i + 1, n: steps.length });
     };
     const show = (k) => {
+      // which lesson-1 step people reach, so drop-off can be seen step by step
+      if (id === '0-1' && window.TMTrack) TMTrack.once('lesson1_step_' + (k + 1), { guest: !!preview });
       if (widget && widget.destroy) widget.destroy();
       widget = null;
       i = k;
