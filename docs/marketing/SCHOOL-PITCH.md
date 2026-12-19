@@ -13,7 +13,7 @@ Started Dec 9, 2026. Goal: one free classroom pilot, then a paid licence. No pri
 ## Sent log
 | Date | Organization | Address (source) | Tagged link | Status |
 |---|---|---|---|---|
-| Dec 9 | Canadian Foundation for Economic Education | mail@cfee.org (CFEE's own 2024 survey) | `utm_campaign=cfee` | Sent. Follow up once on Dec 19 if no reply, then stop. |
+| Dec 9 | Canadian Foundation for Economic Education | mail@cfee.org (CFEE's own 2024 survey) | `utm_campaign=cfee` | Sent. No reply by Dec 19, so one follow-up sent in the same thread on Dec 19. Done: do not contact CFEE again unless they reply. |
 
 ## Confirmed on the organization's own site (Dec 9), ready to send
 Waiting for a business mailing address: CASL (Canada) and CAN-SPAM (US) both require one in every commercial email.
